@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "on-primary": "#ffffff", "secondary-fixed": "#dce1ff", "on-secondary-fixed-variant": "#264191", "surface-container": "#e5eeff", "on-background": "#0b1c30", "on-surface-variant": "#45464d", "primary-fixed": "dae2fd", "surface-dim": "#cbdbf5", "inverse-primary": "#bec6e0", "tertiary-fixed": "#89f5e7", "on-secondary-container": "#1d3989", "primary-container": "#131b2e", "secondary-fixed-dim": "#b6c4ff", "on-surface": "#0b1c30", "on-error-container": "#93000a", "primary-fixed-dim": "#bec6e0", "surface": "#f8f9ff", "on-primary-fixed-variant": "#3f465c", "inverse-on-surface": "#eaf1ff", "on-tertiary-container": "#0c9488", "surface-container-high": "#dce9ff", "surface-container-low": "#eff4ff", "on-secondary-fixed": "#00164e", "surface-bright": "#f8f9ff", "surface-tint": "#565e74", "background": "#f8f9ff", "secondary": "#4059aa", "on-tertiary-fixed": "#00201d", "outline": "#76777d", "on-tertiary": "#ffffff", "on-error": "#ffffff", "tertiary": "#000000", "inverse-surface": "#213145", "surface-container-highest": "#d3e4fe", "primary": "#000000", "tertiary-container": "#00201d", "surface-variant": "#d3e4fe", "error": "#ba1a1a", "error-container": "#ffdad6", "secondary-container": "#8fa7fe", "on-primary-container": "#7c839b", "tertiary-fixed-dim": "#6bd8cb", "on-primary-fixed": "#131b2e", "on-tertiary-fixed-variant": "#005049", "outline-variant": "#c6c6cd" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "margin": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter-mobile": "1rem", "margin-mobile": "1rem" }, fontFamily: { "label-md": ["Public Sans"], "label-lg": ["Public Sans"], "body-md": ["Public Sans"], "headline-sm": ["Public Sans"], "label-mono": ["JetBrains Mono"], "body-lg": ["Public Sans"], "headline-lg": ["Public Sans"], "headline-xl-mobile": ["Public Sans"], "headline-xl": ["Public Sans"], "body-sm": ["Public Sans"], "headline-md": ["Public Sans"], "headline-lg-mobile": ["Public Sans"] }, fontSize: { "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }], "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.04em", "fontWeight": "500" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-xl-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-full antialiased"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="CivicResolve Brand Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5d-kp2tme_W8-ZsdIx8Er7FIZeteRfsQKxbdpRzbkD4tKUL9mwSyEDDAKT_cwZEz5i91aLICZbAXy6Q1bV03T0A1tAjmhY6IpXXIEoJoyYKUw0cp3EDamrP0I_ciRKukNK2ULTE8z8xe88CLzQsmzRL7ZJD7U5TOSVu7X_cvtWkMGN11Nt1BxmoOHdFR2JxRguCl_0svDLLsTsBOHiNzz4gPwsGahURpavkoc02hZjMNzhxfgwRdq"/><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface truncate">CivicResolve</span><span class="font-label-md text-label-md text-secondary truncate">Citizen Dashboard</span></div></div><div class="flex items-center gap-space-xs shrink-0">
+  <button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-full focus:outline-none focus:bg-surface-container">
+    <span class="material-symbols-outlined text-[22px]">notifications</span>
+  </button>
+  <button id="logoutBtn" onclick="handleLogout()" title="Sign Out / Logout" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-error-container text-on-error-container hover:bg-error hover:text-on-error transition-all text-label-md font-label-md shadow-sm">
+    <span class="material-symbols-outlined text-[18px]">logout</span>
+    <span class="hidden sm:inline font-semibold">Logout</span>
+  </button>
+</div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface px-gutter-mobile"><div class="flex flex-col w-full pb-6 space-y-4">
+<!-- Citizen Welcome Banner & CTA -->
+<div class="relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-space-md shadow-md">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 rounded-full bg-secondary/20 blur-2xl pointer-events-none"></div>
+<div class="relative z-10 flex flex-col space-y-3">
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-surface-container-highest/20 text-secondary-fixed text-label-md font-label-md">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+            Pune Resident
+          </div>
+<h2 class="text-headline-md font-headline-md tracking-tight text-surface-container-lowest">Welcome, Citizen Sharma</h2>
+<p class="text-body-sm font-body-sm text-secondary-fixed/80">Let's make our city safer, cleaner, and better together.</p>
+</div>
+</div>
+<div class="pt-1">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg bg-surface-container-lowest text-primary font-label-lg text-label-lg shadow-sm active:scale-[0.98] transition-transform" id="openReportModalBtn">
+<span class="material-symbols-outlined text-[20px] text-secondary">add_circle</span>
+          + Report a Problem
+        </button>
+</div>
+</div>
+</div>
+<!-- Summary Metric Cards -->
+<div class="grid grid-cols-3 gap-2">
+<!-- Total -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col items-center text-center justify-between min-h-[92px]">
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-surface-container text-secondary">
+<span class="material-symbols-outlined text-[18px]">assignment</span>
+</div>
+<div>
+<div class="text-headline-sm font-headline-sm text-on-surface leading-none">6</div>
+<div class="text-label-md font-label-md text-on-surface-variant mt-1">Total Filed</div>
+</div>
+</div>
+<!-- In Progress -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col items-center text-center justify-between min-h-[92px]">
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-high text-on-secondary-container">
+<span class="material-symbols-outlined text-[18px]">pending_actions</span>
+</div>
+<div>
+<div class="text-headline-sm font-headline-sm text-on-surface leading-none">2</div>
+<div class="text-label-md font-label-md text-on-secondary-container mt-1 font-semibold">In Progress</div>
+</div>
+</div>
+<!-- Resolved -->
+<div class="bg-surface-container-lowest p-space-sm rounded-xl shadow-sm flex flex-col items-center text-center justify-between min-h-[92px]">
+<div class="flex items-center justify-center w-7 h-7 rounded-full bg-surface-container-low text-on-tertiary-container">
+<span class="material-symbols-outlined text-[18px]">task_alt</span>
+</div>
+<div>
+<div class="text-headline-sm font-headline-sm text-on-surface leading-none">4</div>
+<div class="text-label-md font-label-md text-on-tertiary-container mt-1 font-semibold">Resolved</div>
+</div>
+</div>
+</div>
+<!-- Complaints Hub Header & Live Filter Bar -->
+<div class="space-y-3 pt-2">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[20px] text-secondary">track_changes</span>
+<h3 class="text-headline-sm font-headline-sm text-on-surface">My Complaints</h3>
+</div>
+<span class="text-label-mono font-label-mono px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant" id="complaintCountBadge">3 Active Shown</span>
+</div>
+<!-- Search Input -->
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-3 text-[20px] text-outline">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none shadow-sm" id="complaintSearchInput" placeholder="Search by ID, keyword, or Pune area..." type="text"/>
+</div>
+<!-- Category Filter Chips -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar text-label-md font-label-md">
+<button class="filter-chip px-3 py-1.5 rounded-full bg-primary text-on-primary whitespace-nowrap shadow-sm" data-filter="all">All (6)</button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface whitespace-nowrap shadow-sm" data-filter="In Progress">In Progress (2)</button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface whitespace-nowrap shadow-sm" data-filter="Resolved">Resolved (4)</button>
+<button class="filter-chip px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface-variant hover:text-on-surface whitespace-nowrap shadow-sm" data-filter="Under Review">Under Review (1)</button>
+</div>
+</div>
+<!-- Complaints Card List -->
+<div class="flex flex-col space-y-3" id="complaintsContainer">
+<!-- Card 1: Broken Streetlight -->
+<div class="complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:bg-surface-container-low transition-colors cursor-pointer space-y-3" data-id="CR-2024-1082" data-priority="Medium" data-status="In Progress">
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-label-mono px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface">#CR-2024-1082</span>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Kothrud
+            </span>
+</div>
+<h4 class="text-body-lg font-body-lg text-on-surface font-semibold mt-1 truncate">Broken Streetlight causing safety issue</h4>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-full text-label-mono font-label-mono bg-surface-container-high text-on-secondary-container">
+          In Progress
+        </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">
+        Sodium-vapor lamp post blinking violently and cutting out after dark. Women and elderly residents face severe visibility issues at night near Elm Junction.
+      </p>
+<div class="flex items-center justify-between pt-1 text-label-md font-label-md">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
+<span class="text-on-surface font-medium">Priority: Medium</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-semibold">
+<span>View Progress</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Severe Water Pipe Leakage -->
+<div class="complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:bg-surface-container-low transition-colors cursor-pointer space-y-3" data-id="CR-2024-1045" data-priority="High" data-status="Resolved">
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-label-mono px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface">#CR-2024-1045</span>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Hadapsar
+            </span>
+</div>
+<h4 class="text-body-lg font-body-lg text-on-surface font-semibold mt-1 truncate">Severe Water Pipe Leakage on 5th Cross</h4>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-full text-label-mono font-label-mono bg-surface-container-low text-on-tertiary-container">
+          Resolved
+        </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">
+        Subsurface potable line rupture flooding pedestrian walkway and creating slippery moss-slicked pavement. Municipal pipeline welded and pressurized.
+      </p>
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-1.5 text-label-md font-label-md">
+<span class="w-2.5 h-2.5 rounded-full bg-error"></span>
+<span class="text-on-surface font-medium">Priority: High</span>
+</div>
+<!-- Active CTA for feedback -->
+<button class="open-feedback-btn px-2.5 py-1 rounded-full bg-surface-container-highest text-on-secondary-container text-label-md font-label-md flex items-center gap-1 hover:bg-secondary hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined text-[14px]">star</span>
+          Rate Resolution
+        </button>
+</div>
+</div>
+<!-- Card 3: Open Drainage Manhole -->
+<div class="complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:bg-surface-container-low transition-colors cursor-pointer space-y-3" data-id="CR-2024-1102" data-priority="Critical" data-status="Under Review">
+<div class="flex items-start justify-between gap-2">
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-label-mono px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface">#CR-2024-1102</span>
+<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[14px]">location_on</span> Baner
+            </span>
+</div>
+<h4 class="text-body-lg font-body-lg text-on-surface font-semibold mt-1 truncate">Open Drainage Manhole near Primary School</h4>
+</div>
+<span class="shrink-0 px-2.5 py-1 rounded-full text-label-mono font-label-mono bg-surface-container text-secondary">
+          Under Review
+        </span>
+</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">
+        Heavy iron sewer cover displaced during monsoon downpour. Concrete rim fractured directly along the primary school morning commute footpath.
+      </p>
+<div class="flex items-center justify-between pt-1 text-label-md font-label-md">
+<div class="flex items-center gap-1.5">
+<span class="w-2.5 h-2.5 rounded-full bg-error animate-pulse"></span>
+<span class="text-error font-semibold">Priority: Critical</span>
+</div>
+<div class="flex items-center gap-1 text-secondary font-semibold">
+<span>AI Triage Active</span>
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Empty State (Hidden initially) -->
+<div class="hidden flex-col items-center justify-center p-space-xl bg-surface-container-lowest rounded-xl text-center space-y-2" id="noComplaintsState">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[28px]">search_off</span>
+</div>
+<div class="text-body-lg font-body-lg text-on-surface font-semibold">No tickets found</div>
+<p class="text-body-sm font-body-sm text-on-surface-variant">Try refining your filter or search keywords to view civic reports.</p>
+</div>
+<!-- Interactive Slide-over / Modal: Report a Problem -->
+<div class="fixed inset-0 z-[60] flex flex-col justify-start bg-primary-container/60 backdrop-blur-sm hidden overflow-y-auto" id="reportProblemModal">
+<div class="bg-surface-container-lowest rounded-t-2xl max-h-[calc(100dvh-6rem)] flex flex-col w-full shadow-2xl overflow-hidden transform translate-y-0 transition-transform duration-300 ease-out mt-auto" id="modalDrawerPanel"><!-- Drawer Header -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+</div>
+<div>
+<h3 class="text-body-lg font-body-lg text-on-surface font-bold leading-tight">File Civic Grievance</h3>
+<p class="text-label-md font-label-md text-on-surface-variant">Automated municipal AI dispatch enabled</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="closeReportModalBtn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Drawer Form Body -->
+<form class="p-space-md space-y-4 overflow-y-auto flex-1" id="grievanceForm">
+<!-- Title Input -->
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface font-semibold flex items-center justify-between">
+            Complaint Title *
+            <span class="text-on-surface-variant font-normal">Max 80 chars</span>
+</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none shadow-sm" id="reportTitle" placeholder="e.g., Overflowing Garbage Bin near City Park" required="" type="text"/>
+</div>
+<!-- Category Dropdown -->
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface font-semibold">Civic Category *</label>
+<div class="relative">
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm font-body-sm appearance-none focus:outline-none shadow-sm" id="reportCategory" required="">
+<option disabled="" selected="" value="">Select category...</option>
+<option value="Garbage">Garbage &amp; Solid Waste Management</option>
+<option value="Roads">Roads &amp; Potholes</option>
+<option value="Water Supply">Water Supply &amp; Pipeline</option>
+<option value="Drainage">Drainage &amp; Sewerage</option>
+<option value="Streetlights">Streetlights &amp; Electrical</option>
+<option value="Public Safety">Public Safety &amp; Encroachment</option>
+<option value="Other">Other Civil Matters</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-[20px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<!-- Pune Area & Street Address -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface font-semibold">Pune Area / Locality *</label>
+<div class="relative">
+<select class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm font-body-sm appearance-none focus:outline-none shadow-sm" id="reportWard" required="">
+<option disabled="" selected="" value="">Select your Pune area...</option>
+<option value="Aundh">Aundh</option>
+<option value="Baner">Baner</option>
+<option value="Balewadi">Balewadi</option>
+<option value="Pashan">Pashan</option>
+<option value="Sus">Sus</option>
+<option value="Mahalunge">Mahalunge</option>
+<option value="Bavdhan">Bavdhan</option>
+<option value="Kothrud">Kothrud</option>
+<option value="Karve Nagar">Karve Nagar</option>
+<option value="Warje">Warje</option>
+<option value="Shivajinagar">Shivajinagar</option>
+<option value="Deccan Gymkhana">Deccan Gymkhana</option>
+<option value="Model Colony">Model Colony</option>
+<option value="FC Road">FC Road</option>
+<option value="JM Road">JM Road</option>
+<option value="Camp">Camp</option>
+<option value="Koregaon Park">Koregaon Park</option>
+<option value="Kalyani Nagar">Kalyani Nagar</option>
+<option value="Viman Nagar">Viman Nagar</option>
+<option value="Yerawada">Yerawada</option>
+<option value="Vishrantwadi">Vishrantwadi</option>
+<option value="Dhanori">Dhanori</option>
+<option value="Lohegaon">Lohegaon</option>
+<option value="Wadgaon Sheri">Wadgaon Sheri</option>
+<option value="Kharadi">Kharadi</option>
+<option value="Mundhwa">Mundhwa</option>
+<option value="Hadapsar">Hadapsar</option>
+<option value="Magarpatta">Magarpatta</option>
+<option value="Wanowrie">Wanowrie</option>
+<option value="Salunke Vihar">Salunke Vihar</option>
+<option value="Kondhwa">Kondhwa</option>
+<option value="Undri">Undri</option>
+<option value="NIBM Road">NIBM Road</option>
+<option value="Bibwewadi">Bibwewadi</option>
+<option value="Dhankawadi">Dhankawadi</option>
+<option value="Katraj">Katraj</option>
+<option value="Ambegaon">Ambegaon</option>
+<option value="Sinhagad Road">Sinhagad Road</option>
+<option value="Dhayari">Dhayari</option>
+<option value="Narhe">Narhe</option>
+<option value="Fursungi">Fursungi</option>
+<option value="Manjari">Manjari</option>
+<option value="Wagholi">Wagholi</option>
+<option value="Vadgaon Budruk">Vadgaon Budruk</option>
+<option value="Sahakar Nagar">Sahakar Nagar</option>
+<option value="Gultekdi">Gultekdi</option>
+<option value="Swargate">Swargate</option>
+<option value="Kasba Peth">Kasba Peth</option>
+<option value="Rasta Peth">Rasta Peth</option>
+<option value="Shukrawar Peth">Shukrawar Peth</option>
+<option value="Sadashiv Peth">Sadashiv Peth</option>
+<option value="Narayan Peth">Narayan Peth</option>
+<option value="Bhavani Peth">Bhavani Peth</option>
+<option value="Ghorpade Peth">Ghorpade Peth</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-3 text-[18px] text-outline pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface font-semibold">Street / Landmark *</label>
+<input class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none shadow-sm" id="reportAddress" placeholder="e.g. Near Kothrud Depot, Paud Road" required="" type="text"/>
+</div>
+</div>
+<!-- Description -->
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface font-semibold">Problem Description *</label>
+<textarea class="w-full p-3 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none shadow-sm resize-none" id="reportDesc" placeholder="Provide accurate details to assist municipal field responders..." required="" rows="3"></textarea>
+</div>
+<!-- Photo Upload Dropzone Simulation -->
+<div class="space-y-1">
+<label class="text-label-md font-label-md text-on-surface font-semibold flex items-center justify-between">
+            Field Evidence (Photo)
+            <span class="text-on-secondary-container text-label-mono font-label-mono">AI Verification Auto-Runs</span>
+</label>
+<div class="w-full p-4 rounded-xl bg-surface-container-low flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container transition-colors" id="dropzoneArea">
+<input accept="image/*" class="hidden" id="evidenceFileInput" type="file"/>
+<div class="flex flex-col items-center space-y-1" id="dropzonePlaceholder">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[24px]">add_a_photo</span>
+</div>
+<span class="text-body-sm font-body-sm font-medium text-on-surface">Tap to snap or upload scene photo</span>
+<span class="text-label-md font-label-md text-on-surface-variant">PNG, JPG up to 10MB</span>
+</div>
+<!-- Upload Preview simulated -->
+<div class="hidden flex items-center gap-3 w-full bg-surface-container-lowest p-2 rounded-lg" id="dropzonePreview">
+<img class="w-14 h-14 rounded-lg object-cover" data-alt="Clear high-definition photo showing an overflowing urban municipal waste bin on a concrete pavement with discarded containers and cardboard, captured in bright daylight for municipal triage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJpwqVwcu0ztZNbsaFLhRZc7FklQDBt2zjVxv3QFTyJdFsiYQA2qhfRNTqw6yQB-stc7u-RXGG5-5SNndA1KpQGv_wfEidgCRJQht3AbujC3VkN07t6bza7sMPxQAthtATFaFq_dNlNabN2JQ5VeidBW5FGRMZRUYzzpAsUwTeDkDpVo7ob5hXZGhpqs0uKBkYmaTjMIyyUoj3yNs_0JD25PUw9alGgphPjfURCvTrXxw5Jsg90Vly"/>
+<div class="flex-1 text-left min-w-0">
+<div class="text-body-sm font-body-sm font-semibold truncate text-on-surface">evidence_capture_01.jpg</div>
+<div class="text-label-mono font-label-mono text-on-tertiary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+                  Civic AI: Waste spill confirmed (94%)
+                </div>
+</div>
+<button class="text-error p-1" id="removePhotoBtn" type="button">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Live Simulated AI Triage Preview -->
+<div class="p-3 rounded-lg bg-surface-container flex items-center gap-3">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[16px]">psychology</span>
+</div>
+<div class="text-label-md font-label-md text-on-surface">
+<span class="font-bold text-secondary">Automated Triage Engine:</span>
+            Submissions are instantly categorized, geo-tagged to zonal trucks, and assigned SLA priority.
+          </div>
+</div>
+<!-- Submit CTA -->
+<div class="pt-2">
+<button class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-md active:scale-[0.98] transition-transform" <button class="w-full flex items-center justify-center gap-2 py-3.5 px-4 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow-md active:scale-[0.98] transition-transform" id="submitComplaintBtn" type="submit">
+  <span class="material-symbols-outlined text-[20px]">send</span>
+  Submit Grievance to Municipal Board
+</button> type="submit">
+<span class="material-symbols-outlined text-[20px]">send</span>
+            Submit Grievance to Municipal Board
+          </button>
+</div>
+</form>
+</div>
+</div>
+<!-- Complaint Details Modal & Timeline Inspector -->
+<div class="fixed inset-0 z-50 flex flex-col justify-end bg-primary-container/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-200" id="detailsModal">
+<div class="bg-surface-container-lowest rounded-t-2xl max-h-[92vh] flex flex-col w-full shadow-2xl overflow-hidden transform translate-y-full transition-transform duration-300 ease-out" id="detailsModalPanel">
+<!-- Details Header -->
+<div class="p-space-md bg-surface-container-low flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2">
+<span class="font-label-mono text-label-mono px-2 py-1 rounded bg-primary text-on-primary" id="detailIdPill">#CR-2024-1082</span>
+<span class="text-label-mono font-label-mono px-2 py-1 rounded bg-secondary-container text-on-secondary-container font-semibold" id="detailStatusPill">In Progress</span>
+</div>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-on-surface" id="closeDetailsModalBtn">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Details Scrollable Body -->
+<div class="p-space-md space-y-4 overflow-y-auto flex-1">
+<!-- Title & Location -->
+<div>
+<h3 class="text-headline-sm font-headline-sm text-on-surface font-bold leading-snug" id="detailTitle">Broken Streetlight causing safety issue</h3>
+<div class="flex items-center gap-2 text-label-md font-label-md text-on-surface-variant mt-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">location_on</span>
+<span id="detailLocation">Kothrud • Paud Road</span>
+</div>
+</div>
+<!-- AI Predicted Severity Banner -->
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-start gap-3">
+<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center shrink-0 mt-0.5">
+<span class="material-symbols-outlined text-[18px]">emergency</span>
+</div>
+<div class="space-y-0.5 min-w-0">
+<div class="flex items-center gap-2">
+<span class="text-label-md font-label-md font-bold text-on-error-container">AI Severity Score:</span>
+<span class="text-label-mono font-label-mono px-1.5 py-0.2 rounded bg-error/10 text-error font-semibold" id="detailAiScore">78/100 (High Risk)</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant" id="detailAiReason">
+              Pedestrian visibility hazard near transit hub during 18:00–22:00 window. Auto-routed to Electrical Grid Dept (Zone 3).
+            </p>
+</div>
+</div>
+<!-- Photo Thumbnail -->
+<div class="space-y-1">
+<span class="text-label-md font-label-md text-on-surface font-semibold">Citizen Evidence</span>
+<div class="rounded-xl overflow-hidden shadow-sm relative h-40 w-full bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="High resolution detailed urban photo of civic utility issue showing broken municipal streetlight hardware against evening sky, photographed from street level" id="detailPhoto" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDJxjHgg9X7GkFcrTWeYggNuOp42-6Ny3D1YdN7vFn1c8u9U2Taux5yIGOlZvXVzJjLxCYwWqjMghnzc3Iim6mN6v_SmJpwqfkTfyTWsJTm7JtBLRpZx_l9onlz42i7tr3gzc-KAGYMfKpT0otQrFGgq365sLJ8ml_ftgf2BrbgcfCt32mei5lpXdQAU5M0EE6UGg3JpbtlzHXosuHBMvkHsj69oUwh0YMXhFPNplcEgGJJs1yCOEdz"/>
+<div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-primary/80 backdrop-blur text-on-primary text-label-mono font-label-mono text-[10px]">
+              GPS: 12.9716° N, 77.5946° E
+            </div>
+</div>
+</div>
+<!-- Full Description -->
+<div class="space-y-1">
+<span class="text-label-md font-label-md text-on-surface font-semibold">Incident Narrative</span>
+<p class="text-body-sm font-body-sm text-on-surface-variant bg-surface-container-low p-3 rounded-lg" id="detailDescription">
+            Sodium-vapor lamp post blinking violently and cutting out after dark. Women and elderly residents face severe visibility issues at night near Elm Junction.
+          </p>
+</div>
+<!-- Visual Step Timeline -->
+<div class="space-y-2 pt-1">
+<span class="text-label-md font-label-md text-on-surface font-semibold">Resolution Audit Trail</span>
+<div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm space-y-4 relative">
+<!-- Step 1: Submitted -->
+<div class="flex items-start gap-3 relative">
+<div class="w-6 h-6 rounded-full bg-surface-container-low text-on-tertiary-container flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="text-body-sm font-body-sm font-semibold text-on-surface">Citizen Grievance Lodged</div>
+<div class="text-label-mono font-label-mono text-on-surface-variant text-[11px]">Yesterday, 09:32 AM • App Submission</div>
+</div>
+</div>
+<!-- Step 2: Under Review -->
+<div class="flex items-start gap-3 relative">
+<div class="w-6 h-6 rounded-full bg-surface-container-low text-on-tertiary-container flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="text-body-sm font-body-sm font-semibold text-on-surface">AI Triage &amp; Verification</div>
+<div class="text-label-mono font-label-mono text-on-surface-variant text-[11px]">Yesterday, 09:33 AM • Severity Confirmed</div>
+</div>
+</div>
+<!-- Step 3: Assigned -->
+<div class="flex items-start gap-3 relative">
+<div class="w-6 h-6 rounded-full bg-surface-container-low text-on-tertiary-container flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[14px]">check</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="text-body-sm font-body-sm font-semibold text-on-surface">Officer Dispatched</div>
+<div class="text-label-mono font-label-mono text-on-surface-variant text-[11px]">Yesterday, 02:15 PM • Assigned to Eng. K. Rao</div>
+</div>
+</div>
+<!-- Step 4: In Progress -->
+<div class="flex items-start gap-3 relative" id="timelineStepInProgress">
+<div class="w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 z-10 animate-pulse">
+<span class="material-symbols-outlined text-[14px]">build</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="text-body-sm font-body-sm font-semibold text-secondary">Field Crew On-Site</div>
+<div class="text-label-mono font-label-mono text-on-surface-variant text-[11px]">Today, 10:45 AM • Cable conduit repair initiated</div>
+</div>
+</div>
+<!-- Step 5: Resolved -->
+<div class="flex items-start gap-3 relative" id="timelineStepResolved">
+<div class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 z-10">
+<span class="material-symbols-outlined text-[14px]">done_all</span>
+</div>
+<div class="min-w-0 flex-1">
+<div class="text-body-sm font-body-sm font-semibold text-on-surface-variant">Municipal Sign-off &amp; Audit</div>
+<div class="text-label-mono font-label-mono text-on-surface-variant text-[11px]">Pending citizen verification</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Citizen Resolution Feedback Section (Conditional / Active when Resolved) -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm space-y-3" id="feedbackContainer">
+<div class="flex items-center justify-between">
+<span class="text-body-sm font-body-sm font-bold text-on-surface">Citizen Resolution Feedback</span>
+<span class="text-label-mono font-label-mono text-on-tertiary-container font-semibold">Civic Verification</span>
+</div>
+<p class="text-label-md font-label-md text-on-surface-variant">Are you satisfied with the speed and quality of this municipal repair?</p>
+<!-- 5-Star Interactive Rating -->
+<div class="flex items-center gap-2 py-1" id="starRatingGroup">
+<button class="star-btn text-surface-tint hover:text-amber-500 transition-colors" data-val="1" type="button">
+<span class="material-symbols-outlined text-[28px]">star</span>
+</button>
+<button class="star-btn text-surface-tint hover:text-amber-500 transition-colors" data-val="2" type="button">
+<span class="material-symbols-outlined text-[28px]">star</span>
+</button>
+<button class="star-btn text-surface-tint hover:text-amber-500 transition-colors" data-val="3" type="button">
+<span class="material-symbols-outlined text-[28px]">star</span>
+</button>
+<button class="star-btn text-surface-tint hover:text-amber-500 transition-colors" data-val="4" type="button">
+<span class="material-symbols-outlined text-[28px]">star</span>
+</button>
+<button class="star-btn text-surface-tint hover:text-amber-500 transition-colors" data-val="5" type="button">
+<span class="material-symbols-outlined text-[28px]">star</span>
+</button>
+<span class="text-label-mono font-label-mono text-on-surface-variant ml-2 text-xs" id="starScoreLabel">Tap to rate</span>
+</div>
+<div class="space-y-2">
+<input class="w-full h-10 px-3 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none" id="feedbackComment" placeholder="Add comments (e.g. Cleaned up well, courteous crew)..." type="text"/>
+<button class="w-full py-2.5 rounded-lg bg-secondary text-on-secondary font-label-lg text-label-lg active:scale-[0.98] transition-transform" id="submitFeedbackBtn" type="button">
+              Submit Citizen Verification
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Simulated Toast Notification -->
+<div class="fixed bottom-20 left-4 right-4 z-50 bg-primary-container text-on-primary p-3 rounded-xl shadow-xl flex items-center justify-between pointer-events-none transform translate-y-12 opacity-0 transition-all duration-300" id="toastNotification">
+<div class="flex items-center gap-2.5 min-w-0">
+<span class="material-symbols-outlined text-[22px] text-tertiary-fixed shrink-0" id="toastIcon">check_circle</span>
+<span class="text-body-sm font-body-sm truncate" id="toastMessage">Complaint lodged successfully!</span>
+</div>
+<span class="text-label-mono font-label-mono text-tertiary-fixed shrink-0 text-xs">Triage Active</span>
+</div>
+</div>
+<script>
+  (function initCitizenDashboard() {
+    let complaintsData = {};
+    let activeComplaintId = null;
+
+    // DOM Elements
+    const reportModal = document.getElementById('reportProblemModal');
+    const modalDrawerPanel = document.getElementById('modalDrawerPanel');
+    const openReportModalBtn = document.getElementById('openReportModalBtn');
+    const closeReportModalBtn = document.getElementById('closeReportModalBtn');
+    const grievanceForm = document.getElementById('grievanceForm');
+
+    const detailsModal = document.getElementById('detailsModal');
+    const detailsModalPanel = document.getElementById('detailsModalPanel');
+    const closeDetailsModalBtn = document.getElementById('closeDetailsModalBtn');
+
+    const complaintsContainer = document.getElementById('complaintsContainer');
+    const searchInput = document.getElementById('complaintSearchInput');
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const noComplaintsState = document.getElementById('noComplaintsState');
+    const complaintCountBadge = document.getElementById('complaintCountBadge');
+
+    const dropzoneArea = document.getElementById('dropzoneArea');
+    const dropzonePlaceholder = document.getElementById('dropzonePlaceholder');
+    const dropzonePreview = document.getElementById('dropzonePreview');
+    const removePhotoBtn = document.getElementById('removePhotoBtn');
+    const evidenceFileInput = document.getElementById('evidenceFileInput');
+
+    const toast = document.getElementById('toastNotification');
+    const toastMessage = document.getElementById('toastMessage');
+
+    // Toast helper
+    function showToast(msg) {
+      toastMessage.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-12');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-12');
+      }, 3500);
+    }
+
+    // Modal Control: Report Problem
+    function openReportModal() {
+      reportModal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        reportModal.classList.remove('opacity-0');
+        reportModal.classList.add('opacity-100');
+        modalDrawerPanel.classList.remove('translate-y-full');
+        modalDrawerPanel.classList.add('translate-y-0');
+      });
+    }
+
+    function closeReportModal() {
+      reportModal.classList.remove('opacity-100');
+      reportModal.classList.add('opacity-0');
+      modalDrawerPanel.classList.remove('translate-y-0');
+      modalDrawerPanel.classList.add('translate-y-full');
+      setTimeout(() => {
+        reportModal.classList.add('hidden');
+      }, 250);
+    }
+
+    if (openReportModalBtn) openReportModalBtn.addEventListener('click', openReportModal);
+    if (closeReportModalBtn) closeReportModalBtn.addEventListener('click', closeReportModal);
+    if (reportModal) {
+      reportModal.addEventListener('click', (e) => {
+        if (e.target === reportModal) closeReportModal();
+      });
+    }
+
+    // File pick interaction
+    if (dropzoneArea) {
+      dropzoneArea.addEventListener('click', (e) => {
+        if (e.target.closest('#removePhotoBtn')) return;
+        if (evidenceFileInput) evidenceFileInput.click();
+      });
+    }
+
+    if (evidenceFileInput) {
+      evidenceFileInput.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) {
+          dropzonePlaceholder.classList.add('hidden');
+          dropzonePreview.classList.remove('hidden');
+          const previewImg = dropzonePreview.querySelector('img');
+          const nameEl = dropzonePreview.querySelector('.truncate');
+          if (nameEl) nameEl.textContent = file.name;
+          const reader = new FileReader();
+          reader.onload = (re) => {
+            if (previewImg) previewImg.src = re.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    if (removePhotoBtn) {
+      removePhotoBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (evidenceFileInput) evidenceFileInput.value = '';
+        dropzonePreview.classList.add('hidden');
+        dropzonePlaceholder.classList.remove('hidden');
+      });
+    }
+
+    // Fetch and render user session
+    async function initUserSession() {
+      try {
+        const res = await fetch('/api/me');
+        const data = await res.json();
+        if (data.authenticated && data.user) {
+          const welcomeHeading = document.querySelector('h2.text-headline-md');
+          if (welcomeHeading) {
+            welcomeHeading.textContent = `Welcome, ${data.user.full_name}`;
+          }
+        }
+      } catch (e) {
+        console.error('Session fetch error:', e);
+      }
+    }
+
+    // Fetch complaints from Flask REST API
+    async function loadComplaints() {
+      try {
+        const res = await fetch('/api/complaints', { credentials: 'include' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to load complaints');
+
+        const complaints = data.complaints || [];
+        complaintsData = {};
+
+        // Update metric summaries
+        let inProgressCount = 0;
+        let resolvedCount = 0;
+        complaints.forEach(c => {
+          if (c.status === 'Resolved') resolvedCount++;
+          else if (c.status === 'In Progress' || c.status === 'Assigned') inProgressCount++;
+        });
+
+        const totalCard = document.querySelector('.grid.grid-cols-3 > div:nth-child(1) .text-headline-sm');
+        const inProgCard = document.querySelector('.grid.grid-cols-3 > div:nth-child(2) .text-headline-sm');
+        const resolvedCard = document.querySelector('.grid.grid-cols-3 > div:nth-child(3) .text-headline-sm');
+
+        if (totalCard) totalCard.textContent = complaints.length;
+        if (inProgCard) inProgCard.textContent = inProgressCount;
+        if (resolvedCard) resolvedCard.textContent = resolvedCount;
+
+        // Render Cards
+        complaintsContainer.innerHTML = '';
+        complaints.forEach(item => {
+          const cid = `CR-${item.complaint_id}`;
+          complaintsData[cid] = {
+            id: `#${cid}`,
+            complaint_id: item.complaint_id,
+            title: item.title,
+            category: item.category,
+            ward: item.location.split('-')[0].trim() || 'Pune Area',
+            address: item.location,
+            description: item.description,
+            priority: item.priority || 'Medium',
+            status: item.status || 'Submitted',
+            aiScore: item.priority_score ? `${item.priority_score}/100 (${item.predicted_priority || item.priority} Priority)` : 'Pending AI Triage',
+            aiReason: item.ai_recommendation || `Assessed as ${item.priority} severity under ${item.category} division.`,
+            photoUrl: item.image_path || 'https://lh3.googleusercontent.com/aida-public/AB6AXuDJxjHgg9X7GkFcrTWeYggNuOp42-6Ny3D1YdN7vFn1c8u9U2Taux5yIGOlZvXVzJjLxCYwWqjMghnzc3Iim6mN6v_SmJpwqfkTfyTWsJTm7JtBLRpZx_l9onlz42i7tr3gzc-KAGYMfKpT0otQrFGgq365sLJ8ml_ftgf2BrbgcfCt32mei5lpXdQAU5M0EE6UGg3JpbtlzHXosuHBMvkHsj69oUwh0YMXhFPNplcEgGJJs1yCOEdz'
+          };
+
+          const card = document.createElement('div');
+          card.setAttribute('data-id', cid);
+          card.setAttribute('data-priority', item.priority || 'Medium');
+          card.setAttribute('data-status', item.status || 'Submitted');
+          card.className = 'complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm active:bg-surface-container-low transition-colors cursor-pointer space-y-3';
+
+          // Status Badge styling
+          let statusBadgeClass = 'bg-surface-container text-secondary';
+          if (item.status === 'Resolved') statusBadgeClass = 'bg-surface-container-low text-on-tertiary-container font-semibold';
+          else if (item.status === 'In Progress' || item.status === 'Assigned') statusBadgeClass = 'bg-surface-container-high text-on-secondary-container font-semibold';
+
+          // Priority indicator dot
+          let dotColor = 'bg-secondary-container';
+          if (item.priority === 'Critical') dotColor = 'bg-error animate-pulse';
+          else if (item.priority === 'High') dotColor = 'bg-error';
+          else if (item.priority === 'Low') dotColor = 'bg-surface-container-highest';
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-label-mono text-label-mono px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface">#${cid}</span>
+                  <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-0.5">
+                    <span class="material-symbols-outlined text-[14px]">location_on</span> ${complaintsData[cid].ward}
+                  </span>
+                </div>
+                <h4 class="text-body-lg font-body-lg text-on-surface font-semibold mt-1 truncate">${item.title}</h4>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-full text-label-mono font-label-mono ${statusBadgeClass}">
+                ${item.status}
+              </span>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface-variant line-clamp-2">${item.description}</p>
+            <div class="flex items-center justify-between pt-1 text-label-md font-label-md">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full ${dotColor}"></span>
+                <span class="text-on-surface font-medium">Priority: ${item.priority}</span>
+              </div>
+              <div class="flex items-center gap-1 text-secondary font-semibold">
+                <span>${item.status === 'Resolved' ? 'View Audit / Rate' : 'View Progress'}</span>
+                <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+              </div>
+            </div>
+          `;
+
+          card.addEventListener('click', () => openDetails(cid));
+          complaintsContainer.appendChild(card);
+        });
+
+        updateFilterResults();
+
+      } catch (err) {
+        console.error('Error loading complaints:', err);
+      }
+    }
+
+    // Details Modal Control
+    async function openDetails(cid) {
+      const item = complaintsData[cid];
+      if (!item) return;
+
+      activeComplaintId = item.complaint_id;
+
+      document.getElementById('detailIdPill').textContent = item.id;
+      document.getElementById('detailStatusPill').textContent = item.status;
+      document.getElementById('detailTitle').textContent = item.title;
+      document.getElementById('detailLocation').textContent = item.address;
+      document.getElementById('detailDescription').textContent = item.description;
+      document.getElementById('detailAiScore').textContent = item.aiScore;
+      document.getElementById('detailAiReason').textContent = item.aiReason;
+
+      const photoEl = document.getElementById('detailPhoto');
+      if (photoEl && item.photoUrl) {
+        photoEl.src = item.photoUrl;
+      }
+
+      // Status pill color
+      const statusPill = document.getElementById('detailStatusPill');
+      if (item.status === 'Resolved') {
+        statusPill.className = 'text-label-mono font-label-mono px-2 py-1 rounded bg-surface-container-low text-on-tertiary-container font-semibold';
+      } else if (item.status === 'In Progress' || item.status === 'Assigned') {
+        statusPill.className = 'text-label-mono font-label-mono px-2 py-1 rounded bg-surface-container-high text-on-secondary-container font-semibold';
+      } else {
+        statusPill.className = 'text-label-mono font-label-mono px-2 py-1 rounded bg-surface-container text-secondary font-semibold';
+      }
+
+      // Step Timeline visual sync
+      const inProgressStep = document.getElementById('timelineStepInProgress');
+      const resolvedStep = document.getElementById('timelineStepResolved');
+
+      if (inProgressStep && resolvedStep) {
+        if (item.status === 'Resolved') {
+          inProgressStep.querySelector('div:first-child').className = 'w-6 h-6 rounded-full bg-surface-container-low text-on-tertiary-container flex items-center justify-center shrink-0 z-10';
+          inProgressStep.querySelector('div:first-child span').textContent = 'check';
+          resolvedStep.querySelector('div:first-child').className = 'w-6 h-6 rounded-full bg-surface-container-low text-on-tertiary-container flex items-center justify-center shrink-0 z-10';
+          resolvedStep.querySelector('div:first-child span').textContent = 'check';
+          resolvedStep.querySelector('.text-body-sm').className = 'text-body-sm font-body-sm font-semibold text-on-tertiary-container';
+          resolvedStep.querySelector('.text-label-mono').textContent = 'Resolved & Verified by Municipal Division';
+        } else if (item.status === 'In Progress' || item.status === 'Assigned') {
+          inProgressStep.querySelector('div:first-child').className = 'w-6 h-6 rounded-full bg-secondary text-on-secondary flex items-center justify-center shrink-0 z-10 animate-pulse';
+          inProgressStep.querySelector('div:first-child span').textContent = 'build';
+          resolvedStep.querySelector('div:first-child').className = 'w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 z-10';
+          resolvedStep.querySelector('div:first-child span').textContent = 'done_all';
+        } else {
+          inProgressStep.querySelector('div:first-child').className = 'w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 z-10';
+          inProgressStep.querySelector('div:first-child span').textContent = 'schedule';
+          resolvedStep.querySelector('div:first-child').className = 'w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0 z-10';
+          resolvedStep.querySelector('div:first-child span').textContent = 'done_all';
+        }
+      }
+
+      // Feedback container visibility
+      const feedbackContainer = document.getElementById('feedbackContainer');
+      if (feedbackContainer) {
+        feedbackContainer.classList.remove('hidden');
+      }
+
+      // Animate modal open
+      detailsModal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        detailsModal.classList.remove('opacity-0');
+        detailsModal.classList.add('opacity-100');
+        detailsModalPanel.classList.remove('translate-y-full');
+        detailsModalPanel.classList.add('translate-y-0');
+      });
+    }
+
+    function closeDetails() {
+      detailsModal.classList.remove('opacity-100');
+      detailsModal.classList.add('opacity-0');
+      detailsModalPanel.classList.remove('translate-y-0');
+      detailsModalPanel.classList.add('translate-y-full');
+      setTimeout(() => {
+        detailsModal.classList.add('hidden');
+      }, 250);
+    }
+
+    if (closeDetailsModalBtn) closeDetailsModalBtn.addEventListener('click', closeDetails);
+    if (detailsModal) {
+      detailsModal.addEventListener('click', (e) => {
+        if (e.target === detailsModal) closeDetails();
+      });
+    }
+
+    // Form Submit handling connected to Flask API
+    grievanceForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const title = document.getElementById('reportTitle').value.trim();
+      const category = document.getElementById('reportCategory').value;
+      const ward = document.getElementById('reportWard').value;
+      const address = document.getElementById('reportAddress').value.trim();
+      const desc = document.getElementById('reportDesc').value.trim();
+
+      const submitBtn = grievanceForm.querySelector('button[type="submit"]');
+      const origBtnHtml = submitBtn.innerHTML;
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = `
+        <span class="w-4 h-4 rounded-full border-2 border-on-primary border-t-transparent animate-spin inline-block mr-2"></span>
+        <span>AI Analyzing & Registering...</span>
+      `;
+
+      try {
+        const formData = new FormData();
+        formData.append('title', title);
+        formData.append('category', category);
+        formData.append('area', ward);
+        formData.append('address', address);
+        formData.append('description', desc);
+
+        if (evidenceFileInput && evidenceFileInput.files && evidenceFileInput.files[0]) {
+          formData.append('image', evidenceFileInput.files[0]);
+        }
+
+        const response = await fetch('/api/complaints', {
+          method: 'POST',
+          credentials: 'include',
+          body: formData
+        });
+
+        const result = await response.json();
+        if (!response.ok) {
+          throw new Error(result.message || 'Could not register complaint');
+        }
+
+        const cid = result.complaint_id;
+        const aiPrio = result.ai_assessment ? result.ai_assessment.predicted_priority : 'Assigned';
+
+        grievanceForm.reset();
+        if (dropzonePreview) dropzonePreview.classList.add('hidden');
+        if (dropzonePlaceholder) dropzonePlaceholder.classList.remove('hidden');
+        closeReportModal();
+
+        showToast(`Complaint #CR-${cid} submitted! AI classified priority as ${aiPrio}.`);
+        await loadComplaints();
+
+      } catch (err) {
+        alert(err.message || 'Submission error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origBtnHtml;
+      }
+    });
+
+    // Filter Chips & Search Engine
+    let currentFilter = 'all';
+
+    filterChips.forEach(chip => {
+      chip.addEventListener('click', () => {
+        filterChips.forEach(c => {
+          c.classList.remove('bg-primary', 'text-on-primary');
+          c.classList.add('bg-surface-container-lowest', 'text-on-surface-variant');
+        });
+        chip.classList.add('bg-primary', 'text-on-primary');
+        chip.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant');
+
+        currentFilter = chip.getAttribute('data-filter');
+        updateFilterResults();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', () => {
+        updateFilterResults();
+      });
+    }
+
+    function updateFilterResults() {
+      const q = searchInput ? searchInput.value.toLowerCase().trim() : '';
+      const cards = document.querySelectorAll('.complaint-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const status = card.getAttribute('data-status');
+        const text = card.textContent.toLowerCase();
+
+        const matchFilter = (currentFilter === 'all') || (status.toLowerCase() === currentFilter.toLowerCase());
+        const matchSearch = !q || text.includes(q);
+
+        if (matchFilter && matchSearch) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      if (complaintCountBadge) {
+        complaintCountBadge.textContent = `${visibleCount} Shown`;
+      }
+
+      if (noComplaintsState) {
+        if (visibleCount === 0) {
+          noComplaintsState.classList.remove('hidden');
+          noComplaintsState.classList.add('flex');
+        } else {
+          noComplaintsState.classList.add('hidden');
+          noComplaintsState.classList.remove('flex');
+        }
+      }
+    }
+
+    // 5-Star Rating Feedback Interaction
+    let selectedRating = 5;
+    const starButtons = document.querySelectorAll('.star-btn');
+    const starScoreLabel = document.getElementById('starScoreLabel');
+    const submitFeedbackBtn = document.getElementById('submitFeedbackBtn');
+
+    function renderStars(rating) {
+      starButtons.forEach(btn => {
+        const val = parseInt(btn.getAttribute('data-val'), 10);
+        const icon = btn.querySelector('.material-symbols-outlined');
+        if (val <= rating) {
+          icon.style.fontVariationSettings = "'FILL' 1";
+          btn.classList.add('text-secondary');
+          btn.classList.remove('text-surface-tint');
+        } else {
+          icon.style.fontVariationSettings = "'FILL' 0";
+          btn.classList.remove('text-secondary');
+          btn.classList.add('text-surface-tint');
+        }
+      });
+      if (starScoreLabel) starScoreLabel.textContent = `${rating} / 5 Stars`;
+    }
+
+    starButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedRating = parseInt(btn.getAttribute('data-val'), 10);
+        renderStars(selectedRating);
+      });
+    });
+
+    renderStars(5);
+
+    if (submitFeedbackBtn) {
+      submitFeedbackBtn.addEventListener('click', async () => {
+        const comment = document.getElementById('feedbackComment').value;
+        if (!activeComplaintId) {
+          closeDetails();
+          return;
+        }
+
+        try {
+          const res = await fetch(`/api/complaints/${activeComplaintId}/feedback`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ rating: selectedRating, comments: comment })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            showToast(`Thank you! Rated ${selectedRating} stars. Audit updated.`);
+          } else {
+            alert(data.message || 'Feedback error');
+          }
+        } catch (err) {
+          console.error('Feedback submit error:', err);
+        }
+
+        closeDetails();
+        document.getElementById('feedbackComment').value = '';
+      });
+    }
+
+    // Initial startup
+    initUserSession();
+    loadComplaints();
+  })();
+
+  async function handleLogout() {
+    try {
+      await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+    } catch (e) {
+      console.error('Logout error:', e);
+    }
+    window.location.href = 'index.html';
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-secondary bg-surface-container-low font-label-lg"><div class="flex items-center justify-around h-16 px-space-xs"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs transition-colors gap-0.5 rounded-lg text-secondary bg-surface-container-low font-label-lg" data-path="citizen-dashboard" href="citizen.html"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Citizen</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="officer-portal" href="officer.html"><span class="material-symbols-outlined text-[22px]">admin_panel_settings</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Officer</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="analytics" href="analytics.html"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Analytics</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="role-switcher" href="index.html"><span class="material-symbols-outlined text-[22px]">switch_account</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Role</span></a></div></nav></body></html>

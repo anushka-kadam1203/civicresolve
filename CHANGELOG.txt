@@ -1,0 +1,44 @@
+CIVICRESOLVE - CHANGE SUMMARY
+=============================
+
+Authentication and access
+- Registration creates citizen accounts only.
+- Passwords are stored as Werkzeug password hashes.
+- Legacy plain-text passwords are upgraded to a hash after a successful login.
+- Login starts a clean Flask session and redirects based on the database role.
+- Logout clears the session and returns to the login page.
+- Citizen, officer and analytics pages are protected by role.
+- APIs now require a logged-in session and appropriate role.
+- Citizens are restricted to their own complaints and notifications.
+
+Frontend
+- Added logout controls to citizen, officer and analytics dashboards.
+- Removed hard-coded demo credentials from the login page and Postman collection.
+- Removed registration inputs not supported by the users table.
+- Fixed malformed complaint submission button markup.
+- Removed placeholder complaints from dashboard loading areas.
+- Replaced fabricated analytics values with database-derived values.
+- Category and priority analytics are rendered from API responses.
+- Removed fictitious GPS/photo/AI-accuracy claims.
+- Escaped complaint values before inserting them into dynamic HTML.
+
+Backend and priority module
+- Tightened complaint ownership checks for images, comments and feedback.
+- Restricted assignment/status/AI triage operations to officer/admin.
+- Added a secure terminal utility to create officer/admin accounts.
+- Added mappings for Garbage, Streetlights and Public Safety categories.
+- Added security response headers and no-cache headers for dashboards.
+
+Testing
+- Python syntax check passed.
+- HTML parsing passed.
+- Inline JavaScript syntax checks passed with Node.
+- Auth flow tested with a mocked database.
+- Live MySQL schema/data integration still needs to be tested on the user's PC.
+
+
+PUNE LOCALITY UPDATE
+- Replaced fictional ward names in the citizen complaint form with real Pune locality choices.
+- Added a Pune areas API endpoint and server-side validation for selected localities.
+- Complaint location continues to be stored in the existing complaints.location column as "Area - Street/Landmark"; no database schema change is required.
+- The locality list is a practical Pune/PMC demonstration list, not an official ward-boundary or jurisdiction lookup.

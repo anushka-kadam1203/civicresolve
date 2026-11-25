@@ -1,0 +1,455 @@
+{
+  "info": {
+    "_postman_id": "civicresolve-api-collection",
+    "name": "CivicResolve API Collection",
+    "description": "Complete Postman collection for CivicResolve - AI-Based Municipal Complaint Priority and Resolution Management System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:5000",
+      "type": "string"
+    },
+    {
+      "key": "complaint_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health & System",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "health"]
+            }
+          }
+        },
+        {
+          "name": "Database Connection Test",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/db-test",
+              "host": ["{{base_url}}"],
+              "path": ["api", "db-test"]
+            }
+          }
+        },
+        {
+          "name": "Get Departments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/departments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "departments"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Authentication & Session",
+      "item": [
+        {
+          "name": "Register Citizen",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Priya Patel\",\n  \"email\": \"priya.patel@city.gov\",\n  \"password\": \"securePass123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/register",
+              "host": ["{{base_url}}"],
+              "path": ["api", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login - Citizen",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"YOUR_CITIZEN_EMAIL\",\n  \"password\": \"YOUR_PASSWORD\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Municipal Officer",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"YOUR_OFFICER_EMAIL\",\n  \"password\": \"YOUR_PASSWORD\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login - Admin",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@city.gov\",\n  \"password\": \"admin1234\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/login",
+              "host": ["{{base_url}}"],
+              "path": ["api", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current Session (/api/me)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "me"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/logout",
+              "host": ["{{base_url}}"],
+              "path": ["api", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Complaint Management & AI Priority",
+      "item": [
+        {
+          "name": "Submit Complaint (Critical - Open Manhole)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Open Manhole on Sidewalk Near School\",\n  \"description\": \"Uncovered deep sewer manhole directly on school walkway posing severe fall and drowning risk for young children\",\n  \"category\": \"Drainage\",\n  \"location\": \"Ward 7 - 4th Cross Near Lincoln School\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/complaints",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints"]
+            }
+          }
+        },
+        {
+          "name": "Submit Complaint (High - Live Wire)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Exposed Live Wire Sparking on Tree\",\n  \"description\": \"Electric cable severed by storm hanging low and sparking dangerously above pedestrian pavement\",\n  \"category\": \"Electricity\",\n  \"location\": \"Ward 4 - Elm Street Junction\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/complaints",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints"]
+            }
+          }
+        },
+        {
+          "name": "List All Complaints",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/complaints?all=true",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints"],
+              "query": [
+                { "key": "all", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filter Complaints by Status (In Progress)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/complaints?status=In Progress&all=true",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints"],
+              "query": [
+                { "key": "status", "value": "In Progress" },
+                { "key": "all", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Complaint Details & History",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Trigger AI Re-Assessment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}/ai-assess",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}", "ai-assess"]
+            }
+          }
+        },
+        {
+          "name": "Get AI Assessment Record",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}/ai-assessment",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}", "ai-assessment"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Officer Operations",
+      "item": [
+        {
+          "name": "Get Officer Assigned Queue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/officer/complaints",
+              "host": ["{{base_url}}"],
+              "path": ["api", "officer", "complaints"]
+            }
+          }
+        },
+        {
+          "name": "Assign Complaint to Department",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"department_name\": \"Drainage\",\n  \"remarks\": \"Dispatched to Emergency Drain Repair Taskforce\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}/assign",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}", "assign"]
+            }
+          }
+        },
+        {
+          "name": "Update Status to 'In Progress'",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\",\n  \"remarks\": \"Field crew has secured safety perimeter and commenced repair.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}", "status"]
+            }
+          }
+        },
+        {
+          "name": "Update Status to 'Resolved'",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"Resolved\",\n  \"remarks\": \"Repair successfully finished, site cleaned and verified.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}/status",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}", "status"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Comments, Feedback & Notifications",
+      "item": [
+        {
+          "name": "Add Complaint Comment",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"comment_text\": \"Site inspection conducted by Ward 7 Assistant Engineer. Material arrived.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}/comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}", "comments"]
+            }
+          }
+        },
+        {
+          "name": "Get Complaint Comments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}/comments",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}", "comments"]
+            }
+          }
+        },
+        {
+          "name": "Submit Citizen Feedback (Rating 1-5)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5,\n  \"comments\": \"Prompt turnaround and great communication from the municipal team.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/complaints/{{complaint_id}}/feedback",
+              "host": ["{{base_url}}"],
+              "path": ["api", "complaints", "{{complaint_id}}", "feedback"]
+            }
+          }
+        },
+        {
+          "name": "Get Notifications",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["api", "notifications"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Analytics & Admin",
+      "item": [
+        {
+          "name": "Get Real-time Analytics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/analytics",
+              "host": ["{{base_url}}"],
+              "path": ["api", "analytics"]
+            }
+          }
+        },
+        {
+          "name": "Admin - List All Users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "users"]
+            }
+          }
+        },
+        {
+          "name": "Admin - Create Officer Account",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"full_name\": \"Officer Anita Desai\",\n  \"email\": \"anita.desai@city.gov\",\n  \"password\": \"officerPass123\",\n  \"role\": \"officer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/api/admin/users",
+              "host": ["{{base_url}}"],
+              "path": ["api", "admin", "users"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
