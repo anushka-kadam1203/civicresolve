@@ -1,67 +1,27 @@
 {
   "dataset_file": "municipal_training_set_1100.csv",
-  "rows": 1100,
-  "features_used": [
+  "rows_used": 1100,
+  "input_columns": [
     "issue_type",
     "issue_description"
   ],
-  "features_excluded": [
-    "priority_score",
-    "severity_score",
-    "area_importance",
-    "citizen_reports_count",
-    "resident identifiers/contact details",
-    "US location fields"
-  ],
-  "target": "priority_level",
-  "class_counts": {
+  "target_column": "priority_level",
+  "split": {
+    "train": 880,
+    "test": 220,
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true
+  },
+  "class_distribution": {
     "medium": 405,
     "high": 273,
     "critical": 215,
     "low": 207
   },
-  "holdout_test_size": 220,
-  "holdout_accuracy": 0.6636363636363637,
-  "classification_report": {
-    "critical": {
-      "precision": 0.9743589743589743,
-      "recall": 0.8837209302325582,
-      "f1-score": 0.926829268292683,
-      "support": 43.0
-    },
-    "high": {
-      "precision": 0.8723404255319149,
-      "recall": 0.7454545454545455,
-      "f1-score": 0.803921568627451,
-      "support": 55.0
-    },
-    "low": {
-      "precision": 0.34210526315789475,
-      "recall": 0.3170731707317073,
-      "f1-score": 0.3291139240506329,
-      "support": 41.0
-    },
-    "medium": {
-      "precision": 0.5625,
-      "recall": 0.6666666666666666,
-      "f1-score": 0.6101694915254238,
-      "support": 81.0
-    },
-    "accuracy": 0.6636363636363637,
-    "macro avg": {
-      "precision": 0.687826165762196,
-      "recall": 0.6532288282713694,
-      "f1-score": 0.6675085631240477,
-      "support": 220.0
-    },
-    "weighted avg": {
-      "precision": 0.6793862504143858,
-      "recall": 0.6636363636363637,
-      "f1-score": 0.6681215659578656,
-      "support": 220.0
-    }
-  },
-  "confusion_matrix_labels": [
+  "accuracy": 0.6454545454545455,
+  "accuracy_percent": 64.55,
+  "class_order": [
     "low",
     "medium",
     "high",
@@ -69,30 +29,83 @@
   ],
   "confusion_matrix": [
     [
-      13,
-      27,
-      1,
+      21,
+      18,
+      2,
       0
     ],
     [
-      21,
-      54,
-      5,
+      30,
+      41,
+      9,
       1
     ],
     [
-      4,
-      10,
-      41,
+      6,
+      7,
+      42,
       0
     ],
     [
       0,
-      5,
-      0,
+      3,
+      2,
       38
     ]
   ],
-  "random_state": 42,
-  "note": "Model is trained on the supplied dataset, but is not validated for Pune municipal operations. Holdout performance is not a guarantee of real-world performance. Test set was stratified 80/20; final saved model was refit on all 1,100 rows."
+  "classification_report": {
+    "low": {
+      "precision": 0.3684210526315789,
+      "recall": 0.5121951219512195,
+      "f1-score": 0.42857142857142855,
+      "support": 41.0
+    },
+    "medium": {
+      "precision": 0.5942028985507246,
+      "recall": 0.5061728395061729,
+      "f1-score": 0.5466666666666666,
+      "support": 81.0
+    },
+    "high": {
+      "precision": 0.7636363636363637,
+      "recall": 0.7636363636363637,
+      "f1-score": 0.7636363636363637,
+      "support": 55.0
+    },
+    "critical": {
+      "precision": 0.9743589743589743,
+      "recall": 0.8837209302325582,
+      "f1-score": 0.926829268292683,
+      "support": 43.0
+    },
+    "accuracy": 0.6454545454545455,
+    "macro avg": {
+      "precision": 0.6751548222944104,
+      "recall": 0.6664313138315785,
+      "f1-score": 0.6664259317917854,
+      "support": 220.0
+    },
+    "weighted avg": {
+      "precision": 0.6687869719906334,
+      "recall": 0.6454545454545455,
+      "f1-score": 0.6532049414000632,
+      "support": 220.0
+    }
+  },
+  "tfidf": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "max_features": 12000,
+    "min_df": 2,
+    "sublinear_tf": true
+  },
+  "random_forest": {
+    "n_estimators": 400,
+    "random_state": 42,
+    "class_weight": "balanced",
+    "n_jobs": -1
+  },
+  "note": "Metrics are from a stratified 80/20 holdout. The deployable model below is then refit on all rows."
 }
