@@ -1,4 +1,3 @@
-"""Create an officer or admin account for CivicResolve (run locally by the project owner)."""
 from getpass import getpass
 import re
 import sys

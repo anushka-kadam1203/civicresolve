@@ -1,11 +1,3 @@
-"""
-CivicResolve ML evaluation script
-Run: python test_model.py
-
-This performs a valid holdout test: it trains on 80% and evaluates on
-the untouched 20%. It does NOT evaluate the final all-data model against
-rows it has already seen.
-"""
 from pathlib import Path
 import pandas as pd
 from sklearn.model_selection import train_test_split

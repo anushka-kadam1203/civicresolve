@@ -8,8 +8,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script id="tailwind-config">
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
       theme: {
@@ -88,8 +88,8 @@
         }
       }
     };
-  </script>
-  <style>
+</script>
+<style>
     @layer base {
       html, body { width: 100vw; margin: 0; padding: 0; }
       body { overscroll-behavior-y: none; }
@@ -127,7 +127,6 @@
   <main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface px-gutter-mobile">
     <div class="flex flex-col w-full max-w-6xl mx-auto pb-8">
 
-      <!-- Admin Identity & Jurisdiction Context Card -->
       <section class="w-full bg-primary-container text-on-primary rounded-xl shadow-md p-space-md mb-space-md flex flex-col gap-space-sm relative overflow-hidden">
         <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-secondary/25 blur-2xl pointer-events-none"></div>
         <div class="flex flex-wrap items-center justify-between gap-3 relative z-10">
@@ -150,7 +149,6 @@
         </div>
       </section>
 
-      <!-- Live Toast Alert Banner -->
       <div class="hidden mb-space-md p-space-md rounded-xl bg-primary text-on-primary shadow-lg flex items-center justify-between transition-all" id="toastNotification">
         <div class="flex items-center gap-2">
           <span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
@@ -161,7 +159,6 @@
         </button>
       </div>
 
-      <!-- Primary Admin Tab Switcher -->
       <div class="w-full bg-surface-container-highest rounded-xl p-1 flex items-center mb-space-md gap-1">
         <button id="tab-complaints" onclick="switchAdminTab('complaints')" type="button" class="flex-1 py-2.5 px-3 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all bg-surface-container-lowest text-on-surface shadow-sm">
           <span class="material-symbols-outlined text-[18px]">inbox</span>
@@ -177,7 +174,6 @@
         </button>
       </div>
 
-      <!-- Metric Summary Cards -->
       <section class="grid grid-cols-2 md:grid-cols-4 gap-space-sm mb-space-md" id="adminMetricsGrid">
         <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
           <div class="flex items-center justify-between text-on-surface-variant mb-1">
@@ -221,16 +217,15 @@
         </div>
       </section>
 
-      <!-- TAB 1: ALL COMPLAINTS VIEW -->
       <section id="panel-complaints" class="flex flex-col gap-space-md">
         <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
           <div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
-            <!-- Search Bar -->
+
             <div class="relative md:col-span-2">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
               <input id="adminSearchInput" oninput="applyAdminComplaintFilters()" class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:bg-surface-container-lowest" placeholder="Search complaint ID, title, locality, or citizen..." type="text"/>
             </div>
-            <!-- Ward-Wise Filter Dropdown -->
+
             <div class="relative">
               <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary text-[20px]">location_city</span>
               <select id="adminWardFilter" onchange="onAdminWardFilterChange()" class="w-full h-11 pl-10 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none appearance-none cursor-pointer">
@@ -240,7 +235,6 @@
             </div>
           </div>
 
-          <!-- Filter Pills -->
           <div class="flex items-center gap-2 overflow-x-auto py-1">
             <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-primary text-on-primary" data-filter="all" onclick="setAdminFilter('all')">All Complaints</button>
             <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="unassigned" onclick="setAdminFilter('unassigned')">Unassigned</button>
@@ -256,10 +250,8 @@
           </div>
         </div>
 
-        <!-- Complaints Grid -->
         <div id="adminQueueContainer" class="grid grid-cols-1 md:grid-cols-2 gap-space-sm"></div>
 
-        <!-- Empty State -->
         <div class="hidden flex-col items-center justify-center p-space-xl bg-surface-container-lowest rounded-xl text-center" id="adminNoResultsState">
           <span class="material-symbols-outlined text-outline text-[48px] mb-2">manage_search</span>
           <h3 class="font-headline-sm text-headline-sm text-on-surface">No complaints match your filters</h3>
@@ -268,7 +260,6 @@
         </div>
       </section>
 
-      <!-- TAB 2: WARD-WISE STATISTICS VIEW -->
       <section id="panel-wards" class="hidden flex-col gap-space-md">
         <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
           <div>
@@ -280,9 +271,8 @@
         <div id="wardStatsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-sm"></div>
       </section>
 
-      <!-- TAB 3: MANAGE OFFICERS SECTION -->
       <section id="panel-officers" class="hidden flex-col gap-space-md">
-        <!-- Register New Officer Card -->
+
         <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
@@ -329,7 +319,6 @@
           </form>
         </div>
 
-        <!-- Existing Officers Directory & Ward Reassignment -->
         <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -350,10 +339,9 @@
       </section>
     </div>
 
-    <!-- Admin Review, Assign & Status Modal -->
     <div class="fixed inset-0 z-[60] bg-primary/60 backdrop-blur-sm hidden items-center justify-center p-3 pb-20 overflow-y-auto" id="adminReviewModal">
       <div class="w-full max-w-2xl bg-surface-container-lowest rounded-2xl shadow-xl flex flex-col max-h-[calc(100dvh-6rem)] overflow-hidden">
-        <!-- Modal Header -->
+
         <div class="p-space-md bg-surface-container-low flex items-center justify-between shrink-0">
           <div class="flex items-center gap-2 min-w-0">
             <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-label-mono" id="modalTicketBadge">#CR-0</span>
@@ -364,7 +352,6 @@
           </button>
         </div>
 
-        <!-- Modal Body -->
         <div class="p-space-md overflow-y-auto flex flex-col gap-space-md">
           <div class="flex flex-col gap-1">
             <h3 class="font-headline-sm text-headline-sm text-on-surface" id="modalTitle">Complaint Title</h3>
@@ -379,13 +366,11 @@
             <p id="modalDescription" class="text-body-sm font-body-sm text-on-surface bg-surface-container-low p-3 rounded-lg mt-2"></p>
           </div>
 
-          <!-- Uploaded Images -->
           <div id="modalImagesSection" class="flex flex-col gap-2">
             <span class="font-label-md text-label-md text-on-surface-variant">Evidence Attachments</span>
             <div id="modalImagesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
           </div>
 
-          <!-- AI Insights -->
           <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-1.5 text-secondary">
@@ -407,26 +392,23 @@
             <p class="text-body-sm font-body-sm text-on-surface bg-surface-container-lowest p-2.5 rounded-lg" id="modalAiExplanation"></p>
           </div>
 
-          <!-- Admin Assignment & Status Controls -->
           <div class="flex flex-col gap-space-sm">
             <span class="font-label-lg text-label-lg text-on-surface">Admin Assignment &amp; Status Controls</span>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
-              <!-- Eligible Officer in Complaint's Ward -->
+
               <div class="flex flex-col gap-1">
                 <label class="font-label-md text-label-md text-on-surface-variant" for="modalOfficerSelect">Assign Eligible Ward Officer</label>
                 <select id="modalOfficerSelect" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"></select>
                 <span id="modalOfficerHint" class="font-label-mono text-label-mono text-[11px] text-secondary"></span>
               </div>
 
-              <!-- Department -->
               <div class="flex flex-col gap-1">
                 <label class="font-label-md text-label-md text-on-surface-variant" for="modalDeptSelect">Assign Department</label>
                 <select id="modalDeptSelect" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"></select>
               </div>
             </div>
 
-            <!-- Priority Override -->
             <div class="flex flex-col gap-1.5 pt-1">
               <label class="font-label-md text-label-md text-on-surface-variant">Priority Override</label>
               <div class="grid grid-cols-4 gap-1.5">
@@ -437,7 +419,6 @@
               </div>
             </div>
 
-            <!-- Status Dropdown -->
             <div class="flex flex-col gap-1">
               <label class="font-label-md text-label-md text-on-surface-variant" for="modalStatusSelect">Lifecycle Status</label>
               <select id="modalStatusSelect" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none">
@@ -450,14 +431,12 @@
               </select>
             </div>
 
-            <!-- Remarks -->
             <div class="flex flex-col gap-1">
               <label class="font-label-md text-label-md text-on-surface-variant" for="modalAdminRemarks">Admin Remarks / Instructions</label>
               <textarea id="modalAdminRemarks" rows="2" placeholder="Enter dispatch remarks or status update notes..." class="w-full p-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none"></textarea>
             </div>
           </div>
 
-          <!-- Audit Trail Log -->
           <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
             <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
               <span class="material-symbols-outlined text-[16px]">history</span>
@@ -466,7 +445,6 @@
             <ul id="modalAuditList" class="flex flex-col gap-1.5 font-label-mono text-label-mono text-on-surface-variant"></ul>
           </div>
 
-          <!-- Comments -->
           <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
             <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
               <span class="material-symbols-outlined text-[16px]">forum</span>
@@ -480,7 +458,6 @@
           </div>
         </div>
 
-        <!-- Sticky Modal Action Bar -->
         <div class="p-space-md bg-surface-container-low flex flex-wrap items-center gap-2 shrink-0">
           <button type="button" onclick="assignComplaintToOfficer()" class="flex-1 h-11 px-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center justify-center gap-1">
             <span class="material-symbols-outlined text-[18px]">assignment_ind</span>
@@ -498,7 +475,6 @@
       </div>
     </div>
 
-    <!-- Edit Officer Modal -->
     <div id="editOfficerModal" class="fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm hidden items-center justify-center p-4">
       <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col">
         <div class="p-space-md bg-surface-container-low flex items-center justify-between">
@@ -537,7 +513,6 @@
       </div>
     </div>
 
-    <!-- Notifications Drawer Modal -->
     <div id="notificationsModal" class="fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm hidden items-center justify-center p-4">
       <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[80vh]">
         <div class="p-space-md bg-surface-container-low flex items-center justify-between">
@@ -553,7 +528,6 @@
       </div>
     </div>
 
-    <!-- Admin Profile Modal -->
     <div id="profileModal" class="fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm hidden items-center justify-center p-4">
       <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col">
         <div class="p-space-md bg-surface-container-low flex items-center justify-between">
@@ -614,7 +588,7 @@
     </div>
   </nav>
 
-  <script>
+<script>
     let PMC_WARDS = [];
     let ALL_COMPLAINTS = [];
     let ALL_OFFICERS = [];
@@ -623,7 +597,6 @@
     let activeEditOfficerId = null;
     let activeOverridePriority = 'medium';
     let activeStatusFilter = 'all';
-
     function escapeHtml(val) {
       return String(val ?? '')
         .replace(/&/g, '&amp;')
@@ -632,18 +605,15 @@
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
-
     function triggerToast(msg) {
       const toast = document.getElementById('toastNotification');
       document.getElementById('toastMessage').textContent = msg;
       toast.classList.remove('hidden');
       setTimeout(dismissToast, 4000);
     }
-
     function dismissToast() {
       document.getElementById('toastNotification').classList.add('hidden');
     }
-
     function switchAdminTab(tabName) {
       ['complaints', 'wards', 'officers'].forEach(t => {
         const panel = document.getElementById(`panel-${t}`);
@@ -661,7 +631,6 @@
       if (tabName === 'wards') loadWardStats();
       if (tabName === 'officers') loadOfficersList();
     }
-
     async function loadAdminSession() {
       try {
         const res = await fetch('/api/me', { credentials: 'include' });
@@ -680,17 +649,14 @@
         console.error('Session load error:', e);
       }
     }
-
     async function loadWardsMetadata() {
       const res = await fetch('/api/wards', { credentials: 'include' });
       const data = await res.json();
       PMC_WARDS = data.wards || [];
-
       const wardFilter = document.getElementById('adminWardFilter');
       const newOfficerWard = document.getElementById('newOfficerWard');
       const officerDirFilter = document.getElementById('officerDirectoryWardFilter');
       const editOfficerWard = document.getElementById('editOfficerWard');
-
       PMC_WARDS.forEach((w, idx) => {
         const label = `Ward ${idx + 1} - ${w}`;
         [wardFilter, newOfficerWard, officerDirFilter, editOfficerWard].forEach(sel => {
@@ -702,7 +668,6 @@
         });
       });
     }
-
     async function loadDepartments() {
       try {
         const res = await fetch('/api/departments', { credentials: 'include' });
@@ -720,7 +685,6 @@
         console.error('Department load error:', e);
       }
     }
-
     async function loadAllComplaints() {
       try {
         const selectedWard = document.getElementById('adminWardFilter').value || 'all';
@@ -730,7 +694,6 @@
         const res = await fetch(url, { credentials: 'include' });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Failed to load complaints');
-
         ALL_COMPLAINTS = data.complaints || [];
         document.getElementById('statScopeTag').textContent = selectedWard === 'all' ? 'All Wards' : selectedWard;
         updateSummaryMetrics(ALL_COMPLAINTS);
@@ -739,7 +702,6 @@
         console.error('Error loading complaints:', e);
       }
     }
-
     function updateSummaryMetrics(list) {
       let pending = 0, critical = 0, resolved = 0;
       list.forEach(c => {
@@ -752,11 +714,9 @@
       document.getElementById('statCritical').textContent = critical;
       document.getElementById('statResolved').textContent = resolved;
     }
-
     function onAdminWardFilterChange() {
       loadAllComplaints();
     }
-
     function setAdminFilter(filter) {
       activeStatusFilter = filter;
       document.querySelectorAll('.admin-filter-chip').forEach(btn => {
@@ -768,14 +728,12 @@
       });
       applyAdminComplaintFilters();
     }
-
     function resetAdminFilters() {
       document.getElementById('adminSearchInput').value = '';
       document.getElementById('adminWardFilter').value = 'all';
       setAdminFilter('all');
       loadAllComplaints();
     }
-
     function applyAdminComplaintFilters() {
       const q = document.getElementById('adminSearchInput').value.toLowerCase().trim();
       const filtered = ALL_COMPLAINTS.filter(c => {
@@ -788,12 +746,10 @@
         }
         return true;
       });
-
       const container = document.getElementById('adminQueueContainer');
       const noResults = document.getElementById('adminNoResultsState');
       document.getElementById('adminQueueCountLabel').textContent = `Showing ${filtered.length} complaint${filtered.length === 1 ? '' : 's'}`;
       container.innerHTML = '';
-
       if (filtered.length === 0) {
         noResults.classList.remove('hidden');
         noResults.classList.add('flex');
@@ -801,20 +757,17 @@
       }
       noResults.classList.add('hidden');
       noResults.classList.remove('flex');
-
       filtered.forEach(c => {
         const prioBadge = c.priority === 'Critical'
           ? `<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono font-medium shrink-0 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>CRITICAL</span>`
           : c.priority === 'High'
             ? `<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono font-medium shrink-0">HIGH</span>`
             : `<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono font-medium shrink-0">${escapeHtml((c.priority || 'MEDIUM').toUpperCase())}</span>`;
-
         const statusClass = c.status === 'Resolved'
           ? 'bg-surface-container-low text-on-tertiary-container font-semibold'
           : (c.status === 'In Progress' || c.status === 'Assigned')
             ? 'bg-surface-container-high text-on-secondary-container font-semibold'
             : 'bg-surface-container text-secondary';
-
         const card = document.createElement('article');
         card.className = 'bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm transition-all cursor-pointer hover:bg-surface-container-low border border-transparent hover:border-surface-container-highest';
         card.innerHTML = `
@@ -851,13 +804,11 @@
         container.appendChild(card);
       });
     }
-
     async function loadWardStats() {
       try {
         const res = await fetch('/api/admin/ward-stats', { credentials: 'include' });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Failed to load ward stats');
-
         const grid = document.getElementById('wardStatsGrid');
         grid.innerHTML = '';
         (data.ward_stats || []).forEach(w => {
@@ -903,7 +854,6 @@
         console.error('Ward stats error:', e);
       }
     }
-
     async function loadOfficersList() {
       try {
         const wardFilter = document.getElementById('officerDirectoryWardFilter').value || 'all';
@@ -913,23 +863,19 @@
         const res = await fetch(url, { credentials: 'include' });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Failed to load officers');
-
         ALL_OFFICERS = data.officers || [];
         const container = document.getElementById('officersListContainer');
         container.innerHTML = '';
-
         if (ALL_OFFICERS.length === 0) {
           container.innerHTML = `<div class="p-4 text-center text-on-surface-variant font-body-sm">No officers found for this ward filter.</div>`;
           return;
         }
-
         ALL_OFFICERS.forEach(off => {
           const row = document.createElement('div');
           row.className = 'p-3 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-3';
           const wardOptionsHtml = PMC_WARDS.map(w =>
             `<option value="${escapeHtml(w)}" ${off.ward_office === w ? 'selected' : ''}>${escapeHtml(w)}</option>`
           ).join('');
-
           row.innerHTML = `
             <div class="flex items-start gap-3 min-w-0">
               <div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
@@ -968,7 +914,6 @@
         console.error('Error loading officers:', e);
       }
     }
-
     async function handleCreateOfficer() {
       const msgEl = document.getElementById('registerOfficerMsg');
       const btn = document.getElementById('createOfficerBtn');
@@ -976,12 +921,10 @@
       const email = document.getElementById('newOfficerEmail').value.trim();
       const password = document.getElementById('newOfficerPassword').value;
       const ward_office = document.getElementById('newOfficerWard').value;
-
       msgEl.className = 'hidden p-3 rounded-lg font-body-sm text-body-sm';
       const origHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<span>Registering...</span>';
-
       try {
         const res = await fetch('/api/admin/users', {
           method: 'POST',
@@ -991,7 +934,6 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Failed to register officer');
-
         msgEl.className = 'p-3 rounded-lg bg-surface-container text-on-tertiary-container font-body-sm text-body-sm font-medium';
         msgEl.textContent = `Officer ${full_name} registered and assigned to ${ward_office}.`;
         msgEl.classList.remove('hidden');
@@ -1007,7 +949,6 @@
         btn.innerHTML = origHtml;
       }
     }
-
     async function saveOfficerWard(officerId) {
       const sel = document.getElementById(`ward-select-${officerId}`);
       if (!sel || !sel.value) {
@@ -1030,7 +971,6 @@
         alert(e.message);
       }
     }
-
     function openEditOfficerModal(officerId) {
       const officer = ALL_OFFICERS.find(o => Number(o.user_id) === Number(officerId));
       if (!officer) return;
@@ -1041,19 +981,16 @@
       const msgEl = document.getElementById('editOfficerMsg');
       msgEl.className = 'hidden p-2.5 rounded-lg font-body-sm text-body-sm';
       msgEl.textContent = '';
-
       const modal = document.getElementById('editOfficerModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
-
     function closeEditOfficerModal() {
       const modal = document.getElementById('editOfficerModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       activeEditOfficerId = null;
     }
-
     async function saveEditedOfficer() {
       if (!activeEditOfficerId) return;
       const msgEl = document.getElementById('editOfficerMsg');
@@ -1061,11 +998,9 @@
       const full_name = document.getElementById('editOfficerName').value.trim();
       const email = document.getElementById('editOfficerEmail').value.trim();
       const ward_office = document.getElementById('editOfficerWard').value;
-
       btn.disabled = true;
       btn.textContent = 'Saving...';
       msgEl.className = 'hidden p-2.5 rounded-lg font-body-sm text-body-sm';
-
       try {
         const res = await fetch(`/api/admin/users/${activeEditOfficerId}`, {
           method: 'PUT',
@@ -1075,7 +1010,6 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Failed to update officer');
-
         triggerToast(data.message || 'Officer updated successfully');
         closeEditOfficerModal();
         await loadOfficersList();
@@ -1089,29 +1023,24 @@
         btn.textContent = 'Save Changes';
       }
     }
-
     async function openAdminComplaintModal(complaintId) {
       activeComplaintId = complaintId;
       try {
         const res = await fetch(`/api/complaints/${complaintId}`, { credentials: 'include' });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Failed to load complaint details');
-
         const c = data.complaint;
         const ai = data.ai_assessment || {};
         const assignment = data.assignment || {};
         const images = data.images || [];
         const history = data.history || [];
         const comments = data.comments || [];
-
         document.getElementById('modalTicketBadge').textContent = `#CR-${c.complaint_id}`;
         document.getElementById('modalWardBadge').textContent = c.ward_office || 'Unmapped Ward';
         document.getElementById('modalTitle').textContent = c.title;
         document.getElementById('modalLocation').innerHTML = `<span class="material-symbols-outlined text-[16px]">location_on</span> ${escapeHtml(c.location)}`;
         document.getElementById('modalCitizen').innerHTML = `<span class="material-symbols-outlined text-[16px]">person</span> ${escapeHtml(c.citizen_name || 'Citizen')} (${escapeHtml(c.citizen_email || '')})`;
         document.getElementById('modalDescription').textContent = c.description;
-
-        // Images
         const imgContainer = document.getElementById('modalImagesContainer');
         imgContainer.innerHTML = '';
         if (images.length === 0) {
@@ -1126,8 +1055,6 @@
             imgContainer.appendChild(box);
           });
         }
-
-        // AI insights
         const prioUpper = (ai.predicted_priority || c.priority || 'MEDIUM').toUpperCase();
         const badgeEl = document.getElementById('modalAiBadge');
         badgeEl.textContent = prioUpper;
@@ -1137,8 +1064,6 @@
         document.getElementById('modalAiDept').textContent = assignment.department_name || c.category || 'General';
         document.getElementById('modalAiScore').textContent = ai.priority_score != null ? `${ai.priority_score} / 100` : 'N/A';
         document.getElementById('modalAiExplanation').textContent = ai.ai_recommendation || `Assessed as ${c.priority} priority.`;
-
-        // Status & Dept
         document.getElementById('modalStatusSelect').value = c.status || 'Submitted';
         const deptMap = {
           'roads': 'Roads', 'roads & infrastructure': 'Roads', 'public safety': 'Roads', 'other': 'Roads',
@@ -1151,12 +1076,8 @@
           document.getElementById('modalDeptSelect').value = targetDept;
         }
         document.getElementById('modalAdminRemarks').value = '';
-
-        // Priority buttons
         activeOverridePriority = (c.priority || 'medium').toLowerCase();
         syncAdminPriorityButtons();
-
-        // Eligible officers in complaint's ward
         const offSel = document.getElementById('modalOfficerSelect');
         const offHint = document.getElementById('modalOfficerHint');
         offSel.innerHTML = '';
@@ -1182,8 +1103,6 @@
           });
           offHint.textContent = `${eligible.length} eligible officer(s) in ${wardName}`;
         }
-
-        // Audit Trail
         const auditList = document.getElementById('modalAuditList');
         auditList.innerHTML = '';
         if (history.length === 0) {
@@ -1202,8 +1121,6 @@
             auditList.appendChild(li);
           });
         }
-
-        // Comments
         const commentsList = document.getElementById('modalCommentsList');
         commentsList.innerHTML = '';
         if (comments.length === 0) {
@@ -1216,7 +1133,6 @@
             commentsList.appendChild(li);
           });
         }
-
         const modal = document.getElementById('adminReviewModal');
         modal.classList.remove('hidden');
         modal.classList.add('flex');
@@ -1225,14 +1141,12 @@
         alert(e.message || 'Could not load complaint details');
       }
     }
-
     function closeAdminModal() {
       const modal = document.getElementById('adminReviewModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
       document.body.style.overflow = '';
     }
-
     function syncAdminPriorityButtons() {
       document.querySelectorAll('.admin-prio-btn').forEach(btn => {
         const t = btn.textContent.trim().toLowerCase();
@@ -1244,23 +1158,19 @@
           : 'admin-prio-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant';
       });
     }
-
     function setAdminOverridePriority(level) {
       activeOverridePriority = level;
       syncAdminPriorityButtons();
     }
-
     async function assignComplaintToOfficer() {
       if (!activeComplaintId) return;
       const officerId = document.getElementById('modalOfficerSelect').value;
       const deptName = document.getElementById('modalDeptSelect').value;
       const remarks = document.getElementById('modalAdminRemarks').value.trim();
-
       if (!officerId) {
         alert('No eligible officer available for this ward. Assign an officer to this ward in Manage Officers first.');
         return;
       }
-
       try {
         const res = await fetch(`/api/complaints/${activeComplaintId}/assign`, {
           method: 'POST',
@@ -1274,7 +1184,6 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Assignment failed');
-
         triggerToast(data.message);
         closeAdminModal();
         await loadAllComplaints();
@@ -1282,13 +1191,11 @@
         alert(e.message);
       }
     }
-
     async function updateAdminComplaintStatus() {
       if (!activeComplaintId) return;
       const status = document.getElementById('modalStatusSelect').value;
       const remarks = document.getElementById('modalAdminRemarks').value.trim();
       const prio = activeOverridePriority.charAt(0).toUpperCase() + activeOverridePriority.slice(1);
-
       try {
         const res = await fetch(`/api/complaints/${activeComplaintId}/status`, {
           method: 'PUT',
@@ -1298,7 +1205,6 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Status update failed');
-
         triggerToast(`Complaint #CR-${activeComplaintId} updated (${status} • ${prio}).`);
         closeAdminModal();
         await loadAllComplaints();
@@ -1306,7 +1212,6 @@
         alert(e.message);
       }
     }
-
     async function resolveAdminComplaint() {
       if (!activeComplaintId) return;
       const remarks = document.getElementById('modalAdminRemarks').value.trim();
@@ -1322,7 +1227,6 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Failed to resolve');
-
         triggerToast(`Complaint #CR-${activeComplaintId} marked Resolved.`);
         closeAdminModal();
         await loadAllComplaints();
@@ -1330,7 +1234,6 @@
         alert(e.message);
       }
     }
-
     async function postAdminComment() {
       if (!activeComplaintId) return;
       const input = document.getElementById('modalCommentInput');
@@ -1351,7 +1254,6 @@
         alert(e.message);
       }
     }
-
     async function loadNotifications() {
       try {
         const res = await fetch('/api/notifications', { credentials: 'include' });
@@ -1376,12 +1278,10 @@
         console.error('Notification load error:', e);
       }
     }
-
     async function markRead(id) {
       await fetch(`/api/notifications/${id}/read`, { method: 'PUT', credentials: 'include' });
       loadNotifications();
     }
-
     function toggleNotificationsModal() {
       const m = document.getElementById('notificationsModal');
       if (m.classList.contains('hidden')) {
@@ -1393,7 +1293,6 @@
         m.classList.remove('flex');
       }
     }
-
     function toggleProfileModal() {
       const m = document.getElementById('profileModal');
       if (!m) return;
@@ -1405,14 +1304,12 @@
         m.classList.remove('flex');
       }
     }
-
     async function handleLogout() {
       try {
         await fetch('/api/logout', { method: 'POST', credentials: 'include' });
       } catch (e) {}
       window.location.href = '/login';
     }
-
     (async function initAdminDashboard() {
       await loadAdminSession();
       await loadWardsMetadata();
@@ -1420,6 +1317,6 @@
       await loadAllComplaints();
       await loadNotifications();
     })();
-  </script>
+</script>
 </body>
 </html>

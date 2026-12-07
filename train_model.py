@@ -15,7 +15,7 @@ REPORT_PATH = BASE_DIR / "evaluation_report.json"
 LABEL_ORDER = ["low", "medium", "high", "critical"]
 
 def build_pipeline():
-    """Create one pipeline: text -> TF-IDF numbers -> Random Forest."""
+
     return Pipeline([
         ("tfidf", TfidfVectorizer(
             ngram_range=(1, 2),
@@ -57,7 +57,7 @@ def main():
     print("\nClass distribution:")
     print(y.value_counts().reindex(LABEL_ORDER, fill_value=0))
 
-    # Hold out 20% to estimate performance on unseen examples.
+
     X_train, X_test, y_train, y_test = train_test_split(
         X, y, test_size=0.20, random_state=42, stratify=y
     )
@@ -82,7 +82,7 @@ def main():
           LABEL_ORDER, "):")
     print(matrix)
 
-    # Save evaluation details before training the deployable model on all rows.
+
     evaluation = {
         "dataset_file": DATA_PATH.name,
         "rows_used": int(len(df)),
@@ -110,7 +110,6 @@ def main():
     }
     REPORT_PATH.write_text(json.dumps(evaluation, indent=2), encoding="utf-8")
 
-    # Train final deployable pipeline on all labelled records.
     final_model = build_pipeline()
     final_model.fit(X, y)
     joblib.dump(final_model, MODEL_PATH)

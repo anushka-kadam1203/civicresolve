@@ -21,17 +21,15 @@ app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = os.getenv("COOKIE_SECURE", "false").lower() == "true"
 app.config["PERMANENT_SESSION_LIFETIME"] = datetime.timedelta(hours=8)
 app.config["SESSION_REFRESH_EACH_REQUEST"] = True
-app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024  # 16 MB max
+app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 
 UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg", "gif", "webp"}
 
-# Pune localities covered by the CivicResolve demonstration (PMC city and merged areas).
 PUNE_AREAS = ['Aundh', 'Baner', 'Balewadi', 'Pashan', 'Sus', 'Mahalunge', 'Bavdhan', 'Kothrud', 'Karve Nagar', 'Warje', 'Shivajinagar', 'Deccan Gymkhana', 'Model Colony', 'FC Road', 'JM Road', 'Camp', 'Koregaon Park', 'Kalyani Nagar', 'Viman Nagar', 'Yerawada', 'Vishrantwadi', 'Dhanori', 'Lohegaon', 'Wadgaon Sheri', 'Kharadi', 'Mundhwa', 'Hadapsar', 'Magarpatta', 'Wanowrie', 'Salunke Vihar', 'Kondhwa', 'Undri', 'NIBM Road', 'Bibwewadi', 'Dhankawadi', 'Katraj', 'Ambegaon', 'Sinhagad Road', 'Dhayari', 'Narhe', 'Fursungi', 'Manjari', 'Wagholi', 'Vadgaon Budruk', 'Sahakar Nagar', 'Gultekdi', 'Swargate', 'Kasba Peth', 'Rasta Peth', 'Shukrawar Peth', 'Sadashiv Peth', 'Narayan Peth', 'Bhavani Peth', 'Ghorpade Peth']
 
-# PMC administrative ward offices (15), not the 41 electoral Prabhags.
 PMC_WARD_OFFICES = [
     'Yerawada Vadgaonsheri',
     'Dhole Patil Road',
@@ -50,7 +48,6 @@ PMC_WARD_OFFICES = [
     'Kasaba Peth',
 ]
 
-# Mapping from the 54 Pune localities to the 15 PMC administrative ward offices.
 AREA_TO_WARD = {
     'Yerawada': 'Yerawada Vadgaonsheri',
     'Vishrantwadi': 'Yerawada Vadgaonsheri',
@@ -110,7 +107,6 @@ AREA_TO_WARD = {
 
 
 def resolve_ward_office(area=None, location=None, explicit_ward=None, fallback_ward=None):
-    """Resolve a complaint's PMC administrative ward office from explicit ward, Pune area, or location string."""
     if explicit_ward and explicit_ward in PMC_WARD_OFFICES:
         return explicit_ward
     if area:
@@ -138,9 +134,6 @@ def resolve_ward_office(area=None, location=None, explicit_ward=None, fallback_w
     return None
 
 
-# -------------------------------------------------------------
-# Database Utility Functions
-# -------------------------------------------------------------
 def get_cursor():
     conn = db.get_db_connection()
     cursor = conn.cursor(dictionary=True)
@@ -150,7 +143,6 @@ def allowed_file(filename):
     return "." in filename and filename.rsplit(".", 1)[1].lower() in ALLOWED_EXTENSIONS
 
 def get_user_role_and_ward(cursor, user_id):
-    """Fetch the live role and ward_office from MySQL so ward reassignments take effect immediately."""
     cursor.execute("SELECT role, ward_office FROM users WHERE user_id = %s", (user_id,))
     row = cursor.fetchone()
     if not row:
@@ -158,10 +150,6 @@ def get_user_role_and_ward(cursor, user_id):
     return row.get("role"), row.get("ward_office")
 
 def authorize_complaint_access(cursor, complaint_id, user_id, session_role):
-    """
-    Enforce strict role-based and ward-based access control on a single complaint.
-    Returns (complaint_dict, None) on success, or (None, (json_response, status_code)) on denial.
-    """
     cursor.execute(
         """SELECT c.*, u.full_name AS citizen_name, u.email AS citizen_email
            FROM complaints c
@@ -200,9 +188,6 @@ def authorize_complaint_access(cursor, complaint_id, user_id, session_role):
 
     return complaint, None
 
-# -------------------------------------------------------------
-# Role-Based Access Control (RBAC) Decorators
-# -------------------------------------------------------------
 def login_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
@@ -233,9 +218,6 @@ def role_required(*allowed_roles):
         return decorated_function
     return decorator
 
-# -------------------------------------------------------------
-# Static HTML Page Serving
-# -------------------------------------------------------------
 def _dashboard_for_role(role):
     if role == "admin":
         return "/admin"
@@ -249,7 +231,6 @@ def _dashboard_for_role(role):
 @app.route("/login")
 @app.route("/index.html")
 def serve_index():
-    # If already signed in, send the user directly to their role-specific dashboard.
     role = session.get("role")
     if role in ("citizen", "officer", "admin"):
         return redirect(_dashboard_for_role(role))
@@ -330,9 +311,6 @@ def serve_upload(filename):
         return jsonify({"status": "error", "message": "Unable to verify file access"}), 500
     return send_from_directory(app.config["UPLOAD_FOLDER"], filename)
 
-# -------------------------------------------------------------
-# System Health & Test Routes
-# -------------------------------------------------------------
 @app.route("/api/health")
 def health():
     return jsonify({
@@ -342,12 +320,10 @@ def health():
 
 @app.route("/api/areas", methods=["GET"])
 def get_pune_areas():
-    """Return the Pune localities available in the complaint form."""
     return jsonify({"status": "success", "city": "Pune", "areas": PUNE_AREAS}), 200
 
 @app.route("/api/wards", methods=["GET"])
 def get_pmc_wards():
-    """Return all 15 PMC administrative ward offices and Pune area mappings."""
     return jsonify({
         "status": "success",
         "city": "Pune",
@@ -376,9 +352,6 @@ def database_test():
             "message": f"Database connection failed: {str(e)}"
         }), 500
 
-# -------------------------------------------------------------
-# PRIORITY 1: Authentication & User Management APIs
-# -------------------------------------------------------------
 @app.route("/api/register", methods=["POST"])
 def register():
     session.clear()
@@ -424,7 +397,6 @@ def register():
         cursor.close()
         conn.close()
 
-        # Start a clean session after successful citizen registration.
         session.clear()
         session.permanent = True
         session["user_id"] = new_user_id
@@ -476,8 +448,6 @@ def login():
         if not user:
             return jsonify({"status": "error", "message": "Account not found. No account exists with this email address."}), 404
 
-        # Verify modern password hashes. Upgrade a legacy plain-text value only
-        # after a successful match, so it is not kept in the database.
         stored_hash = user["password_hash"] or ""
         valid_password = False
         if stored_hash.startswith(("pbkdf2:", "scrypt:")):
@@ -494,7 +464,6 @@ def login():
         if not valid_password:
             return jsonify({"status": "error", "message": "Incorrect password. Please check your password and try again."}), 401
 
-        # Start a new session to avoid retaining any pre-login session values.
         session.clear()
         session.permanent = True
         session["user_id"] = user["user_id"]
@@ -522,7 +491,6 @@ def login():
 
 @app.route("/api/forgot-password", methods=["POST"])
 def forgot_password():
-    """Allows a user to reset their password using their registered email and full name or direct new password."""
     data = request.get_json(silent=True) or request.form.to_dict()
     email = (data.get("email") or "").strip().lower()
     new_password = (data.get("new_password") or "").strip()
@@ -609,9 +577,6 @@ def logout():
         "message": "Logged out successfully"
     }), 200
 
-# -------------------------------------------------------------
-# PRIORITY 2: Complaint Management & AI Priority Integration
-# -------------------------------------------------------------
 @app.route("/api/departments", methods=["GET"])
 @login_required
 def list_departments():
@@ -628,7 +593,6 @@ def list_departments():
 @app.route("/api/complaints", methods=["POST"])
 @role_required("citizen")
 def create_complaint():
-    # Support both JSON payload and multipart form-data (with file upload)
     if request.is_json:
         data = request.get_json()
     else:
@@ -640,8 +604,6 @@ def create_complaint():
     area = (data.get("area") or "").strip()
     street_address = (data.get("address") or "").strip()
     explicit_ward = (data.get("ward_office") or "").strip()
-    # New form submissions use a verified Pune locality. The location fallback
-    # keeps older API clients/Postman requests backward-compatible.
     if area:
         if area not in PUNE_AREAS:
             return jsonify({"status": "error", "message": "Please select a valid Pune area."}), 400
@@ -658,13 +620,11 @@ def create_complaint():
             "message": "Title, description, category, Pune area, and street/landmark are required."
         }), 400
 
-    # The authenticated citizen's session is the only trusted identity source.
     user_id = session.get("user_id")
 
     try:
         conn, cursor = get_cursor()
 
-        # Confirm the session user still exists before creating a complaint.
         cursor.execute("SELECT user_id, ward_office FROM users WHERE user_id = %s AND role = 'citizen'", (user_id,))
         user_row = cursor.fetchone()
         if not user_row:
@@ -679,13 +639,11 @@ def create_complaint():
             fallback_ward=user_row.get("ward_office") or PMC_WARD_OFFICES[0]
         )
 
-        # Execute AI Priority Assessment Module
         ai_res = assess_complaint_priority(title, description, category, location)
         predicted_priority = ai_res["predicted_priority"]
         priority_score = ai_res["priority_score"]
         ai_recommendation = ai_res["ai_recommendation"]
 
-        # Insert complaint into MySQL
         cursor.execute(
             """INSERT INTO complaints (user_id, title, description, category, location, ward_office, priority, status)
                VALUES (%s, %s, %s, %s, %s, %s, %s, 'Submitted')""",
@@ -693,7 +651,6 @@ def create_complaint():
         )
         complaint_id = cursor.lastrowid
 
-        # Insert AI Assessment record
         cursor.execute(
             """INSERT INTO ai_priority_assessments (complaint_id, priority_score, predicted_priority, ai_recommendation)
                VALUES (%s, %s, %s, %s)""",
@@ -701,14 +658,12 @@ def create_complaint():
         )
         assessment_id = cursor.lastrowid
 
-        # Record initial status in complaint_status_history
         cursor.execute(
             """INSERT INTO complaint_status_history (complaint_id, changed_by, old_status, new_status, remarks)
                VALUES (%s, %s, NULL, 'Submitted', %s)""",
             (complaint_id, user_id, f"Complaint filed by citizen in ward '{ward_office}'. AI assessed priority as {predicted_priority} (Score: {priority_score}).")
         )
 
-        # Handle Image Upload if provided
         uploaded_image_path = None
         if "image" in request.files:
             file = request.files["image"]
@@ -723,7 +678,6 @@ def create_complaint():
                     (complaint_id, uploaded_image_path)
                 )
 
-        # Create confirmation notification for citizen
         cursor.execute(
             """INSERT INTO notifications (user_id, complaint_id, message)
                VALUES (%s, %s, %s)""",
@@ -765,7 +719,6 @@ def create_complaint():
 @app.route("/api/complaints", methods=["GET"])
 @login_required
 def list_complaints():
-    # Filter parameters
     status_filter = request.args.get("status")
     priority_filter = request.args.get("priority")
     category_filter = request.args.get("category")
@@ -895,7 +848,6 @@ def list_complaints():
         cursor.close()
         conn.close()
 
-        # Format dates to ISO strings for JSON serialization
         for item in complaints:
             if item.get("created_at") and isinstance(item["created_at"], (datetime.date, datetime.datetime)):
                 item["created_at"] = item["created_at"].isoformat()
@@ -928,14 +880,12 @@ def get_complaint_details(complaint_id):
             conn.close()
             return auth_err
 
-        # AI assessment
         cursor.execute(
             "SELECT * FROM ai_priority_assessments WHERE complaint_id = %s ORDER BY assessment_id DESC LIMIT 1",
             (complaint_id,)
         )
         ai_assessment = cursor.fetchone()
 
-        # Current assignment
         cursor.execute(
             """SELECT ca.*, u.full_name AS officer_name, u.email AS officer_email, u.ward_office AS officer_ward, d.department_name
                FROM complaint_assignments ca
@@ -946,7 +896,6 @@ def get_complaint_details(complaint_id):
         )
         assignment = cursor.fetchone()
 
-        # Status history
         cursor.execute(
             """SELECT h.*, u.full_name AS changed_by_name, u.role AS changed_by_role
                FROM complaint_status_history h
@@ -956,14 +905,12 @@ def get_complaint_details(complaint_id):
         )
         history = cursor.fetchall()
 
-        # Images
         cursor.execute(
             "SELECT * FROM complaint_images WHERE complaint_id = %s ORDER BY image_id ASC",
             (complaint_id,)
         )
         images = cursor.fetchall()
 
-        # Comments
         cursor.execute(
             """SELECT c.*, u.full_name AS user_name, u.role AS user_role
                FROM complaint_comments c
@@ -973,7 +920,6 @@ def get_complaint_details(complaint_id):
         )
         comments = cursor.fetchall()
 
-        # Feedback
         cursor.execute(
             "SELECT * FROM feedback WHERE complaint_id = %s ORDER BY feedback_id DESC LIMIT 1",
             (complaint_id,)
@@ -983,7 +929,6 @@ def get_complaint_details(complaint_id):
         cursor.close()
         conn.close()
 
-        # Serialization formatting
         for item in [complaint, ai_assessment, assignment, feedback]:
             if item:
                 for k, v in item.items():
@@ -1058,9 +1003,6 @@ def upload_complaint_image(complaint_id):
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
 
-# -------------------------------------------------------------
-# PRIORITY 3: Officer Management & Status History APIs
-# -------------------------------------------------------------
 @app.route("/api/complaints/<int:complaint_id>/assign", methods=["POST"])
 @role_required("officer", "admin")
 def assign_complaint(complaint_id):
@@ -1081,14 +1023,12 @@ def assign_complaint(complaint_id):
 
         complaint_ward = comp.get("ward_office")
 
-        # If department_name is given instead of id, resolve id
         if not department_id and dept_name:
             cursor.execute("SELECT department_id FROM departments WHERE department_name = %s", (dept_name,))
             dept_row = cursor.fetchone()
             if dept_row:
                 department_id = dept_row["department_id"]
 
-        # Default department if not found
         if not department_id:
             department_id = 1
 
@@ -1099,15 +1039,11 @@ def assign_complaint(complaint_id):
             return jsonify({"status": "error", "message": "Account not found. Please log in again."}), 401
         effective_role = live_role
 
-        # Determine target officer:
-        # - Admin selects an eligible officer from the complaint's ward.
-        # - Officer assigns/claims within their own assigned ward.
         if effective_role == "admin":
             requested_officer_id = data.get("officer_id")
             if requested_officer_id:
                 target_officer_id = int(requested_officer_id)
             else:
-                # Fallback: find an eligible officer assigned to this complaint's ward if not specified
                 cursor.execute(
                     "SELECT user_id FROM users WHERE role = 'officer' AND ward_office = %s ORDER BY user_id ASC LIMIT 1",
                     (complaint_ward,)
@@ -1150,7 +1086,6 @@ def assign_complaint(complaint_id):
                 "message": f"Officer '{target_officer['full_name']}' is assigned to '{target_officer['ward_office']}' and is not eligible for ward '{complaint_ward}'."
             }), 400
 
-        # Insert assignment record
         cursor.execute(
             """INSERT INTO complaint_assignments (complaint_id, officer_id, department_id, assignment_status)
                VALUES (%s, %s, %s, 'Assigned')""",
@@ -1158,13 +1093,11 @@ def assign_complaint(complaint_id):
         )
         assignment_id = cursor.lastrowid
 
-        # Update complaint status to 'Assigned'
         old_status = comp["status"]
         new_status = "Assigned"
 
         cursor.execute("UPDATE complaints SET status = %s WHERE complaint_id = %s", (new_status, complaint_id))
 
-        # Record in complaint_status_history
         changed_by = session_user_id or target_officer_id
         remarks = data.get("remarks") or (
             f"Assigned to {target_officer['full_name']} ({target_officer['ward_office']}) - Department #{department_id}."
@@ -1175,7 +1108,6 @@ def assign_complaint(complaint_id):
             (complaint_id, changed_by, old_status, new_status, remarks)
         )
 
-        # Notify citizen
         if comp and comp.get("user_id"):
             cursor.execute(
                 """INSERT INTO notifications (user_id, complaint_id, message)
@@ -1183,7 +1115,6 @@ def assign_complaint(complaint_id):
                 (comp["user_id"], complaint_id, f"Your complaint #{complaint_id} ({complaint_ward}) has been assigned to Officer {target_officer['full_name']} for field action.")
             )
 
-        # Notify assigned officer (if assigned by admin or someone else)
         if target_officer_id != session_user_id:
             cursor.execute(
                 """INSERT INTO notifications (user_id, complaint_id, message)
@@ -1254,13 +1185,11 @@ def update_complaint_status(complaint_id):
         updated_status = new_status or old_status
         updated_priority = new_priority or old_priority
 
-        # Update complaint table
         cursor.execute(
             "UPDATE complaints SET status = %s, priority = %s WHERE complaint_id = %s",
             (updated_status, updated_priority, complaint_id)
         )
 
-        # Build informative audit remark
         log_remarks = []
         if new_status and new_status != old_status:
             log_remarks.append(f"Status changed from {old_status} to {new_status}")
@@ -1270,14 +1199,12 @@ def update_complaint_status(complaint_id):
             log_remarks.append(f"Note: {remarks}")
         final_remarks = "; ".join(log_remarks) if log_remarks else (remarks or "Updated by officer.")
 
-        # Record in complaint_status_history
         cursor.execute(
             """INSERT INTO complaint_status_history (complaint_id, changed_by, old_status, new_status, remarks)
                VALUES (%s, %s, %s, %s, %s)""",
             (complaint_id, changed_by, old_status, updated_status, final_remarks)
         )
 
-        # Notify citizen
         if complaint.get("user_id"):
             notify_msg = f"Complaint #{complaint_id} update: Status is '{updated_status}', Priority is '{updated_priority}'."
             cursor.execute(
@@ -1434,9 +1361,6 @@ def officer_complaints():
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
 
-# -------------------------------------------------------------
-# PRIORITY 4: AI Assessment APIs
-# -------------------------------------------------------------
 @app.route("/api/complaints/<int:complaint_id>/ai-assess", methods=["POST"])
 @role_required("officer", "admin")
 def trigger_ai_assessment(complaint_id):
@@ -1457,13 +1381,11 @@ def trigger_ai_assessment(complaint_id):
             complaint["location"]
         )
 
-        # Update complaint priority
         cursor.execute(
             "UPDATE complaints SET priority = %s WHERE complaint_id = %s",
             (ai_res["predicted_priority"], complaint_id)
         )
 
-        # Insert or update ai_priority_assessments
         cursor.execute(
             """INSERT INTO ai_priority_assessments (complaint_id, priority_score, predicted_priority, ai_recommendation)
                VALUES (%s, %s, %s, %s)""",
@@ -1518,9 +1440,6 @@ def get_ai_assessment(complaint_id):
     except Exception as e:
         return jsonify({"status": "error", "message": str(e)}), 500
 
-# -------------------------------------------------------------
-# PRIORITY 5: Additional Features (Comments, Feedback, Notifications, Admin, Analytics)
-# -------------------------------------------------------------
 @app.route("/api/complaints/<int:complaint_id>/comments", methods=["POST"])
 @login_required
 def add_comment(complaint_id):
@@ -1708,7 +1627,6 @@ def list_admin_users():
 @app.route("/api/admin/users", methods=["POST"])
 @role_required("admin")
 def create_privileged_user():
-    """Allows Admin to create officer (or citizen) accounts with ward assignment. Blocks duplicate admin creation."""
     data = request.get_json(silent=True) or request.form.to_dict()
     full_name = (data.get("full_name") or "").strip()
     email = (data.get("email") or "").strip().lower()
@@ -1767,7 +1685,6 @@ def create_privileged_user():
 @app.route("/api/admin/officers", methods=["GET"])
 @role_required("admin")
 def list_admin_officers():
-    """List all municipal officers with their assigned ward and complaint workload counts."""
     ward_filter = (request.args.get("ward") or request.args.get("ward_office") or "").strip()
     try:
         conn, cursor = get_cursor()
@@ -1821,7 +1738,6 @@ def list_admin_officers():
 @app.route("/api/admin/officers/<int:officer_id>/ward", methods=["PUT", "PATCH"])
 @role_required("admin")
 def update_officer_ward(officer_id):
-    """Allow Admin to assign or change an officer's ward_office."""
     data = request.get_json(silent=True) or request.form.to_dict()
     ward_office = (data.get("ward_office") or "").strip()
 
@@ -1869,7 +1785,6 @@ def update_officer_ward(officer_id):
 @app.route("/api/admin/users/<int:user_id>", methods=["PUT", "PATCH"])
 @role_required("admin")
 def update_admin_user(user_id):
-    """Allow Admin to update an officer's name, email, or assigned ward_office."""
     data = request.get_json(silent=True) or request.form.to_dict()
     full_name = (data.get("full_name") or "").strip()
     email = data.get("email")
@@ -1946,7 +1861,6 @@ def update_admin_user(user_id):
 @app.route("/api/admin/ward-stats", methods=["GET"])
 @role_required("admin")
 def get_admin_ward_stats():
-    """Return complaint and officer statistics grouped across all 15 PMC wards."""
     try:
         conn, cursor = get_cursor()
         cursor.execute("""
@@ -1997,7 +1911,6 @@ def get_admin_ward_stats():
 @app.route("/api/analytics", methods=["GET"])
 @role_required("officer", "admin")
 def get_analytics():
-    """Generates live municipal analytics scoped by ward for officers and filterable by ward for admins."""
     user_id = session.get("user_id")
     session_role = session.get("role")
     requested_ward = (request.args.get("ward") or request.args.get("ward_office") or "").strip()
@@ -2056,11 +1969,9 @@ def get_analytics():
         c_where = ("WHERE " + " AND ".join(where_parts)) if where_parts else ""
         c_params = tuple(param_list)
 
-        # 1. Total Complaints Count
         cursor.execute(f"SELECT COUNT(*) AS total FROM complaints c {c_where}", c_params)
         total_complaints = cursor.fetchone()["total"]
 
-        # 2. Status Counts
         cursor.execute(f"""
             SELECT c.status, COUNT(*) AS count
             FROM complaints c
@@ -2077,7 +1988,6 @@ def get_analytics():
         assigned_count = status_counts.get("Assigned", 0)
         pending_count = submitted_count + under_review_count + assigned_count + in_progress_count
 
-        # 3. Priority Breakdown
         cursor.execute(f"""
             SELECT c.priority, COUNT(*) AS count
             FROM complaints c
@@ -2089,7 +1999,6 @@ def get_analytics():
         critical_count = priority_counts.get("Critical", 0)
         high_count = priority_counts.get("High", 0)
 
-        # 4. Department / Category Distribution
         cursor.execute(f"""
             SELECT c.category, COUNT(*) AS count
             FROM complaints c
@@ -2099,7 +2008,6 @@ def get_analytics():
         """, c_params)
         category_rows = cursor.fetchall()
 
-        # 5. Resident Feedback Rating Average
         cursor.execute(f"""
             SELECT AVG(f.rating) AS avg_rating, COUNT(*) AS total_feedbacks
             FROM feedback f
@@ -2110,7 +2018,6 @@ def get_analytics():
         avg_rating = round(float(feedback_stat["avg_rating"]), 1) if feedback_stat and feedback_stat["avg_rating"] is not None else None
         total_feedbacks = feedback_stat["total_feedbacks"] if feedback_stat else 0
 
-        # 6. Average AI Confidence / Priority Score
         cursor.execute(f"""
             SELECT AVG(ai.priority_score) AS avg_score, COUNT(*) AS assessed_count
             FROM ai_priority_assessments ai
@@ -2120,7 +2027,6 @@ def get_analytics():
         ai_stat = cursor.fetchone()
         avg_ai_score = round(float(ai_stat["avg_score"]), 1) if ai_stat and ai_stat["avg_score"] is not None else None
 
-        # 7. Average resolution time
         turnaround_parts = ["h.new_status = 'Resolved'"] + where_parts
         turnaround_where = "WHERE " + " AND ".join(turnaround_parts)
         cursor.execute(f"""
@@ -2132,7 +2038,6 @@ def get_analytics():
         turnaround_stat = cursor.fetchone()
         avg_turnaround = round(float(turnaround_stat["avg_hours"]), 1) if turnaround_stat and turnaround_stat["avg_hours"] is not None else None
 
-        # 8. Ward Distribution
         cursor.execute(f"""
             SELECT c.ward_office, COUNT(*) AS total_count,
                    SUM(CASE WHEN c.priority = 'Critical' THEN 1 ELSE 0 END) AS critical_count,
@@ -2149,7 +2054,6 @@ def get_analytics():
             w["high_count"] = int(w.get("high_count") or 0)
             w["resolved_count"] = int(w.get("resolved_count") or 0)
 
-        # 9. Recent Complaints (latest 5)
         cursor.execute(f"""
             SELECT c.complaint_id, c.title, c.category, c.ward_office, c.priority, c.status, c.created_at, u.full_name AS citizen_name
             FROM complaints c

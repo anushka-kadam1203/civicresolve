@@ -6,8 +6,8 @@
   <title>CivicResolve — Sign In</title>
   <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script id="tailwind-config">
+<script src="https://cdn.tailwindcss.com"></script>
+<script id="tailwind-config">
     tailwind.config = {
       darkMode: "class",
       theme: {
@@ -58,8 +58,8 @@
         }
       }
     };
-  </script>
-  <style>
+</script>
+<style>
     @layer base {
       html, body { margin: 0; padding: 0; }
       body { overscroll-behavior-y: none; }
@@ -68,7 +68,7 @@
 </head>
 <body class="bg-surface font-body-md text-on-surface min-h-full flex items-center justify-center p-4 antialiased">
   <main class="w-full max-w-md flex flex-col gap-4">
-    <!-- Minimal Brand Header -->
+
     <div class="flex flex-col items-center text-center gap-2 mb-1">
       <div class="w-12 h-12 rounded-2xl bg-primary-container text-on-primary flex items-center justify-center shadow-md">
         <span class="material-symbols-outlined text-[26px]">account_balance</span>
@@ -79,12 +79,10 @@
       </div>
     </div>
 
-    <!-- Unified Auth Card -->
     <div class="bg-surface-container-lowest rounded-2xl p-6 shadow-sm border border-surface-container-highest/60">
       <div id="auth-error-box" class="hidden mb-4 p-3 rounded-lg bg-error-container text-on-error-container font-body-sm text-sm border border-error/20"></div>
       <div id="auth-success-box" class="hidden mb-4 p-3 rounded-lg bg-surface-container text-on-tertiary-container font-body-sm text-sm font-medium"></div>
 
-      <!-- SIGN IN FORM -->
       <form id="form-signin" class="flex flex-col gap-4" novalidate onsubmit="event.preventDefault(); handleLogin();">
         <div class="flex flex-col gap-1.5">
           <label class="font-label-md text-label-md text-on-surface-variant" for="signin-email">Email</label>
@@ -144,7 +142,6 @@
         </div>
       </form>
 
-      <!-- CITIZEN REGISTRATION FORM -->
       <form id="form-register" class="hidden flex flex-col gap-4" novalidate onsubmit="event.preventDefault(); handleRegisterCitizen();">
         <div class="flex flex-col gap-1.5">
           <label class="font-label-md text-label-md text-on-surface-variant" for="reg-name">Full Name</label>
@@ -248,7 +245,6 @@
     </div>
   </main>
 
-  <!-- FORGOT PASSWORD MODAL -->
   <div id="forgot-password-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
     <div class="bg-surface-container-lowest rounded-2xl p-6 w-full max-w-md shadow-2xl border border-surface-container-highest">
       <div class="flex items-center justify-between pb-3 border-b border-surface-container-highest">
@@ -278,9 +274,8 @@
     </div>
   </div>
 
-  <script>
+<script>
     const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
     function showError(msg) {
       const errBox = document.getElementById('auth-error-box');
       const okBox = document.getElementById('auth-success-box');
@@ -290,7 +285,6 @@
         errBox.classList.remove('hidden');
       }
     }
-
     function showSuccess(msg) {
       const errBox = document.getElementById('auth-error-box');
       const okBox = document.getElementById('auth-success-box');
@@ -300,12 +294,10 @@
         okBox.classList.remove('hidden');
       }
     }
-
     function clearMessages() {
       document.getElementById('auth-error-box')?.classList.add('hidden');
       document.getElementById('auth-success-box')?.classList.add('hidden');
     }
-
     function setMode(mode) {
       clearMessages();
       const formSignin = document.getElementById('form-signin');
@@ -321,7 +313,6 @@
         if (subtitle) subtitle.textContent = 'Sign in with your account credentials';
       }
     }
-
     function togglePasswordVisibility(inputId, iconId) {
       const input = document.getElementById(inputId);
       const icon = document.getElementById(iconId);
@@ -334,12 +325,10 @@
         icon.textContent = 'visibility';
       }
     }
-
     async function handleLogin() {
       clearMessages();
       const email = document.getElementById('signin-email').value.trim();
       const password = document.getElementById('signin-password').value;
-
       if (!email) {
         showError('Please enter your email address.');
         return;
@@ -352,12 +341,10 @@
         showError('Please enter your password.');
         return;
       }
-
       const btn = document.getElementById('signin-submit-btn');
       const origHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<span>Signing in...</span>';
-
       try {
         const res = await fetch('/api/login', {
           method: 'POST',
@@ -374,7 +361,6 @@
         if (!res.ok) {
           throw new Error(data.message || 'Sign in failed.');
         }
-
         const role = data.user && data.user.role;
         const target = data.redirect_url || (role === 'admin' ? '/admin' : role === 'officer' ? '/officer' : '/citizen');
         window.location.href = target;
@@ -384,14 +370,12 @@
         btn.innerHTML = origHtml;
       }
     }
-
     async function handleRegisterCitizen() {
       clearMessages();
       const full_name = document.getElementById('reg-name').value.trim();
       const email = document.getElementById('reg-email').value.trim();
       const ward_office = document.getElementById('reg-ward').value;
       const password = document.getElementById('reg-password').value;
-
       if (!full_name) {
         showError('Please enter your full name.');
         return;
@@ -408,12 +392,10 @@
         showError('Password must be at least 8 characters long.');
         return;
       }
-
       const btn = document.getElementById('reg-submit-btn');
       const origHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<span>Creating Citizen Account...</span>';
-
       try {
         const res = await fetch('/api/register', {
           method: 'POST',
@@ -430,7 +412,6 @@
         if (!res.ok) {
           throw new Error(data.message || 'Registration failed.');
         }
-
         showSuccess('Citizen account created successfully! Redirecting to your dashboard...');
         setTimeout(() => {
           window.location.href = data.redirect_url || '/citizen';
@@ -441,7 +422,6 @@
         btn.innerHTML = origHtml;
       }
     }
-
     function openForgotPasswordModal() {
       const modal = document.getElementById('forgot-password-modal');
       const msg = document.getElementById('forgot-modal-msg');
@@ -451,17 +431,14 @@
       msg.textContent = '';
       modal.classList.remove('hidden');
     }
-
     function closeForgotPasswordModal() {
       document.getElementById('forgot-password-modal').classList.add('hidden');
     }
-
     async function handleForgotPassword() {
       const email = document.getElementById('forgot-email').value.trim();
       const newPassword = document.getElementById('forgot-new-password').value;
       const msg = document.getElementById('forgot-modal-msg');
       const submitBtn = document.getElementById('forgot-submit-btn');
-
       if (!email || !EMAIL_REGEX.test(email)) {
         msg.className = 'my-3 p-3 rounded-lg bg-error-container text-on-error-container font-body-sm text-sm';
         msg.textContent = 'Please enter a valid email address.';
@@ -474,11 +451,9 @@
         msg.classList.remove('hidden');
         return;
       }
-
       const origText = submitBtn.textContent;
       submitBtn.disabled = true;
       submitBtn.textContent = 'Updating...';
-
       try {
         const res = await fetch('/api/forgot-password', {
           method: 'POST',
@@ -487,7 +462,6 @@
         });
         const data = await res.json();
         if (!res.ok) throw new Error(data.message || 'Failed to reset password');
-
         msg.className = 'my-3 p-3 rounded-lg bg-surface-container text-on-tertiary-container font-body-sm text-sm font-medium';
         msg.textContent = data.message;
         msg.classList.remove('hidden');
@@ -503,6 +477,6 @@
         submitBtn.textContent = origText;
       }
     }
-  </script>
+</script>
 </body>
 </html>

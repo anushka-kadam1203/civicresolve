@@ -90,7 +90,7 @@ URGENCY_AMPLIFIERS = [
 ]
 
 def _assess_complaint_priority_rules(title: str, description: str, category: str, location: str = "") -> dict:
-   
+
     title_text = (title or "").strip()
     desc_text = (description or "").strip()
     cat_text = (category or "").strip().lower()
@@ -187,7 +187,7 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
 
 
 def _load_priority_model():
-  
+
     global _PRIORITY_MODEL, _MODEL_LOAD_ATTEMPTED
     if _MODEL_LOAD_ATTEMPTED:
         return _PRIORITY_MODEL
@@ -197,7 +197,7 @@ def _load_priority_model():
     try:
         _PRIORITY_MODEL = joblib.load(_MODEL_PATH)
     except Exception as exc:
-      
+
         print(f"WARNING: Could not load trained priority model: {exc}")
         _PRIORITY_MODEL = None
     return _PRIORITY_MODEL
