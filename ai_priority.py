@@ -1,10 +1,3 @@
-"""
-CivicResolve - AI-Based Municipal Complaint Priority Assessment Module
-Analyzes complaint content (title, description, category, location) using NLP heuristic rules
-and semantic severity scoring to predict priority (Low, Medium, High, Critical)
-and generate actionable municipal triage recommendations.
-"""
-
 import re
 import os
 
@@ -17,7 +10,7 @@ _MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "priority
 _PRIORITY_MODEL = None
 _MODEL_LOAD_ATTEMPTED = False
 
-# Category baseline weights (0-30)
+
 CATEGORY_BASE_WEIGHTS = {
     "electricity": 28.0,
     "drainage": 25.0,
@@ -31,7 +24,7 @@ CATEGORY_BASE_WEIGHTS = {
     "other": 18.0
 }
 
-# Category to primary municipal department mapping
+
 CATEGORY_DEPT_MAPPING = {
     "electricity": "Electricity",
     "drainage": "Drainage",
@@ -45,7 +38,7 @@ CATEGORY_DEPT_MAPPING = {
     "other": "Roads"
 }
 
-# High-risk & hazard keyword patterns
+
 CRITICAL_PATTERNS = [
     r"\b(open\s+manholes?|uncovered\s+manholes?)\b",
     r"\b(live\s+wires?|exposed\s+wires?|hanging\s+wires?|sparking\s+wires?)\b",
@@ -97,13 +90,7 @@ URGENCY_AMPLIFIERS = [
 ]
 
 def _assess_complaint_priority_rules(title: str, description: str, category: str, location: str = "") -> dict:
-    """
-    Evaluates complaint text and category to produce:
-    - priority_score (float, 0-100)
-    - predicted_priority ('Low', 'Medium', 'High', 'Critical')
-    - ai_recommendation (str: actionable resolution guidance)
-    - suggested_department (str)
-    """
+   
     title_text = (title or "").strip()
     desc_text = (description or "").strip()
     cat_text = (category or "").strip().lower()
@@ -111,10 +98,8 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
 
     combined_text = f"{title_text} {desc_text} {loc_text}".lower()
 
-    # 1. Base score from category
     score = CATEGORY_BASE_WEIGHTS.get(cat_text, 18.0)
 
-    # 2. Check Critical patterns
     critical_matches = []
     for pat in CRITICAL_PATTERNS:
         match = re.search(pat, combined_text, re.IGNORECASE)
@@ -124,7 +109,6 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
     if critical_matches:
         score += 45.0 + min(len(critical_matches) * 5.0, 15.0)
 
-    # 3. Check High patterns
     high_matches = []
     for pat in HIGH_PATTERNS:
         match = re.search(pat, combined_text, re.IGNORECASE)
@@ -134,7 +118,6 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
     if high_matches:
         score += 24.0 + min(len(high_matches) * 4.0, 12.0)
 
-    # 4. Check Medium patterns
     medium_matches = []
     for pat in MEDIUM_PATTERNS:
         match = re.search(pat, combined_text, re.IGNORECASE)
@@ -144,7 +127,6 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
     if medium_matches and not critical_matches and not high_matches:
         score += 15.0 + min(len(medium_matches) * 3.0, 10.0)
 
-    # 5. Check Low patterns
     low_matches = []
     for pat in LOW_PATTERNS:
         match = re.search(pat, combined_text, re.IGNORECASE)
@@ -154,15 +136,12 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
     if low_matches and not critical_matches and not high_matches:
         score -= 10.0
 
-    # 6. Urgency amplifiers
     for pattern, weight in URGENCY_AMPLIFIERS:
         if re.search(pattern, combined_text, re.IGNORECASE):
             score += weight
 
-    # 7. Clamp score to 5.0 - 99.0
     score = max(5.0, min(99.0, score))
 
-    # 8. Determine priority classification
     if score >= 80.0:
         predicted_priority = "Critical"
     elif score >= 60.0:
@@ -172,10 +151,8 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
     else:
         predicted_priority = "Low"
 
-    # Identify primary department
     dept = CATEGORY_DEPT_MAPPING.get(cat_text, "Roads")
 
-    # 9. Formulate comprehensive AI recommendation
     if predicted_priority == "Critical":
         recommendation = (
             f"CRITICAL SEVERITY (Score: {score:.1f}/100). Imminent public safety hazard detected. "
@@ -210,7 +187,7 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
 
 
 def _load_priority_model():
-    """Load the trained Random Forest pipeline once, if its dependencies and file exist."""
+  
     global _PRIORITY_MODEL, _MODEL_LOAD_ATTEMPTED
     if _MODEL_LOAD_ATTEMPTED:
         return _PRIORITY_MODEL
@@ -220,27 +197,15 @@ def _load_priority_model():
     try:
         _PRIORITY_MODEL = joblib.load(_MODEL_PATH)
     except Exception as exc:
-        # Keep the app available; rule-based assessment remains the safe fallback.
+      
         print(f"WARNING: Could not load trained priority model: {exc}")
         _PRIORITY_MODEL = None
     return _PRIORITY_MODEL
 
 
 def assess_complaint_priority(title: str, description: str, category: str, location: str = "") -> dict:
-    """
-    High-Accuracy Hybrid Municipal AI Priority Engine:
-    Combines NLP Domain Severity Triage with the trained Random Forest classifier.
-    
-    1. Evaluates domain patterns (Critical safety hazards like live sparking wires,
-       open manholes, gas leaks, road collapses, sewer bursts).
-    2. Runs the trained Random Forest NLP classifier to extract learned feature patterns.
-    3. Blends statistical prediction with domain risk evaluation so life-threatening
-       and high-urgency civic issues are never misclassified as Medium/Low.
-    """
-    # 1. Compute expert NLP rule-based triage score & classification
     rule_result = _assess_complaint_priority_rules(title, description, category, location)
-    
-    # 2. Check if trained model is available
+
     model = _load_priority_model()
     if model is None:
         rule_result["model_used"] = "nlp_domain_heuristics"
@@ -262,15 +227,10 @@ def assess_complaint_priority(title: str, description: str, category: str, locat
             probabilities = model.predict_proba([issue_text])[0]
             confidence = float(max(probabilities))
 
-        # Hybrid Decision Logic:
-        # Domain safety rules take precedence when high/critical risk is identified,
-        # ensuring dangerous civic complaints are accurately prioritized.
         rule_priority = rule_result["predicted_priority"]
         rule_score = rule_result["priority_score"]
         dept = rule_result["suggested_department"]
 
-        # If rule-based analysis identified a Low priority issue with clear Low patterns and low score,
-        # do not let the weak baseline model inflate it to Medium.
         if rule_priority == "Low" and rule_score <= 30.0:
             final_priority = "Low"
             final_score = rule_score
@@ -279,7 +239,6 @@ def assess_complaint_priority(title: str, description: str, category: str, locat
         else:
             severity_rank = {"Low": 1, "Medium": 2, "High": 3, "Critical": 4}
 
-            # If rule engine detects a higher severity risk than RF or vice versa
             if severity_rank.get(rule_priority, 2) >= severity_rank.get(rf_priority, 2):
                 final_priority = rule_priority
                 final_score = rule_score

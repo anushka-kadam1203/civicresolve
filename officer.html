@@ -1,848 +1,1198 @@
 <!DOCTYPE html>
 
-<html class="h-full" lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "on-primary": "#ffffff", "secondary-fixed": "#dce1ff", "on-secondary-fixed-variant": "#264191", "surface-container": "#e5eeff", "on-background": "#0b1c30", "on-surface-variant": "#45464d", "primary-fixed": "dae2fd", "surface-dim": "#cbdbf5", "inverse-primary": "#bec6e0", "tertiary-fixed": "#89f5e7", "on-secondary-container": "#1d3989", "primary-container": "#131b2e", "secondary-fixed-dim": "#b6c4ff", "on-surface": "#0b1c30", "on-error-container": "#93000a", "primary-fixed-dim": "#bec6e0", "surface": "#f8f9ff", "on-primary-fixed-variant": "#3f465c", "inverse-on-surface": "#eaf1ff", "on-tertiary-container": "#0c9488", "surface-container-high": "#dce9ff", "surface-container-low": "#eff4ff", "on-secondary-fixed": "#00164e", "surface-bright": "#f8f9ff", "surface-tint": "#565e74", "background": "#f8f9ff", "secondary": "#4059aa", "on-tertiary-fixed": "#00201d", "outline": "#76777d", "on-tertiary": "#ffffff", "on-error": "#ffffff", "tertiary": "#000000", "inverse-surface": "#213145", "surface-container-highest": "#d3e4fe", "primary": "#000000", "tertiary-container": "#00201d", "surface-variant": "#d3e4fe", "error": "#ba1a1a", "error-container": "#ffdad6", "secondary-container": "#8fa7fe", "on-primary-container": "#7c839b", "tertiary-fixed-dim": "#6bd8cb", "on-primary-fixed": "#131b2e", "on-tertiary-fixed-variant": "#005049", "outline-variant": "#c6c6cd" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "margin": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter-mobile": "1rem", "margin-mobile": "1rem" }, fontFamily: { "label-md": ["Public Sans"], "label-lg": ["Public Sans"], "body-md": ["Public Sans"], "headline-sm": ["Public Sans"], "label-mono": ["JetBrains Mono"], "body-lg": ["Public Sans"], "headline-lg": ["Public Sans"], "headline-xl-mobile": ["Public Sans"], "headline-xl": ["Public Sans"], "body-sm": ["Public Sans"], "headline-md": ["Public Sans"], "headline-lg-mobile": ["Public Sans"] }, fontSize: { "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }], "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.04em", "fontWeight": "500" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-xl-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface font-body-md text-on-surface flex flex-col min-h-full antialiased"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><img alt="CivicResolve Brand Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5d-kp2tme_W8-ZsdIx8Er7FIZeteRfsQKxbdpRzbkD4tKUL9mwSyEDDAKT_cwZEz5i91aLICZbAXy6Q1bV03T0A1tAjmhY6IpXXIEoJoyYKUw0cp3EDamrP0I_ciRKukNK2ULTE8z8xe88CLzQsmzRL7ZJD7U5TOSVu7X_cvtWkMGN11Nt1BxmoOHdFR2JxRguCl_0svDLLsTsBOHiNzz4gPwsGahURpavkoc02hZjMNzhxfgwRdq"/><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface truncate">CivicResolve</span><span class="font-label-md text-label-md text-secondary truncate">Officer Portal</span></div></div><div class="flex items-center gap-space-xs shrink-0">
-  <button aria-label="Notifications" class="w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-full focus:outline-none focus:bg-surface-container">
-    <span class="material-symbols-outlined text-[22px]">notifications</span>
-  </button>
-  <button id="logoutBtn" onclick="handleLogout()" title="Sign Out / Logout" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-error-container text-on-error-container hover:bg-error hover:text-on-error transition-all text-label-md font-label-md shadow-sm">
-    <span class="material-symbols-outlined text-[18px]">logout</span>
-    <span class="hidden sm:inline font-semibold">Logout</span>
-  </button>
-</div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface px-gutter-mobile"><div class="flex flex-col w-full pb-8">
-<!-- Officer Identity & Shift Context Bar -->
-<section class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-md mb-space-md flex flex-col gap-space-sm">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-space-sm min-w-0">
-<div class="relative w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 overflow-hidden">
-<img class="w-full h-full object-cover" data-alt="Close up realistic portrait photo of a professional South Asian municipal officer in crisp formal civic department attire with warm confident expression, gentle office lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPh6vVOgn5tT-3rzlRQL5hiZ3ohjEX87vG4ZaZkCGaavYKgLA7KGc1MTVzIG7ap48Hbf1r_UOef_PiKCO7O0lStlYADRbf-g_1ChRRrjBmiEXkL2tGYAVi9i3GRRmAYWrohtEHzei95wLzGvZZfRiDaVD29hASOd-9ym0g0_Y_QSJKeUcOtzbhH1rWYI8hn0qvrvFhCN5m6eIsG2NEO-LJJuLWBice9n9ZzxeRBNO5bcGjts36w3lc"/>
-<span class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full"></span>
-</div>
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-1.5">
-<span class="font-headline-sm text-headline-sm text-on-surface truncate">Rajesh Kumar</span>
-<span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
-</div>
-<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Public Works &amp; Sanitation Dept</span>
-</div>
-</div>
-<div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-secondary-container shrink-0">
-<span class="w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
-<span class="font-label-mono text-label-mono font-medium">Duty Active</span>
-</div>
-</div>
-<div class="flex items-center justify-between pt-1 text-on-surface-variant">
-<div class="flex items-center gap-1 text-label-mono font-label-mono text-on-surface-variant">
-<span class="material-symbols-outlined text-[16px]">badge</span>
-<span>ID #PW-8492</span>
-</div>
-<div class="flex items-center gap-1 text-label-mono font-label-mono text-on-surface-variant">
-<span class="material-symbols-outlined text-[16px]">schedule</span>
-<span>Shift: 08:00 - 17:00</span>
-</div>
-</div>
-</section>
-<!-- Metric Summary Cards (2x2 Mobile Grid) -->
-<section class="grid grid-cols-2 gap-space-sm mb-space-md">
-<!-- Card 1: Total Complaints -->
-<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between text-on-surface-variant mb-1">
-<span class="font-label-md text-label-md">Total Complaints</span>
-<span class="material-symbols-outlined text-[18px]">inbox</span>
-</div>
-<div class="flex items-baseline gap-2">
-<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">48</span>
-<span class="font-label-mono text-label-mono text-on-surface-variant">Total</span>
-</div>
-</div>
-<!-- Card 2: Pending Complaints -->
-<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between text-on-surface-variant mb-1">
-<span class="font-label-md text-label-md">Pending</span>
-<span class="material-symbols-outlined text-[18px]">pending_actions</span>
-</div>
-<div class="flex items-center justify-between">
-<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">12</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono">Slate</span>
-</div>
-</div>
-<!-- Card 3: High/Critical Priority -->
-<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between text-error mb-1">
-<span class="font-label-md text-label-md">Urgent Critical</span>
-<span class="material-symbols-outlined text-[18px]">warning</span>
-</div>
-<div class="flex items-center justify-between">
-<span class="font-headline-lg-mobile text-headline-lg-mobile text-error">5</span>
-<span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono animate-pulse">
-<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
-          Urgent
-        </span>
-</div>
-</div>
-<!-- Card 4: Resolved Today -->
-<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
-<div class="flex items-center justify-between text-on-surface-variant mb-1">
-<span class="font-label-md text-label-md">Resolved Today</span>
-<span class="material-symbols-outlined text-[18px] text-on-tertiary-container">task_alt</span>
-</div>
-<div class="flex items-center justify-between">
-<span class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">31</span>
-<span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-tertiary-container font-label-mono text-label-mono">Teal</span>
-</div>
-</div>
-</section>
-<!-- Live Toast Alert Banner (Hidden by default, triggered via JS) -->
-<div class="hidden mb-space-md p-space-md rounded-xl bg-primary text-on-primary shadow-lg flex items-center justify-between transition-all" id="toastNotification">
-<div class="flex items-center gap-2">
-<span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
-<span class="font-body-sm text-body-sm" id="toastMessage">Ticket updated successfully.</span>
-</div>
-<button class="text-on-primary opacity-80 hover:opacity-100" onclick="dismissToast()">
-<span class="material-symbols-outlined text-[18px]">close</span>
-</button>
-</div>
-<!-- Search & Queue Controls -->
-<section class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-md flex flex-col gap-space-sm">
-<!-- Search Bar -->
-<div class="relative w-full">
-<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
-<input class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:bg-surface-container-lowest transition-colors" id="searchInput" oninput="handleSearchFilter()" placeholder="Search complaint ID, keyword, or ward..." type="text"/>
-</div>
-<!-- Filter Pills (Horizontal Scroll) -->
-<div class="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none">
-<button class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-primary text-on-primary" data-filter="all" onclick="setFilter('all')">
-        All Active (3)
-      </button>
-<button class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="urgent" onclick="setFilter('urgent')">
-        Critical Queue (2)
-      </button>
-<button class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="drainage" onclick="setFilter('drainage')">
-        Drainage
-      </button>
-<button class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="water" onclick="setFilter('water')">
-        Water &amp; Sanitation
-      </button>
-<button class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="streetlights" onclick="setFilter('streetlights')">
-        Streetlights
-      </button>
-</div>
-<!-- Triage Sorting Directive -->
-<div class="flex items-center gap-1.5 pt-1 text-on-surface-variant">
-<span class="material-symbols-outlined text-[16px] text-secondary">sort</span>
-<span class="font-label-mono text-label-mono">Sorted by: Urgency (AI Priority) first, then Submission Age</span>
-</div>
-</section>
-<!-- Complaint Management Queue Cards -->
-<section class="flex flex-col gap-space-sm mb-space-md" id="queueContainer">
-<!-- Complaint Card 1 -->
-<article class="complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm transition-all" data-category="drainage" data-id="CR-2024-1102" data-priority="critical" data-ward="7">
-<div class="flex items-start justify-between gap-2">
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-2 mb-1">
-<span class="font-label-mono text-label-mono font-medium text-secondary">#CR-2024-1102</span>
-<span class="font-label-mono text-label-mono text-on-surface-variant">2h ago</span>
-</div>
-<h2 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Open Drainage Manhole near Primary School</h2>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono font-medium shrink-0 flex items-center gap-1">
-<span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
-          CRITICAL
-        </span>
-</div>
-<div class="flex items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">location_on</span>
-          Baner
-        </span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">category</span>
-          Drainage
-        </span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span class="ticket-status-badge font-label-mono text-label-mono text-secondary">Under Review</span>
-</div>
-<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
-<div class="flex items-center gap-2 min-w-0">
-<span class="material-symbols-outlined text-secondary text-[18px]">psychology</span>
-<span class="font-label-md text-label-md text-on-surface-variant truncate">AI Model Confidence: 94% (Hazardous Zone)</span>
-</div>
-<button class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-on-surface-variant transition-colors flex items-center gap-1 shrink-0" onclick="openReviewModal('CR-2024-1102')">
-          Review &amp; Assign
-          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-</button>
-</div>
-</article>
-<!-- Complaint Card 2 -->
-<article class="complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm transition-all" data-category="water" data-id="CR-2024-1098" data-priority="critical" data-ward="3">
-<div class="flex items-start justify-between gap-2">
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-2 mb-1">
-<span class="font-label-mono text-label-mono font-medium text-secondary">#CR-2024-1098</span>
-<span class="font-label-mono text-label-mono text-on-surface-variant">5h ago</span>
-</div>
-<h2 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Major Water Main Burst flooding Main Street</h2>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-surface-container-highest text-on-secondary-container font-label-mono text-label-mono font-medium shrink-0">
-          HIGH
-        </span>
-</div>
-<div class="flex items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">location_on</span>
-          Kharadi
-        </span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">water_drop</span>
-          Water Supply
-        </span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span class="ticket-status-badge font-label-mono text-label-mono text-on-surface">Assigned</span>
-</div>
-<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
-<div class="flex items-center gap-2 min-w-0">
-<span class="material-symbols-outlined text-secondary text-[18px]">psychology</span>
-<span class="font-label-md text-label-md text-on-surface-variant truncate">AI Model Confidence: 89% (Infrastructure risk)</span>
-</div>
-<button class="px-3.5 py-1.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-on-surface-variant transition-colors flex items-center gap-1 shrink-0" onclick="openReviewModal('CR-2024-1098')">
-          Review &amp; Assign
-          <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
-</button>
-</div>
-</article>
-<!-- Complaint Card 3 -->
-<article class="complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm transition-all" data-category="streetlights" data-id="CR-2024-1082" data-priority="medium" data-ward="4">
-<div class="flex items-start justify-between gap-2">
-<div class="flex flex-col min-w-0">
-<div class="flex items-center gap-2 mb-1">
-<span class="font-label-mono text-label-mono font-medium text-secondary">#CR-2024-1082</span>
-<span class="font-label-mono text-label-mono text-on-surface-variant">1d ago</span>
-</div>
-<h2 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">Faulty Streetlight on 8th Avenue</h2>
-</div>
-<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant font-label-mono text-label-mono font-medium shrink-0">
-          MEDIUM
-        </span>
-</div>
-<div class="flex items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">location_on</span>
-          Hadapsar
-        </span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span class="flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">lightbulb</span>
-          Streetlights
-        </span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span class="ticket-status-badge font-label-mono text-label-mono text-on-surface-variant">In Progress</span>
-</div>
-<div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between">
-<div class="flex items-center gap-2 min-w-0">
-<span class="material-symbols-outlined text-secondary text-[18px]">psychology</span>
-<span class="font-label-md text-label-md text-on-surface-variant truncate">AI Model Confidence: 78% (Night pedestrian safety)</span>
-</div>
-<button class="px-3.5 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md hover:bg-surface-container-highest transition-colors flex items-center gap-1 shrink-0" onclick="openReviewModal('CR-2024-1082')">
-          Review &amp; Update
-          <span class="material-symbols-outlined text-[16px]">edit</span>
-</button>
-</div>
-</article>
-</section>
-<!-- Empty Search Result State (Hidden by default) -->
-<div class="hidden flex-col items-center justify-center p-space-xl bg-surface-container-lowest rounded-xl text-center mb-space-md" id="noResultsState">
-<span class="material-symbols-outlined text-outline text-[48px] mb-2">manage_search</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">No tickets match criteria</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Try searching by another keyword, ward ID, or resetting the filter chip.</p>
-<button class="mt-3 px-4 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md" onclick="resetFilters()">Clear Filters</button>
-</div>
-<!-- Interactive Review & AI Recommendation Modal (Fixed Overlay) -->
-<div class="fixed inset-0 z-[60] bg-primary/60 backdrop-blur-sm hidden items-center justify-center p-3 pb-20 overflow-y-auto" id="reviewModal">
-<div class="w-full max-w-xl bg-surface-container-lowest rounded-2xl shadow-xl flex flex-col max-h-[calc(100dvh-7rem)] overflow-hidden animate-in fade-in slide-in-from-bottom duration-200">
-<!-- Modal Navigation Header -->
-<div class="p-space-md bg-surface-container-low flex items-center justify-between shrink-0">
-<div class="flex items-center gap-2 min-w-0">
-<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-label-mono" id="modalTicketBadge">#CR-2024-1102</span>
-<span class="font-label-lg text-label-lg text-on-surface truncate">Triage Resolution Workbench</span>
-</div>
-<button aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface" onclick="closeReviewModal()">
-<span class="material-symbols-outlined text-[20px]">close</span>
-</button>
-</div>
-<!-- Modal Body (Scrollable) -->
-<div class="p-space-md overflow-y-auto flex flex-col gap-space-md">
-<!-- Incident Core Header -->
-<div class="flex flex-col gap-1">
-<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modalTitle">Open Drainage Manhole near Primary School</h3>
-<div class="flex items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
-<span class="flex items-center gap-1" id="modalWard">
-<span class="material-symbols-outlined text-[16px]">location_on</span> Kothrud - Near MIT College
-            </span>
-</div>
-<div class="flex items-center gap-2 mt-1 text-label-md font-label-md text-on-surface-variant">
-<span class="material-symbols-outlined text-[16px]">person</span>
-<span>Citizen: Sunita Verma (+91 98234-XXXXX)</span>
-</div>
-</div>
-<!-- Incident Photo Attachment -->
-<div class="relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-high">
-<img class="w-full h-full object-cover" data-alt="High-resolution civic inspection photo showing an uncovered dangerous road storm drainage pit on an urban pedestrian sidewalk near municipal street sign." id="modalImage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE4w4vaZpJrYiSYQ7z8plGAdDflcgo62VuQZtxRh-p-wF5W263kj7uAkwp-bT24ShYfknBOGmn3nQW8J7or9lt0vpRfKXCm3d8MaOMlo9OZ0IPogDF5gfP_Zv45PNDo_38tdWXYWd7UqEJPdy6mcYm-vl_MgY9MF_9X7mVmeqph6zVw3RDF4vCN2lUB8-r3TV-GDMnblP9oYhy45nv86OqunQCf0HqGYnuXI8sdsWgpSmgH3UUB5wQ"/>
-<div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-primary/80 backdrop-blur text-on-primary font-label-mono text-label-mono flex items-center gap-1">
-<span class="material-symbols-outlined text-[14px]">photo_camera</span>
-<span>Citizen Uploaded Evidence</span>
-</div>
-</div>
-<!-- AI Classification & Recommendation Container -->
-<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm relative overflow-hidden">
-<div class="flex items-center justify-between">
-<div class="flex items-center gap-1.5 text-secondary">
-<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
-<span class="font-label-lg text-label-lg font-bold">AI Insights &amp; Recommendation</span>
-</div>
-<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono" id="modalAiBadge">CRITICAL</span>
-</div>
-<div class="grid grid-cols-2 gap-2 text-label-md font-label-md">
-<div class="bg-surface-container-lowest p-2 rounded-lg">
-<span class="text-on-surface-variant block mb-0.5">Predicted Dept</span>
-<span class="font-bold text-on-surface" id="modalAiDept">Drainage &amp; Sanitation</span>
-</div>
-<div class="bg-surface-container-lowest p-2 rounded-lg">
-<span class="text-on-surface-variant block mb-0.5">Risk Score</span>
-<span class="font-bold text-error" id="modalAiScore">94 / 100 Priority</span>
-</div>
-</div>
-<div class="text-body-sm font-body-sm text-on-surface bg-surface-container-lowest p-2.5 rounded-lg">
-<p id="modalAiExplanation">Keywords indicate a hazardous open pit immediately adjacent to school boundary. Heavy foot traffic raises immediate pedestrian safety risk.</p>
-</div>
-<p class="font-label-mono text-label-mono text-on-surface-variant opacity-80 italic">
-            Simulated AI Model for Academic Demo (Model trained on municipal civic dataset v4.2)
-          </p>
-</div>
-<!-- Officer Controls Section -->
-<div class="flex flex-col gap-space-sm bg-surface-container-lowest rounded-xl">
-<span class="font-label-lg text-label-lg text-on-surface">Officer Command Controls</span>
-<!-- Department Assignment -->
-<div class="flex flex-col gap-1">
-<label class="font-label-md text-label-md text-on-surface-variant" for="deptSelect">Assign Department</label>
-<select class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="deptSelect">
-<option value="Public Works Department">Public Works Department (PWD)</option>
-<option value="Water Board &amp; Drainage">Water Board &amp; Sanitation</option>
-<option value="Electrical Grid Authority">Electrical Grid &amp; Streetlights</option>
-<option value="Health &amp; Solid Waste Management">Health &amp; Solid Waste Management</option>
-</select>
-</div>
-<!-- Priority Adjustment Override -->
-<div class="flex flex-col gap-1.5 pt-1">
-<div class="flex items-center justify-between">
-<label class="font-label-md text-label-md text-on-surface-variant">Priority Override</label>
-<span class="font-label-mono text-label-mono text-secondary">Manual Override</span>
-</div>
-<div class="grid grid-cols-4 gap-1.5">
-<button class="priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant" onclick="setOverridePriority('low')" type="button">Low</button>
-<button class="priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant" onclick="setOverridePriority('medium')" type="button">Med</button>
-<button class="priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant" onclick="setOverridePriority('high')" type="button">High</button>
-<button class="priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-error-container text-on-error-container font-bold" onclick="setOverridePriority('critical')" type="button">Crit</button>
-</div>
-<input class="w-full h-10 px-3 mt-1 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none" id="overrideReason" placeholder="Reason for override (Mandatory if altering AI priority)..." type="text"/>
-</div>
-<!-- Status Dropdown -->
-<div class="flex flex-col gap-1 pt-1">
-<label class="font-label-md text-label-md text-on-surface-variant" for="statusSelect">Lifecycle Status</label>
-<select class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none" id="statusSelect">
-<option value="Under Review">Under Review</option>
-<option value="Assigned">Assigned to Crew</option>
-<option value="In Progress">In Progress (Field Tech Dispatched)</option>
-<option value="Resolved">Resolved &amp; Closed</option>
-</select>
-</div>
-<!-- Officer Internal Notes -->
-<div class="flex flex-col gap-1 pt-1">
-<label class="font-label-md text-label-md text-on-surface-variant" for="officerNotes">Internal Notes &amp; Dispatch Instructions</label>
-<textarea class="w-full p-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none" id="officerNotes" placeholder="e.g., Caution barricades required immediately; coordinated with Baner area engineer." rows="2"></textarea>
-</div>
-<!-- Municipal Timeline Audit Trail -->
-<div class="p-space-md rounded-xl bg-surface-container-low mt-2 flex flex-col gap-2">
-<span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
-<span class="material-symbols-outlined text-[16px]">history</span>
-              Audit Trail Log
-            </span>
-<ul class="flex flex-col gap-1.5 font-label-mono text-label-mono text-on-surface-variant" id="auditLogList">
-<li class="flex items-center justify-between">
-<span>Citizen report logged</span>
-<span class="text-outline">T-120m</span>
-</li>
-<li class="flex items-center justify-between text-secondary">
-<span>AI Automated Triage Score: 94</span>
-<span class="text-outline">T-118m</span>
-</li>
-<li class="flex items-center justify-between text-on-surface">
-<span>Officer Kumar viewed details</span>
-<span class="text-outline">Now</span>
-</li>
-</ul>
-</div>
-</div>
-</div>
-<!-- Sticky Action Bar -->
-<div class="p-space-md bg-surface-container-low flex items-center gap-2 shrink-0">
-<button class="flex-1 h-11 px-3 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-on-secondary-container transition-colors flex items-center justify-center gap-1" onclick="confirmAiRecommendation()">
-<span class="material-symbols-outlined text-[18px]">thumb_up</span>
-          Confirm AI Rec
-        </button>
-<button class="flex-1 h-11 px-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-on-surface-variant transition-colors flex items-center justify-center gap-1" onclick="assignDepartmentAction()">
-<span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
-          Assign Dept
-        </button>
-<button class="h-11 px-3 rounded-lg bg-surface-container-high text-on-surface hover:text-on-error font-label-md text-label-md flex items-center justify-center gap-1" onclick="markResolvedAction()">
-<span class="material-symbols-outlined text-[18px] text-on-tertiary-container">done_all</span>
-          Resolve
-        </button>
-</div>
-</div>
-</div>
-</div>
-<!-- Client-side Interactive State Machine -->
-<script>
-  // Live Data Store for Complaint Triage from MySQL
-  let COMPLAINT_STORE = {};
-  let activeTicketId = null;
-  let activeOverridePriority = 'critical';
-  let currentFilter = 'all';
+<html class="h-full" lang="en">
 
-  async function loadOfficerSession() {
-    try {
-      const res = await fetch('/api/me');
-      const data = await res.json();
-      if (data.authenticated && data.user) {
-        const nameEl = document.querySelector('section span.font-headline-sm');
-        if (nameEl) nameEl.textContent = data.user.full_name;
-        const roleEl = document.querySelector('section span.font-body-sm');
-        if (roleEl) roleEl.textContent = `${data.user.role.toUpperCase()} • Civic Operations`;
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    name="viewport" />
+  <meta content="mobile_tab" name="shell-type" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+    rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script
+    id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-container-lowest": "#ffffff", "on-secondary": "#ffffff", "on-primary": "#ffffff", "secondary-fixed": "#dce1ff", "on-secondary-fixed-variant": "#264191", "surface-container": "#e5eeff", "on-background": "#0b1c30", "on-surface-variant": "#45464d", "primary-fixed": "dae2fd", "surface-dim": "#cbdbf5", "inverse-primary": "#bec6e0", "tertiary-fixed": "#89f5e7", "on-secondary-container": "#1d3989", "primary-container": "#131b2e", "secondary-fixed-dim": "#b6c4ff", "on-surface": "#0b1c30", "on-error-container": "#93000a", "primary-fixed-dim": "#bec6e0", "surface": "#f8f9ff", "on-primary-fixed-variant": "#3f465c", "inverse-on-surface": "#eaf1ff", "on-tertiary-container": "#0c9488", "surface-container-high": "#dce9ff", "surface-container-low": "#eff4ff", "on-secondary-fixed": "#00164e", "surface-bright": "#f8f9ff", "surface-tint": "#565e74", "background": "#f8f9ff", "secondary": "#4059aa", "on-tertiary-fixed": "#00201d", "outline": "#76777d", "on-tertiary": "#ffffff", "on-error": "#ffffff", "tertiary": "#000000", "inverse-surface": "#213145", "surface-container-highest": "#d3e4fe", "primary": "#000000", "tertiary-container": "#00201d", "surface-variant": "#d3e4fe", "error": "#ba1a1a", "error-container": "#ffdad6", "secondary-container": "#8fa7fe", "on-primary-container": "#7c839b", "tertiary-fixed-dim": "#6bd8cb", "on-primary-fixed": "#131b2e", "on-tertiary-fixed-variant": "#005049", "outline-variant": "#c6c6cd" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "gutter": "1.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "margin": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter-mobile": "1rem", "margin-mobile": "1rem" }, fontFamily: { "label-md": ["Public Sans"], "label-lg": ["Public Sans"], "body-md": ["Public Sans"], "headline-sm": ["Public Sans"], "label-mono": ["JetBrains Mono"], "body-lg": ["Public Sans"], "headline-lg": ["Public Sans"], "headline-xl-mobile": ["Public Sans"], "headline-xl": ["Public Sans"], "body-sm": ["Public Sans"], "headline-md": ["Public Sans"], "headline-lg-mobile": ["Public Sans"] }, fontSize: { "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }], "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }], "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }], "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.04em", "fontWeight": "500" }], "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }], "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-xl-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }], "headline-xl": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }], "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "600" }] } } } };</script>
+  <style>
+    @layer base {
+
+      html,
+      body {
+        width: 100vw;
+        margin: 0;
+        padding: 0;
       }
-    } catch (e) {
-      console.error('Session load error:', e);
+
+      body {
+        overscroll-behavior-y: none;
+      }
+
+      .pb-safe {
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+
+      .pt-safe {
+        padding-top: env(safe-area-inset-top, 0px);
+      }
+
+      main>:first-child {
+        margin-top: 0 !important;
+      }
+
+      main>:last-child {
+        margin-bottom: 0 !important;
+      }
     }
-  }
 
-  async function loadOfficerComplaints() {
-    try {
-      const res = await fetch('/api/complaints?all=true', { credentials: 'include' });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Failed to load queue');
+    ::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
 
-      const complaints = data.complaints || [];
-      COMPLAINT_STORE = {};
+<body class="bg-surface font-body-md text-on-surface flex flex-col min-h-full antialiased">
+  <header
+    class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm">
+      <div class="flex items-center gap-space-sm min-w-0"><img alt="CivicResolve Brand Logo"
+          class="h-8 w-auto object-contain shrink-0"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5d-kp2tme_W8-ZsdIx8Er7FIZeteRfsQKxbdpRzbkD4tKUL9mwSyEDDAKT_cwZEz5i91aLICZbAXy6Q1bV03T0A1tAjmhY6IpXXIEoJoyYKUw0cp3EDamrP0I_ciRKukNK2ULTE8z8xe88CLzQsmzRL7ZJD7U5TOSVu7X_cvtWkMGN11Nt1BxmoOHdFR2JxRguCl_0svDLLsTsBOHiNzz4gPwsGahURpavkoc02hZjMNzhxfgwRdq" />
+        <div class="flex flex-col min-w-0"><span
+            class="font-label-md text-label-md text-on-surface truncate">CivicResolve</span><span
+            class="font-label-md text-label-md text-secondary truncate">Officer Portal</span></div>
+      </div>
+      <div class="flex items-center gap-space-xs shrink-0">
+        <button id="notifBellBtn" onclick="toggleNotificationsModal()" aria-label="Notifications"
+          class="relative w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-full focus:outline-none focus:bg-surface-container">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span id="notifUnreadDot" class="hidden absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error"></span>
+        </button>
+        <button id="logoutBtn" onclick="handleLogout()" title="Sign Out / Logout"
+          class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-error-container text-on-error-container hover:bg-error hover:text-on-error transition-all text-label-md font-label-md shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          <span class="hidden sm:inline font-semibold">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main class="flex-1 flex flex-col relative w-full pt-16 pb-20 bg-surface px-gutter-mobile">
+    <div class="flex flex-col w-full pb-8">
+      <!-- Officer Identity & Assigned Ward Context Bar -->
+      <section
+        class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-md mb-space-md flex flex-col gap-space-sm">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div
+              class="relative w-11 h-11 rounded-full bg-surface-container-high flex items-center justify-center shrink-0 overflow-hidden">
+              <img class="w-full h-full object-cover"
+                data-alt="Close up realistic portrait photo of a professional South Asian municipal officer in crisp formal civic department attire with warm confident expression, gentle office lighting."
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPh6vVOgn5tT-3rzlRQL5hiZ3ohjEX87vG4ZaZkCGaavYKgLA7KGc1MTVzIG7ap48Hbf1r_UOef_PiKCO7O0lStlYADRbf-g_1ChRRrjBmiEXkL2tGYAVi9i3GRRmAYWrohtEHzei95wLzGvZZfRiDaVD29hASOd-9ym0g0_Y_QSJKeUcOtzbhH1rWYI8hn0qvrvFhCN5m6eIsG2NEO-LJJuLWBice9n9ZzxeRBNO5bcGjts36w3lc" />
+              <span class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full"></span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span id="officerNameText"
+                  class="font-headline-sm text-headline-sm text-on-surface truncate">Officer</span>
+                <span class="material-symbols-outlined text-secondary text-[18px]"
+                  style="font-variation-settings: 'FILL' 1;">verified</span>
+              </div>
+              <span id="officerRoleText" class="font-body-sm text-body-sm text-on-surface-variant truncate">Municipal
+                Field Officer</span>
+            </div>
+          </div>
+          <div
+            class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-fixed text-on-secondary-fixed shrink-0">
+            <span class="material-symbols-outlined text-[16px]">location_city</span>
+            <span id="officerAssignedWardBadge" class="font-label-mono text-label-mono font-semibold">Loading
+              Ward...</span>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-on-surface-variant">
+          <div class="flex items-center gap-1 text-label-mono font-label-mono text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px]">badge</span>
+            <span id="officerEmailText">Officer Jurisdiction</span>
+          </div>
+          <div class="flex items-center gap-1 text-label-mono font-label-mono text-secondary">
+            <span class="material-symbols-outlined text-[16px]">lock</span>
+            <span>Ward-Scoped Access Enforced</span>
+          </div>
+        </div>
+        <div id="unassignedWardBanner"
+          class="hidden p-3 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm">
+          Your officer account does not have an assigned PMC ward yet. Please contact the Municipal Admin to assign your
+          ward.
+        </div>
+      </section>
+      <!-- Metric Summary Cards (2x2 Mobile Grid) -->
+      <section class="grid grid-cols-2 gap-space-sm mb-space-md">
+        <!-- Card 1: Total Complaints -->
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-on-surface-variant mb-1">
+            <span class="font-label-md text-label-md">Total in Ward</span>
+            <span class="material-symbols-outlined text-[18px]">inbox</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="officerStatTotal" class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">0</span>
+            <span class="font-label-mono text-label-mono text-on-surface-variant">Ward Queue</span>
+          </div>
+        </div>
+        <!-- Card 2: Pending Complaints -->
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-on-surface-variant mb-1">
+            <span class="font-label-md text-label-md">Pending</span>
+            <span class="material-symbols-outlined text-[18px]">pending_actions</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="officerStatPending" class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">0</span>
+            <span
+              class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-secondary-container font-label-mono text-label-mono">Open</span>
+          </div>
+        </div>
+        <!-- Card 3: High/Critical Priority -->
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-error mb-1">
+            <span class="font-label-md text-label-md">Urgent Critical</span>
+            <span class="material-symbols-outlined text-[18px]">warning</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="officerStatCritical" class="font-headline-lg-mobile text-headline-lg-mobile text-error">0</span>
+            <span
+              class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono">
+              <span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+              Urgent
+            </span>
+          </div>
+        </div>
+        <!-- Card 4: Resolved -->
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-on-surface-variant mb-1">
+            <span class="font-label-md text-label-md">Resolved</span>
+            <span class="material-symbols-outlined text-[18px] text-on-tertiary-container">task_alt</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="officerStatResolved" class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">0</span>
+            <span
+              class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-tertiary-container font-label-mono text-label-mono">Closed</span>
+          </div>
+        </div>
+      </section>
+      <!-- Live Toast Alert Banner (Hidden by default, triggered via JS) -->
+      <div
+        class="hidden mb-space-md p-space-md rounded-xl bg-primary text-on-primary shadow-lg flex items-center justify-between transition-all"
+        id="toastNotification">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
+          <span class="font-body-sm text-body-sm" id="toastMessage">Ticket updated successfully.</span>
+        </div>
+        <button class="text-on-primary opacity-80 hover:opacity-100" onclick="dismissToast()">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <!-- Search & Queue Controls -->
+      <section
+        class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-md flex flex-col gap-space-sm">
+        <!-- Search Bar -->
+        <div class="relative w-full">
+          <span
+            class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
+          <input
+            class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:bg-surface-container-lowest transition-colors"
+            id="searchInput" oninput="handleSearchFilter()" placeholder="Search complaint ID, keyword, or ward..."
+            type="text" />
+        </div>
+        <!-- Filter Pills (Horizontal Scroll) -->
+        <div class="flex items-center gap-2 overflow-x-auto py-1 scrollbar-none">
+          <button
+            class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-primary text-on-primary"
+            data-filter="all" onclick="setFilter('all')">
+            All in Ward
+          </button>
+          <button
+            class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface"
+            data-filter="mine" onclick="setFilter('mine')">
+            Assigned to Me
+          </button>
+          <button
+            class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface"
+            data-filter="urgent" onclick="setFilter('urgent')">
+            Critical Queue
+          </button>
+          <button
+            class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface"
+            data-filter="drainage" onclick="setFilter('drainage')">
+            Drainage
+          </button>
+          <button
+            class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface"
+            data-filter="water" onclick="setFilter('water')">
+            Water Supply
+          </button>
+          <button
+            class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface"
+            data-filter="streetlights" onclick="setFilter('streetlights')">
+            Streetlights
+          </button>
+          <button
+            class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface"
+            data-filter="roads" onclick="setFilter('roads')">
+            Roads
+          </button>
+          <button
+            class="filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface"
+            data-filter="garbage" onclick="setFilter('garbage')">
+            Garbage
+          </button>
+        </div>
+        <!-- Triage Sorting Directive -->
+        <div class="flex items-center gap-1.5 pt-1 text-on-surface-variant">
+          <span class="material-symbols-outlined text-[16px] text-secondary">sort</span>
+          <span class="font-label-mono text-label-mono">Sorted by: Urgency (AI Priority) first, then Submission
+            Age</span>
+        </div>
+      </section>
+      <!-- Complaint Management Queue Cards -->
+      <section class="flex flex-col gap-space-sm mb-space-md" id="queueContainer">
+        <div class="p-space-lg bg-surface-container-lowest rounded-xl text-center text-on-surface-variant font-body-sm text-body-sm">
+          Loading complaints for your assigned ward...
+        </div>
+      </section>
+      <!-- Empty Search Result State (Hidden by default) -->
+      <div
+        class="hidden flex-col items-center justify-center p-space-xl bg-surface-container-lowest rounded-xl text-center mb-space-md"
+        id="noResultsState">
+        <span class="material-symbols-outlined text-outline text-[48px] mb-2">manage_search</span>
+        <h3 id="noResultsTitle" class="font-headline-sm text-headline-sm text-on-surface">No tickets match criteria</h3>
+        <p id="noResultsSubtitle" class="font-body-sm text-body-sm text-on-surface-variant mt-1">Try searching by another keyword, ward ID, or
+          resetting the filter chip.</p>
+        <button
+          id="noResultsClearBtn"
+          class="mt-3 px-4 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md"
+          onclick="resetFilters()">Clear Filters</button>
+      </div>
+      <!-- Interactive Review & AI Recommendation Modal (Fixed Overlay) -->
+      <div
+        class="fixed inset-0 z-[60] bg-primary/60 backdrop-blur-sm hidden items-center justify-center p-3 pb-20 overflow-y-auto"
+        id="reviewModal">
+        <div
+          class="w-full max-w-xl bg-surface-container-lowest rounded-2xl shadow-xl flex flex-col max-h-[calc(100dvh-7rem)] overflow-hidden animate-in fade-in slide-in-from-bottom duration-200">
+          <!-- Modal Navigation Header -->
+          <div class="p-space-md bg-surface-container-low flex items-center justify-between shrink-0">
+            <div class="flex items-center gap-2 min-w-0">
+              <span
+                class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-label-mono"
+                id="modalTicketBadge">#CR-2024-1102</span>
+              <span class="font-label-lg text-label-lg text-on-surface truncate">Triage Resolution Workbench</span>
+            </div>
+            <button aria-label="Close modal"
+              class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface"
+              onclick="closeReviewModal()">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+          <!-- Modal Body (Scrollable) -->
+          <div class="p-space-md overflow-y-auto flex flex-col gap-space-md">
+            <!-- Incident Core Header -->
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline-sm text-headline-sm text-on-surface" id="modalTitle">Complaint Details</h3>
+              <div class="flex items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
+                <span class="flex items-center gap-1" id="modalWard">
+                  <span class="material-symbols-outlined text-[16px]">location_on</span> Location
+                </span>
+              </div>
+              <div class="flex items-center gap-2 mt-1 text-label-md font-label-md text-on-surface-variant">
+                <span class="material-symbols-outlined text-[16px]">person</span>
+                <span id="modalCitizenName">Citizen</span>
+              </div>
+              <p id="modalDescription"
+                class="text-body-sm font-body-sm text-on-surface bg-surface-container-low p-3 rounded-lg mt-2"></p>
+            </div>
+            <!-- Incident Photo Attachment -->
+            <div class="flex flex-col gap-2">
+              <span class="font-label-md text-label-md text-on-surface-variant">Citizen Uploaded Evidence</span>
+              <div id="modalImagesContainer" class="grid grid-cols-1 gap-2"></div>
+            </div>
+            <!-- AI Classification & Recommendation Container -->
+            <div
+              class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm relative overflow-hidden">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-1.5 text-secondary">
+                  <span class="material-symbols-outlined text-[20px]"
+                    style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                  <span class="font-label-lg text-label-lg font-bold">AI Insights &amp; Recommendation</span>
+                </div>
+                <span
+                  class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono"
+                  id="modalAiBadge">MEDIUM</span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-label-md font-label-md">
+                <div class="bg-surface-container-lowest p-2 rounded-lg">
+                  <span class="text-on-surface-variant block mb-0.5">Predicted Dept</span>
+                  <span class="font-bold text-on-surface" id="modalAiDept">General</span>
+                </div>
+                <div class="bg-surface-container-lowest p-2 rounded-lg">
+                  <span class="text-on-surface-variant block mb-0.5">Risk Score</span>
+                  <span class="font-bold text-error" id="modalAiScore">-</span>
+                </div>
+              </div>
+              <div class="text-body-sm font-body-sm text-on-surface bg-surface-container-lowest p-2.5 rounded-lg">
+                <p id="modalAiExplanation"></p>
+              </div>
+            </div>
+            <!-- Officer Controls Section -->
+            <div class="flex flex-col gap-space-sm bg-surface-container-lowest rounded-xl">
+              <span class="font-label-lg text-label-lg text-on-surface">Officer Command Controls</span>
+              <!-- Department Assignment -->
+              <div class="flex flex-col gap-1">
+                <label class="font-label-md text-label-md text-on-surface-variant" for="deptSelect">Assign
+                  Department</label>
+                <select
+                  class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"
+                  id="deptSelect">
+                  <option value="Public Works Department">Public Works Department (PWD)</option>
+                  <option value="Water Board &amp; Drainage">Water Board &amp; Sanitation</option>
+                  <option value="Electrical Grid Authority">Electrical Grid &amp; Streetlights</option>
+                  <option value="Health &amp; Solid Waste Management">Health &amp; Solid Waste Management</option>
+                </select>
+              </div>
+              <!-- Priority Adjustment Override -->
+              <div class="flex flex-col gap-1.5 pt-1">
+                <div class="flex items-center justify-between">
+                  <label class="font-label-md text-label-md text-on-surface-variant">Priority Override</label>
+                  <span class="font-label-mono text-label-mono text-secondary">Manual Override</span>
+                </div>
+                <div class="grid grid-cols-4 gap-1.5">
+                  <button
+                    class="priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant"
+                    onclick="setOverridePriority('low', this)" type="button">Low</button>
+                  <button
+                    class="priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant"
+                    onclick="setOverridePriority('medium', this)" type="button">Med</button>
+                  <button
+                    class="priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant"
+                    onclick="setOverridePriority('high', this)" type="button">High</button>
+                  <button
+                    class="priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-error-container text-on-error-container font-bold"
+                    onclick="setOverridePriority('critical', this)" type="button">Crit</button>
+                </div>
+                <input
+                  class="w-full h-10 px-3 mt-1 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none"
+                  id="overrideReason" placeholder="Reason for override (if altering AI priority)..." type="text" />
+              </div>
+              <!-- Status Dropdown -->
+              <div class="flex flex-col gap-1 pt-1">
+                <label class="font-label-md text-label-md text-on-surface-variant" for="statusSelect">Lifecycle
+                  Status</label>
+                <select
+                  class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"
+                  id="statusSelect">
+                  <option value="Submitted">Submitted</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Assigned">Assigned to Crew</option>
+                  <option value="In Progress">In Progress (Field Tech Dispatched)</option>
+                  <option value="Resolved">Resolved &amp; Closed</option>
+                  <option value="Rejected">Rejected</option>
+                </select>
+              </div>
+              <!-- Officer Internal Notes / Remarks -->
+              <div class="flex flex-col gap-1 pt-1">
+                <label class="font-label-md text-label-md text-on-surface-variant" for="officerNotes">Officer Remarks
+                  &amp; Dispatch Instructions</label>
+                <textarea
+                  class="w-full p-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none"
+                  id="officerNotes" placeholder="Enter field remarks, inspection findings, or status notes..."
+                  rows="2"></textarea>
+              </div>
+              <!-- Municipal Timeline Audit Trail -->
+              <div class="p-space-md rounded-xl bg-surface-container-low mt-2 flex flex-col gap-2">
+                <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">history</span>
+                  Audit Trail Log
+                </span>
+                <ul class="flex flex-col gap-1.5 font-label-mono text-label-mono text-on-surface-variant"
+                  id="auditLogList"></ul>
+              </div>
+              <!-- Officer Comments -->
+              <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
+                <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[16px]">forum</span>
+                  Field Comments
+                </span>
+                <ul class="flex flex-col gap-1.5 text-body-sm font-body-sm" id="modalCommentsList"></ul>
+                <div class="flex gap-2 pt-1">
+                  <input id="modalCommentInput" type="text" placeholder="Add a comment..."
+                    class="flex-1 h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm focus:outline-none" />
+                  <button type="button" onclick="postOfficerComment()"
+                    class="px-3 h-10 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md">Post</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Sticky Action Bar -->
+          <div class="p-space-md bg-surface-container-low flex items-center gap-2 shrink-0">
+            <button
+              class="flex-1 h-11 px-3 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-on-secondary-container transition-colors flex items-center justify-center gap-1"
+              onclick="confirmAiRecommendation()">
+              <span class="material-symbols-outlined text-[18px]">thumb_up</span>
+              Confirm AI Rec
+            </button>
+            <button
+              class="flex-1 h-11 px-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-on-surface-variant transition-colors flex items-center justify-center gap-1"
+              onclick="assignDepartmentAction()">
+              <span class="material-symbols-outlined text-[18px]">forward_to_inbox</span>
+              Assign Dept
+            </button>
+            <button
+              class="h-11 px-3 rounded-lg bg-surface-container-high text-on-surface hover:text-on-error font-label-md text-label-md flex items-center justify-center gap-1"
+              onclick="markResolvedAction()">
+              <span class="material-symbols-outlined text-[18px] text-on-tertiary-container">done_all</span>
+              Resolve
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Notifications Drawer Modal -->
+    <div id="notificationsModal" class="fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[80vh]">
+        <div class="p-space-md bg-surface-container-low flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-[20px]">notifications</span>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Notifications</span>
+          </div>
+          <button type="button" onclick="toggleNotificationsModal()" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <div id="notificationsList" class="p-space-md overflow-y-auto flex flex-col gap-2"></div>
+      </div>
+    </div>
+    <!-- Officer Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col">
+        <div class="p-space-md bg-surface-container-low flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-[22px]">account_circle</span>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Officer Profile</span>
+          </div>
+          <button type="button" onclick="toggleProfileModal()" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <div class="p-space-md flex flex-col gap-3 text-body-sm font-body-sm">
+          <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+            <span class="font-label-mono text-[11px] text-on-surface-variant">FULL NAME</span>
+            <span id="profileName" class="font-label-lg text-on-surface">-</span>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+            <span class="font-label-mono text-[11px] text-on-surface-variant">EMAIL ADDRESS</span>
+            <span id="profileEmail" class="font-label-lg text-on-surface">-</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+              <span class="font-label-mono text-[11px] text-on-surface-variant">ROLE</span>
+              <span id="profileRole" class="font-label-mono text-secondary font-semibold">OFFICER</span>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+              <span class="font-label-mono text-[11px] text-on-surface-variant">ASSIGNED WARD</span>
+              <span id="profileWard" class="font-label-mono text-on-surface font-semibold truncate">-</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+            <span class="font-label-mono text-[11px] text-on-surface-variant">ACCOUNT ID</span>
+            <span id="profileId" class="font-label-mono text-on-surface">-</span>
+          </div>
+          <button type="button" onclick="handleLogout()" class="w-full h-11 mt-1 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+    <!-- Client-side Interactive State Machine -->
+    <script>
+      // Live Data Store for Ward-Scoped Complaint Triage from MySQL
+      let COMPLAINT_STORE = {};
+      let CURRENT_OFFICER = null;
+      let activeTicketId = null;
+      let activeOverridePriority = 'critical';
+      let currentFilter = 'all';
 
-      let total = complaints.length;
-      let pending = 0;
-      let critical = 0;
-      let resolved = 0;
+      function escapeHtml(val) {
+        return String(val ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
 
-      const queueContainer = document.getElementById('queueContainer');
-      queueContainer.innerHTML = '';
+      async function loadOfficerSession() {
+        try {
+          const res = await fetch('/api/me', { credentials: 'include' });
+          const data = await res.json();
+          if (!data.authenticated || !data.user) {
+            window.location.href = '/login';
+            return;
+          }
+          if (data.user.role === 'admin') {
+            window.location.href = '/admin';
+            return;
+          }
+          if (data.user.role !== 'officer') {
+            window.location.href = '/login';
+            return;
+          }
+          CURRENT_OFFICER = data.user;
+          const nameEl = document.getElementById('officerNameText');
+          if (nameEl) nameEl.textContent = data.user.full_name;
+          const roleEl = document.getElementById('officerRoleText');
+          if (roleEl) roleEl.textContent = `OFFICER • Civic Operations`;
+          const emailEl = document.getElementById('officerEmailText');
+          if (emailEl) emailEl.textContent = `${data.user.email} (ID #${data.user.user_id})`;
+          const pName = document.getElementById('profileName');
+          if (pName) pName.textContent = data.user.full_name;
+          const pEmail = document.getElementById('profileEmail');
+          if (pEmail) pEmail.textContent = data.user.email;
+          const pRole = document.getElementById('profileRole');
+          if (pRole) pRole.textContent = (data.user.role || 'officer').toUpperCase();
+          const pWard = document.getElementById('profileWard');
+          if (pWard) pWard.textContent = data.user.ward_office || 'Unassigned';
+          const pId = document.getElementById('profileId');
+          if (pId) pId.textContent = `#${data.user.user_id}`;
 
-      complaints.forEach(c => {
-        const cid = c.complaint_id;
-        const pLower = (c.priority || 'medium').toLowerCase();
-        const catLower = (c.category || 'other').toLowerCase();
+          const wardBadge = document.getElementById('officerAssignedWardBadge');
+          const unassignedBanner = document.getElementById('unassignedWardBanner');
+          if (data.user.ward_office) {
+            if (wardBadge) wardBadge.textContent = `Ward: ${data.user.ward_office}`;
+            if (unassignedBanner) unassignedBanner.classList.add('hidden');
+          } else {
+            if (wardBadge) wardBadge.textContent = 'No Ward Assigned';
+            if (unassignedBanner) unassignedBanner.classList.remove('hidden');
+          }
+        } catch (e) {
+          console.error('Session load error:', e);
+        }
+      }
 
-        if (c.status === 'Resolved') resolved++;
-        else pending++;
+      async function loadOfficerComplaints() {
+        try {
+          const res = await fetch('/api/officer/complaints', { credentials: 'include' });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Failed to load queue');
 
-        if (c.priority === 'Critical') critical++;
+          if (data.assigned_ward !== undefined) {
+            const wardBadge = document.getElementById('officerAssignedWardBadge');
+            const unassignedBanner = document.getElementById('unassignedWardBanner');
+            if (data.assigned_ward) {
+              if (wardBadge) wardBadge.textContent = `Ward: ${data.assigned_ward}`;
+              if (unassignedBanner) unassignedBanner.classList.add('hidden');
+            } else {
+              if (wardBadge) wardBadge.textContent = 'No Ward Assigned';
+              if (unassignedBanner) unassignedBanner.classList.remove('hidden');
+            }
+          }
 
-        COMPLAINT_STORE[cid] = {
-          id: cid,
-          complaint_id: cid,
-          title: c.title,
-          ward: c.location,
-          category: catLower,
-          priority: pLower,
-          aiPriority: (c.predicted_priority || c.priority || 'MEDIUM').toUpperCase(),
-          aiDept: c.assigned_department_name || c.category || 'Roads',
-          aiScore: c.priority_score ? `${c.priority_score} / 100 Priority` : 'Pending AI Triage',
-          aiText: c.ai_recommendation || `Automated triage assessed this as ${c.priority} severity under ${c.category}.`,
-          citizen: `${c.citizen_name || 'Citizen'} (${c.citizen_email || 'Verified'})`,
-          status: c.status || 'Submitted',
-          created_at: c.created_at
-        };
+          const complaints = data.complaints || [];
+          COMPLAINT_STORE = {};
 
-        // Determine priority tag style
-        let prioBadgeHtml = '';
-        if (c.priority === 'Critical') {
-          prioBadgeHtml = `
+          let total = complaints.length;
+          let pending = 0;
+          let critical = 0;
+          let resolved = 0;
+
+          const queueContainer = document.getElementById('queueContainer');
+          queueContainer.innerHTML = '';
+
+          complaints.forEach(c => {
+            const cid = c.complaint_id;
+            const pLower = (c.priority || 'medium').toLowerCase();
+            const catLower = (c.category || 'other').toLowerCase();
+            const isMine = CURRENT_OFFICER && Number(c.officer_id) === Number(CURRENT_OFFICER.user_id);
+
+            if (c.status === 'Resolved') resolved++;
+            else if (c.status !== 'Rejected') pending++;
+
+            if (c.priority === 'Critical') critical++;
+
+            COMPLAINT_STORE[cid] = {
+              id: cid,
+              complaint_id: cid,
+              title: c.title,
+              ward: c.location,
+              ward_office: c.ward_office,
+              category: catLower,
+              priority: pLower,
+              assigned_officer_id: c.officer_id || null,
+              assigned_department_name: c.assigned_department_name || null,
+              aiPriority: (c.predicted_priority || c.priority || 'MEDIUM').toUpperCase(),
+              aiDept: c.assigned_department_name || c.category || 'Roads',
+              aiScore: c.priority_score ? `${c.priority_score} / 100 Priority` : 'Pending AI Triage',
+              aiText: c.ai_recommendation || `Automated triage assessed this as ${c.priority} severity under ${c.category}.`,
+              citizen: `${c.citizen_name || 'Citizen'} (${c.citizen_email || 'Verified'})`,
+              status: c.status || 'Submitted',
+              created_at: c.created_at
+            };
+
+            let prioBadgeHtml = '';
+            if (c.priority === 'Critical') {
+              prioBadgeHtml = `
             <span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono font-medium shrink-0 flex items-center gap-1">
               <span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>
               CRITICAL
-            </span>
-          `;
-        } else if (c.priority === 'High') {
-          prioBadgeHtml = `
+            </span>`;
+            } else if (c.priority === 'High') {
+              prioBadgeHtml = `
             <span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono font-medium shrink-0 flex items-center gap-1">
               HIGH
-            </span>
-          `;
-        } else {
-          prioBadgeHtml = `
+            </span>`;
+            } else {
+              prioBadgeHtml = `
             <span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono font-medium shrink-0 flex items-center gap-1">
-              ${(c.priority || 'MEDIUM').toUpperCase()}
-            </span>
-          `;
-        }
+              ${escapeHtml((c.priority || 'MEDIUM').toUpperCase())}
+            </span>`;
+            }
 
-        // Status badge style
-        let statusBadgeClass = 'bg-surface-container text-secondary';
-        if (c.status === 'Resolved') statusBadgeClass = 'bg-surface-container-low text-on-tertiary-container font-semibold';
-        else if (c.status === 'In Progress' || c.status === 'Assigned') statusBadgeClass = 'bg-surface-container-high text-on-secondary-container font-semibold';
+            let statusBadgeClass = 'bg-surface-container text-secondary';
+            if (c.status === 'Resolved') statusBadgeClass = 'bg-surface-container-low text-on-tertiary-container font-semibold';
+            else if (c.status === 'In Progress' || c.status === 'Assigned') statusBadgeClass = 'bg-surface-container-high text-on-secondary-container font-semibold';
 
-        const article = document.createElement('article');
-        article.className = 'complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm transition-all cursor-pointer hover:bg-surface-container-low';
-        article.setAttribute('data-id', cid);
-        article.setAttribute('data-category', catLower);
-        article.setAttribute('data-priority', pLower);
-        article.setAttribute('data-ward', c.location.toLowerCase());
+            const article = document.createElement('article');
+            article.className = 'complaint-card bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm transition-all cursor-pointer hover:bg-surface-container-low';
+            article.setAttribute('data-id', cid);
+            article.setAttribute('data-category', catLower);
+            article.setAttribute('data-priority', pLower);
+            article.setAttribute('data-ward', `${c.ward_office || ''} ${c.location}`.toLowerCase());
+            article.setAttribute('data-mine', isMine ? 'true' : 'false');
 
-        article.innerHTML = `
+            article.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="flex flex-col min-w-0">
-              <div class="flex items-center gap-2 mb-1">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
                 <span class="font-label-mono text-label-mono font-medium text-secondary">#CR-${cid}</span>
-                <span class="font-label-mono text-label-mono text-on-surface-variant">${c.created_at ? c.created_at.split('T')[0] : 'Today'}</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-[11px]">${escapeHtml(c.ward_office || '')}</span>
+                ${isMine ? '<span class="px-2 py-0.5 rounded-full bg-surface-container text-secondary font-label-mono text-[11px]">Assigned to You</span>' : ''}
+                <span class="font-label-mono text-label-mono text-on-surface-variant">${c.created_at ? escapeHtml(c.created_at.split('T')[0]) : 'Today'}</span>
               </div>
-              <h2 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">${c.title}</h2>
+              <h2 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">${escapeHtml(c.title)}</h2>
             </div>
             ${prioBadgeHtml}
           </div>
-          <div class="flex items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
+          <div class="flex flex-wrap items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
             <span class="flex items-center gap-1">
               <span class="material-symbols-outlined text-[16px]">location_on</span>
-              ${c.location}
+              ${escapeHtml(c.location)}
             </span>
             <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
             <span class="flex items-center gap-1">
               <span class="material-symbols-outlined text-[16px]">person</span>
-              ${c.citizen_name || 'Citizen'}
+              ${escapeHtml(c.citizen_name || 'Citizen')}
             </span>
           </div>
           <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
-            ${c.description}
+            ${escapeHtml(c.description)}
           </p>
           <div class="flex items-center justify-between pt-1 border-t border-surface-container">
             <span class="ticket-status-badge px-2.5 py-1 rounded-full text-label-mono text-label-mono ${statusBadgeClass}">
-              ${c.status}
+              ${escapeHtml(c.status)}
             </span>
             <div class="flex items-center gap-1 text-secondary font-label-md text-label-md font-semibold">
-              <span>Review & Triage</span>
+              <span>Review &amp; Update</span>
               <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </div>
           </div>
         `;
 
-        article.addEventListener('click', () => openReviewModal(cid));
-        queueContainer.appendChild(article);
-      });
+            article.addEventListener('click', () => openReviewModal(cid));
+            queueContainer.appendChild(article);
+          });
 
-      // Update Metric summaries in header
-      const metricBoxes = document.querySelectorAll('section.grid-cols-2 > div');
-      if (metricBoxes.length >= 4) {
-        metricBoxes[0].querySelector('.text-headline-lg-mobile').textContent = total;
-        metricBoxes[1].querySelector('.text-headline-lg-mobile').textContent = pending;
-        metricBoxes[2].querySelector('.text-headline-lg-mobile').textContent = critical;
-        metricBoxes[3].querySelector('.text-headline-lg-mobile').textContent = resolved;
-      }
+          document.getElementById('officerStatTotal').textContent = total;
+          document.getElementById('officerStatPending').textContent = pending;
+          document.getElementById('officerStatCritical').textContent = critical;
+          document.getElementById('officerStatResolved').textContent = resolved;
 
-      handleSearchFilter();
-
-    } catch (err) {
-      console.error('Error fetching complaints:', err);
-    }
-  }
-
-  function openReviewModal(ticketId) {
-    const ticket = COMPLAINT_STORE[ticketId];
-    if (!ticket) return;
-    activeTicketId = ticketId;
-
-    document.getElementById('modalTicketBadge').textContent = '#CR-' + ticket.id;
-    document.getElementById('modalTitle').textContent = ticket.title;
-    document.getElementById('modalWard').innerHTML = `<span class="material-symbols-outlined text-[16px]">location_on</span> ${ticket.ward}`;
-    document.getElementById('modalAiBadge').textContent = ticket.aiPriority;
-    document.getElementById('modalAiDept').textContent = ticket.aiDept;
-    document.getElementById('modalAiScore').textContent = ticket.aiScore;
-    document.getElementById('modalAiExplanation').textContent = ticket.aiText;
-    document.getElementById('statusSelect').value = ticket.status;
-    document.getElementById('deptSelect').value = ticket.aiDept;
-    document.getElementById('overrideReason').value = '';
-    document.getElementById('officerNotes').value = '';
-
-    // Initialize override priority buttons to current complaint priority
-    const currentPrio = (ticket.priority || 'medium').toLowerCase();
-    activeOverridePriority = currentPrio;
-    const buttons = document.querySelectorAll('.priority-override-btn');
-    buttons.forEach(btn => {
-      const btnText = btn.textContent.trim().toLowerCase();
-      const isMatch = (btnText === 'crit' && currentPrio === 'critical') ||
-                      (btnText === 'med' && currentPrio === 'medium') ||
-                      (btnText === currentPrio);
-      if (isMatch) {
-        btn.className = 'priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-secondary text-on-secondary font-bold shadow-sm';
-      } else {
-        btn.className = 'priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container';
-      }
-    });
-
-    // Adjust badge color
-    const badgeEl = document.getElementById('modalAiBadge');
-    if (ticket.aiPriority === 'CRITICAL') {
-      badgeEl.className = 'px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono';
-    } else {
-      badgeEl.className = 'px-2 py-0.5 rounded-full bg-surface-container-highest text-on-secondary-container font-label-mono text-label-mono';
-    }
-
-    const modal = document.getElementById('reviewModal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeReviewModal() {
-    const modal = document.getElementById('reviewModal');
-    modal.classList.add('hidden');
-    modal.classList.remove('flex');
-    document.body.style.overflow = '';
-  }
-
-  function setOverridePriority(level) {
-    activeOverridePriority = level;
-    const buttons = document.querySelectorAll('.priority-override-btn');
-    buttons.forEach(btn => {
-      btn.className = 'priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant';
-    });
-    event.target.className = 'priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-secondary text-on-secondary font-bold';
-  }
-
-  function triggerToast(msg) {
-    const toast = document.getElementById('toastNotification');
-    const toastMsg = document.getElementById('toastMessage');
-    toastMsg.textContent = msg;
-    toast.classList.remove('hidden');
-    setTimeout(() => {
-      dismissToast();
-    }, 4000);
-  }
-
-  function dismissToast() {
-    document.getElementById('toastNotification').classList.add('hidden');
-  }
-
-  async function confirmAiRecommendation() {
-    if (!activeTicketId) return;
-    const ticket = COMPLAINT_STORE[activeTicketId];
-    try {
-      const res = await fetch(`/api/complaints/${activeTicketId}/assign`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({
-          department_name: ticket.aiDept,
-          remarks: `AI recommendation approved. Assigned to ${ticket.aiDept}.`
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Failed to confirm assignment');
-
-      triggerToast(`AI recommendation approved for #CR-${activeTicketId}. Dispatched to ${ticket.aiDept}.`);
-      closeReviewModal();
-      await loadOfficerComplaints();
-    } catch (err) {
-      alert(err.message || 'Error confirming AI recommendation');
-    }
-  }
-
-  async function assignDepartmentAction() {
-    if (!activeTicketId) return;
-    const ticket = COMPLAINT_STORE[activeTicketId];
-    const dept = document.getElementById('deptSelect').value;
-    const status = document.getElementById('statusSelect').value;
-    const notes = document.getElementById('officerNotes').value.trim();
-    const overrideReason = document.getElementById('overrideReason').value.trim();
-
-    // Capitalize priority: low -> Low, critical -> Critical
-    const chosenPriority = activeOverridePriority 
-      ? activeOverridePriority.charAt(0).toUpperCase() + activeOverridePriority.slice(1).toLowerCase() 
-      : (ticket ? ticket.priority.charAt(0).toUpperCase() + ticket.priority.slice(1).toLowerCase() : 'Medium');
-
-    const combinedRemarks = [
-      notes,
-      overrideReason ? `Priority override reason: ${overrideReason}` : ''
-    ].filter(Boolean).join(' | ');
-
-    try {
-      // 1. Assign Department
-      await fetch(`/api/complaints/${activeTicketId}/assign`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ department_name: dept, remarks: combinedRemarks || `Transferred to ${dept}.` })
-      });
-
-      // 2. Update Status & Priority (including officer override)
-      const res = await fetch(`/api/complaints/${activeTicketId}/status`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ 
-          status: status, 
-          priority: chosenPriority,
-          remarks: combinedRemarks || `Updated to ${status} with ${chosenPriority} priority.` 
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Failed to update ticket');
-
-      triggerToast(`Ticket #CR-${activeTicketId} updated: ${dept} • ${chosenPriority} Priority (${status})`);
-      closeReviewModal();
-      await loadOfficerComplaints();
-    } catch (err) {
-      alert(err.message || 'Error updating assignment');
-    }
-  }
-
-  async function markResolvedAction() {
-    if (!activeTicketId) return;
-    const notes = document.getElementById('officerNotes').value.trim();
-    try {
-      const res = await fetch(`/api/complaints/${activeTicketId}/status`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        credentials: 'include',
-        body: JSON.stringify({ status: 'Resolved', remarks: notes || 'Work verified and marked Resolved by Municipal Officer.' })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.message || 'Failed to mark resolved');
-
-      triggerToast(`Ticket #CR-${activeTicketId} marked as Resolved & Closed.`);
-      closeReviewModal();
-      await loadOfficerComplaints();
-    } catch (err) {
-      alert(err.message || 'Error resolving ticket');
-    }
-  }
-
-  function updateCardStatusUI(ticketId, newStatus) {
-    const card = document.querySelector(`.complaint-card[data-id="${ticketId}"]`);
-    if (card) {
-      const badge = card.querySelector('.ticket-status-badge');
-      if (badge) badge.textContent = newStatus;
-    }
-  }
-
-  function setFilter(filterType) {
-    currentFilter = filterType;
-    document.querySelectorAll('.filter-chip').forEach(btn => {
-      btn.className = 'filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface';
-    });
-    const activeBtn = document.querySelector(`.filter-chip[data-filter="${filterType}"]`);
-    if (activeBtn) {
-      activeBtn.className = 'filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-primary text-on-primary';
-    }
-    handleSearchFilter();
-  }
-
-  function handleSearchFilter() {
-    const query = document.getElementById('searchInput').value.toLowerCase().trim();
-    const cards = document.querySelectorAll('.complaint-card');
-    let visibleCount = 0;
-
-    cards.forEach(card => {
-      const id = card.getAttribute('data-id').toLowerCase();
-      const cat = card.getAttribute('data-category');
-      const priority = card.getAttribute('data-priority');
-      const ward = card.getAttribute('data-ward').toLowerCase();
-      const text = card.textContent.toLowerCase();
-
-      let matchesFilter = true;
-      if (currentFilter === 'urgent') {
-        matchesFilter = (priority === 'critical');
-      } else if (currentFilter !== 'all') {
-        matchesFilter = (cat === currentFilter);
-      }
-
-      let matchesSearch = true;
-      if (query.length > 0) {
-        matchesSearch = id.includes(query) || text.includes(query) || ward.includes(query);
-      }
-
-      if (matchesFilter && matchesSearch) {
-        card.classList.remove('hidden');
-        visibleCount++;
-      } else {
-        card.classList.add('hidden');
-      }
-    });
-
-    const noResults = document.getElementById('noResultsState');
-    if (visibleCount === 0) {
-      noResults.classList.remove('hidden');
-      noResults.classList.add('flex');
-    } else {
-      noResults.classList.add('hidden');
-      noResults.classList.remove('flex');
-    }
-  }
-
-  function resetFilters() {
-    document.getElementById('searchInput').value = '';
-    setFilter('all');
-  }
-  
-  // Load departments from the Express API
-  async function loadDepartments() {
-      const departmentSelect = document.getElementById('deptSelect');
-
-      if (!departmentSelect) {
-          return;
-      }
-
-      try {
-          const response = await fetch('/api/departments');
-
-          if (!response.ok) {
-              throw new Error('Failed to load departments');
+          const noResTitle = document.getElementById('noResultsTitle');
+          const noResSub = document.getElementById('noResultsSubtitle');
+          const noResBtn = document.getElementById('noResultsClearBtn');
+          if (data.assigned_ward === null) {
+            if (noResTitle) noResTitle.textContent = 'Ward Assignment Pending';
+            if (noResSub) noResSub.textContent = 'An administrator must assign your account to a Pune ward before you can view ward complaints.';
+            if (noResBtn) noResBtn.classList.add('hidden');
+          } else {
+            if (noResTitle) noResTitle.textContent = 'No tickets match criteria';
+            if (noResSub) noResSub.textContent = 'Try searching by another keyword, ward ID, or resetting the filter chip.';
+            if (noResBtn) noResBtn.classList.remove('hidden');
           }
 
+          handleSearchFilter();
+        } catch (err) {
+          console.error('Error fetching complaints:', err);
+        }
+      }
+
+      async function openReviewModal(ticketId) {
+        const ticket = COMPLAINT_STORE[ticketId];
+        if (!ticket) return;
+        activeTicketId = ticketId;
+
+        try {
+          const res = await fetch(`/api/complaints/${ticketId}`, { credentials: 'include' });
+          const data = await res.json();
+          if (!res.ok) {
+            alert(data.message || 'Access denied or complaint unavailable');
+            return;
+          }
+
+          const c = data.complaint;
+          const ai = data.ai_assessment || {};
+          const assignment = data.assignment || {};
+          const images = data.images || [];
+          const history = data.history || [];
+          const comments = data.comments || [];
+
+          document.getElementById('modalTicketBadge').textContent = '#CR-' + c.complaint_id;
+          document.getElementById('modalTitle').textContent = c.title;
+          document.getElementById('modalWard').innerHTML = `<span class="material-symbols-outlined text-[16px]">location_on</span> ${escapeHtml(c.ward_office ? c.ward_office + ' • ' : '')}${escapeHtml(c.location)}`;
+          document.getElementById('modalCitizenName').textContent = `Citizen: ${c.citizen_name || 'Citizen'} (${c.citizen_email || 'Verified'})`;
+          document.getElementById('modalDescription').textContent = c.description;
+
+          const imgContainer = document.getElementById('modalImagesContainer');
+          imgContainer.innerHTML = '';
+          if (images.length === 0) {
+            imgContainer.innerHTML = `<div class="p-3 rounded-lg bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">No citizen photo uploaded for this complaint.</div>`;
+          } else {
+            images.forEach(img => {
+              const link = document.createElement('a');
+              link.href = img.image_path;
+              link.target = '_blank';
+              link.className = 'block relative w-full h-44 rounded-xl overflow-hidden bg-surface-container-high';
+              link.innerHTML = `
+                <img class="w-full h-full object-cover" src="${escapeHtml(img.image_path)}" alt="Citizen Uploaded Evidence"/>
+                <div class="absolute bottom-2 left-2 px-2.5 py-1 rounded-md bg-primary/80 backdrop-blur text-on-primary font-label-mono text-label-mono flex items-center gap-1">
+                  <span class="material-symbols-outlined text-[14px]">photo_camera</span>
+                  <span>Citizen Uploaded Evidence</span>
+                </div>
+              `;
+              imgContainer.appendChild(link);
+            });
+          }
+
+          const aiPrio = (ai.predicted_priority || c.priority || 'MEDIUM').toUpperCase();
+          document.getElementById('modalAiBadge').textContent = aiPrio;
+          document.getElementById('modalAiDept').textContent = assignment.department_name || c.category || 'General';
+          document.getElementById('modalAiScore').textContent = ai.priority_score != null ? `${ai.priority_score} / 100 Priority` : 'Pending AI Triage';
+          document.getElementById('modalAiExplanation').textContent = ai.ai_recommendation || ticket.aiText;
+
+          const badgeEl = document.getElementById('modalAiBadge');
+          badgeEl.className = (aiPrio === 'CRITICAL' || aiPrio === 'HIGH')
+            ? 'px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono'
+            : 'px-2 py-0.5 rounded-full bg-surface-container-highest text-on-secondary-container font-label-mono text-label-mono';
+
+          document.getElementById('statusSelect').value = c.status || 'Submitted';
+          const deptMap = {
+            'roads': 'Roads', 'roads & infrastructure': 'Roads', 'public safety': 'Roads', 'other': 'Roads',
+            'water supply': 'Water Supply', 'drainage': 'Drainage',
+            'sanitation': 'Sanitation', 'garbage': 'Sanitation',
+            'electricity': 'Electricity', 'streetlights': 'Electricity'
+          };
+          const targetDept = assignment.department_name || deptMap[(c.category || '').toLowerCase()] || '';
+          if (targetDept) {
+            document.getElementById('deptSelect').value = targetDept;
+          }
+          document.getElementById('overrideReason').value = '';
+          document.getElementById('officerNotes').value = '';
+
+          const currentPrio = (c.priority || 'medium').toLowerCase();
+          activeOverridePriority = currentPrio;
+          syncPriorityButtons();
+
+          // Render real audit trail
+          const auditList = document.getElementById('auditLogList');
+          auditList.innerHTML = '';
+          if (history.length === 0) {
+            auditList.innerHTML = '<li>No audit history recorded yet.</li>';
+          } else {
+            history.forEach(h => {
+              const li = document.createElement('li');
+              li.className = 'flex flex-col border-b border-surface-container-high pb-1 last:border-b-0';
+              li.innerHTML = `
+                <div class="flex items-center justify-between">
+                  <span class="text-on-surface font-semibold">${escapeHtml(h.old_status ? h.old_status + ' → ' : '')}${escapeHtml(h.new_status)}</span>
+                  <span class="text-outline text-[10px]">${h.changed_at ? escapeHtml(h.changed_at.replace('T', ' ').slice(0, 16)) : ''}</span>
+                </div>
+                <span class="text-[11px]">${escapeHtml(h.remarks || '')}${h.changed_by_name ? ' — ' + escapeHtml(h.changed_by_name) : ''}</span>
+              `;
+              auditList.appendChild(li);
+            });
+          }
+
+          // Render real comments
+          const commentsList = document.getElementById('modalCommentsList');
+          commentsList.innerHTML = '';
+          if (comments.length === 0) {
+            commentsList.innerHTML = '<li class="text-on-surface-variant text-xs">No comments yet.</li>';
+          } else {
+            comments.forEach(cm => {
+              const li = document.createElement('li');
+              li.className = 'p-2 rounded-lg bg-surface-container-lowest';
+              li.innerHTML = `<div class="font-label-mono text-[11px] text-secondary">${escapeHtml(cm.user_name || 'User')} (${escapeHtml(cm.user_role || '')})</div><div>${escapeHtml(cm.comment_text)}</div>`;
+              commentsList.appendChild(li);
+            });
+          }
+
+          const modal = document.getElementById('reviewModal');
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        } catch (err) {
+          alert(err.message || 'Error loading complaint details');
+        }
+      }
+
+      function closeReviewModal() {
+        const modal = document.getElementById('reviewModal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function syncPriorityButtons() {
+        const buttons = document.querySelectorAll('.priority-override-btn');
+        buttons.forEach(btn => {
+          const btnText = btn.textContent.trim().toLowerCase();
+          const isMatch = (btnText === 'crit' && activeOverridePriority === 'critical') ||
+            (btnText === 'med' && activeOverridePriority === 'medium') ||
+            (btnText === activeOverridePriority);
+          btn.className = isMatch
+            ? 'priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-secondary text-on-secondary font-bold shadow-sm'
+            : 'priority-override-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant hover:bg-surface-container';
+        });
+      }
+
+      function setOverridePriority(level) {
+        activeOverridePriority = level;
+        syncPriorityButtons();
+      }
+
+      function triggerToast(msg) {
+        const toast = document.getElementById('toastNotification');
+        const toastMsg = document.getElementById('toastMessage');
+        toastMsg.textContent = msg;
+        toast.classList.remove('hidden');
+        setTimeout(() => {
+          dismissToast();
+        }, 4000);
+      }
+
+      function dismissToast() {
+        document.getElementById('toastNotification').classList.add('hidden');
+      }
+
+      async function confirmAiRecommendation() {
+        if (!activeTicketId) return;
+        const ticket = COMPLAINT_STORE[activeTicketId];
+        try {
+          const res = await fetch(`/api/complaints/${activeTicketId}/assign`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+              department_name: ticket.aiDept,
+              remarks: `AI recommendation approved. Assigned to ${ticket.aiDept}.`
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Failed to confirm assignment');
+
+          triggerToast(`AI recommendation approved for #CR-${activeTicketId}. Dispatched to ${ticket.aiDept}.`);
+          closeReviewModal();
+          await loadOfficerComplaints();
+        } catch (err) {
+          alert(err.message || 'Error confirming AI recommendation');
+        }
+      }
+
+      async function assignDepartmentAction() {
+        if (!activeTicketId) return;
+        const ticket = COMPLAINT_STORE[activeTicketId];
+        const dept = document.getElementById('deptSelect').value;
+        const status = document.getElementById('statusSelect').value;
+        const notes = document.getElementById('officerNotes').value.trim();
+        const overrideReason = document.getElementById('overrideReason').value.trim();
+
+        const chosenPriority = activeOverridePriority
+          ? activeOverridePriority.charAt(0).toUpperCase() + activeOverridePriority.slice(1).toLowerCase()
+          : (ticket ? ticket.priority.charAt(0).toUpperCase() + ticket.priority.slice(1).toLowerCase() : 'Medium');
+
+        const combinedRemarks = [
+          notes,
+          overrideReason ? `Priority override reason: ${overrideReason}` : ''
+        ].filter(Boolean).join(' | ');
+
+        try {
+          const alreadyAssignedToMe = ticket && CURRENT_OFFICER &&
+            Number(ticket.assigned_officer_id) === Number(CURRENT_OFFICER.user_id) &&
+            ticket.assigned_department_name === dept;
+
+          if (!alreadyAssignedToMe) {
+            const assignRes = await fetch(`/api/complaints/${activeTicketId}/assign`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'include',
+              body: JSON.stringify({ department_name: dept, remarks: combinedRemarks || `Assigned to ${dept}.` })
+            });
+            if (!assignRes.ok) {
+              const assignErr = await assignRes.json();
+              throw new Error(assignErr.message || 'Assignment denied');
+            }
+          }
+
+          const res = await fetch(`/api/complaints/${activeTicketId}/status`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({
+              status: status,
+              priority: chosenPriority,
+              remarks: combinedRemarks || `Updated to ${status} with ${chosenPriority} priority.`
+            })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Failed to update ticket');
+
+          triggerToast(`Ticket #CR-${activeTicketId} updated: ${dept} • ${chosenPriority} Priority (${status})`);
+          closeReviewModal();
+          await loadOfficerComplaints();
+        } catch (err) {
+          alert(err.message || 'Error updating assignment');
+        }
+      }
+
+      async function markResolvedAction() {
+        if (!activeTicketId) return;
+        const notes = document.getElementById('officerNotes').value.trim();
+        try {
+          const res = await fetch(`/api/complaints/${activeTicketId}/status`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ status: 'Resolved', remarks: notes || 'Work verified and marked Resolved by Municipal Officer.' })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Failed to mark resolved');
+
+          triggerToast(`Ticket #CR-${activeTicketId} marked as Resolved & Closed.`);
+          closeReviewModal();
+          await loadOfficerComplaints();
+        } catch (err) {
+          alert(err.message || 'Error resolving ticket');
+        }
+      }
+
+      async function postOfficerComment() {
+        if (!activeTicketId) return;
+        const input = document.getElementById('modalCommentInput');
+        const comment_text = input.value.trim();
+        if (!comment_text) return;
+        try {
+          const res = await fetch(`/api/complaints/${activeTicketId}/comments`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'include',
+            body: JSON.stringify({ comment_text })
+          });
+          const data = await res.json();
+          if (!res.ok) throw new Error(data.message || 'Failed to post comment');
+          input.value = '';
+          await openReviewModal(activeTicketId);
+        } catch (err) {
+          alert(err.message || 'Comment failed');
+        }
+      }
+
+      function setFilter(filterType) {
+        currentFilter = filterType;
+        document.querySelectorAll('.filter-chip').forEach(btn => {
+          btn.className = 'filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface';
+        });
+        const activeBtn = document.querySelector(`.filter-chip[data-filter="${filterType}"]`);
+        if (activeBtn) {
+          activeBtn.className = 'filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-primary text-on-primary';
+        }
+        handleSearchFilter();
+      }
+
+      function handleSearchFilter() {
+        const query = document.getElementById('searchInput').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.complaint-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+          const id = card.getAttribute('data-id').toLowerCase();
+          const cat = card.getAttribute('data-category');
+          const priority = card.getAttribute('data-priority');
+          const ward = card.getAttribute('data-ward').toLowerCase();
+          const isMine = card.getAttribute('data-mine') === 'true';
+          const text = card.textContent.toLowerCase();
+
+          let matchesFilter = true;
+          if (currentFilter === 'urgent') {
+            matchesFilter = (priority === 'critical');
+          } else if (currentFilter === 'mine') {
+            matchesFilter = isMine;
+          } else if (currentFilter === 'water') {
+            matchesFilter = cat.includes('water');
+          } else if (currentFilter !== 'all') {
+            matchesFilter = cat.includes(currentFilter);
+          }
+
+          let matchesSearch = true;
+          if (query.length > 0) {
+            matchesSearch = id.includes(query) || text.includes(query) || ward.includes(query);
+          }
+
+          if (matchesFilter && matchesSearch) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+
+        const noResults = document.getElementById('noResultsState');
+        if (visibleCount === 0) {
+          noResults.classList.remove('hidden');
+          noResults.classList.add('flex');
+        } else {
+          noResults.classList.add('hidden');
+          noResults.classList.remove('flex');
+        }
+      }
+
+      function resetFilters() {
+        document.getElementById('searchInput').value = '';
+        setFilter('all');
+      }
+
+      async function loadDepartments() {
+        const departmentSelect = document.getElementById('deptSelect');
+        if (!departmentSelect) return;
+
+        try {
+          const response = await fetch('/api/departments', { credentials: 'include' });
+          if (!response.ok) throw new Error('Failed to load departments');
           const departments = await response.json();
 
           departmentSelect.innerHTML = '';
-
-          departments.forEach(function(department) {
-              const option = document.createElement('option');
-
-              option.value = department.department_name;
-              option.textContent = department.department_name;
-
-              departmentSelect.appendChild(option);
+          departments.forEach(function (department) {
+            const option = document.createElement('option');
+            option.value = department.department_name;
+            option.textContent = department.department_name;
+            departmentSelect.appendChild(option);
           });
-
-          console.log('Departments loaded successfully!');
-      } catch (error) {
+        } catch (error) {
           console.error('Error loading departments:', error);
+        }
       }
-  }
 
-  loadDepartments();
-  loadOfficerSession();
-  loadOfficerComplaints();
+      async function loadNotifications() {
+        try {
+          const res = await fetch('/api/notifications', { credentials: 'include' });
+          const data = await res.json();
+          if (!res.ok) return;
+          const notes = data.notifications || [];
+          const unread = notes.some(n => !n.is_read);
+          const dot = document.getElementById('notifUnreadDot');
+          if (dot) dot.classList.toggle('hidden', !unread);
+          const listEl = document.getElementById('notificationsList');
+          if (!listEl) return;
+          listEl.innerHTML = notes.length === 0
+            ? '<p class="text-body-sm text-on-surface-variant text-center py-4">No notifications yet.</p>'
+            : notes.map(n => `
+                <div class="p-3 rounded-xl ${n.is_read ? 'bg-surface-container-low' : 'bg-secondary-fixed/50'} flex flex-col gap-1">
+                  <div class="text-body-sm text-on-surface">${escapeHtml(n.message)}</div>
+                  <div class="flex items-center justify-between text-[11px] font-label-mono text-on-surface-variant">
+                    <span>${n.created_at ? escapeHtml(n.created_at.replace('T', ' ').slice(0, 16)) : ''}</span>
+                    ${n.is_read ? '<span>Read</span>' : `<button type="button" onclick="markRead(${n.notification_id})" class="text-secondary hover:underline">Mark read</button>`}
+                  </div>
+                </div>
+              `).join('');
+        } catch (e) {
+          console.error('Notification load error:', e);
+        }
+      }
 
-  async function handleLogout() {
-    try {
-      await fetch('/api/logout', { method: 'POST', credentials: 'include' });
-    } catch (e) {
-      console.error('Logout error:', e);
-    }
-    window.location.href = 'index.html';
-  }
+      async function markRead(id) {
+        await fetch(`/api/notifications/${id}/read`, { method: 'PUT', credentials: 'include' });
+        loadNotifications();
+      }
 
-</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-secondary bg-surface-container-low font-label-lg"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="citizen-dashboard" href="citizen.html"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Citizen</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs transition-colors gap-0.5 rounded-lg text-secondary bg-surface-container-low font-label-lg" data-path="officer-portal" href="officer.html"><span class="material-symbols-outlined text-[22px]">admin_panel_settings</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Officer</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="analytics" href="analytics.html"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Analytics</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="role-switcher" href="index.html"><span class="material-symbols-outlined text-[22px]">switch_account</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Role</span></a></div></nav></body></html>
+      function toggleNotificationsModal() {
+        const m = document.getElementById('notificationsModal');
+        if (!m) return;
+        if (m.classList.contains('hidden')) {
+          loadNotifications();
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        } else {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+      }
+
+      (async function initOfficerPortal() {
+        await loadOfficerSession();
+        await loadDepartments();
+        await loadOfficerComplaints();
+        await loadNotifications();
+      })();
+
+      function toggleProfileModal() {
+        const m = document.getElementById('profileModal');
+        if (!m) return;
+        if (m.classList.contains('hidden')) {
+          m.classList.remove('hidden');
+          m.classList.add('flex');
+        } else {
+          m.classList.add('hidden');
+          m.classList.remove('flex');
+        }
+      }
+
+      async function handleLogout() {
+        try {
+          await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+        } catch (e) {
+          console.error('Logout error:', e);
+        }
+        window.location.href = '/login';
+      }
+    </script>
+  </main>
+  <nav
+    class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]"
+    data-active-classes="text-secondary bg-surface-container-low font-label-lg">
+    <div class="flex items-center justify-around h-16 px-space-xs"><a
+        aria-current="page"
+        class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs transition-colors gap-0.5 rounded-lg text-secondary bg-surface-container-low font-label-lg"
+        data-path="officer-portal" href="/officer"><span
+          class="material-symbols-outlined text-[22px]">admin_panel_settings</span><span
+          class="font-label-md text-label-md text-center leading-none truncate max-w-full">Officer</span></a><a
+        class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg"
+        data-path="analytics" href="/analytics"><span
+          class="material-symbols-outlined text-[22px]">monitoring</span><span
+          class="font-label-md text-label-md text-center leading-none truncate max-w-full">Analytics</span></a><button
+        type="button" onclick="toggleProfileModal()"
+        class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg"><span
+          class="material-symbols-outlined text-[22px]">account_circle</span><span
+          class="font-label-md text-label-md text-center leading-none truncate max-w-full">Profile</span></button></div>
+  </nav>
+</body>
+
+</html>

@@ -22,16 +22,19 @@
 </div>
 <div class="flex flex-col gap-space-xs my-space-sm">
 <div class="flex items-center gap-space-xs overflow-x-auto pb-1 no-scrollbar">
-<button class="time-filter-btn px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shrink-0 active:scale-95" onclick="selectTimeFilter(this)">This Week</button>
-<button class="time-filter-btn px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all shrink-0 active:scale-95" onclick="selectTimeFilter(this)">This Month</button>
-<button class="time-filter-btn px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shrink-0 active:scale-95" onclick="selectTimeFilter(this)">All Time</button>
-<div class="relative shrink-0">
-<button class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-sm text-on-surface font-label-md text-label-md shrink-0 focus:outline-none">
-<span class="material-symbols-outlined text-[16px] text-secondary">location_city</span>
-<span>Ward Filter: All Wards</span>
-<span class="material-symbols-outlined text-[16px] text-on-surface-variant">expand_more</span>
-</button>
+<button class="time-filter-btn px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shrink-0 active:scale-95" data-days="7" onclick="selectTimeFilter(this)">This Week</button>
+<button class="time-filter-btn px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface font-label-md text-label-md transition-all shrink-0 active:scale-95" data-days="30" onclick="selectTimeFilter(this)">This Month</button>
+<button class="time-filter-btn px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm transition-all shrink-0 active:scale-95" data-days="all" onclick="selectTimeFilter(this)">All Time</button>
+<div class="relative shrink-0" id="wardFilterContainer">
+<select id="analyticsWardSelect" onchange="loadAnalytics()" class="pl-3 pr-8 py-1.5 rounded-full bg-surface-container-lowest shadow-sm text-on-surface font-label-md text-label-md focus:outline-none appearance-none cursor-pointer">
+<option value="all">Ward Filter: All Wards</option>
+</select>
+<span class="material-symbols-outlined text-[16px] text-on-surface-variant absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">expand_more</span>
 </div>
+<span id="officerWardLockBadge" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-md text-label-md shrink-0">
+<span class="material-symbols-outlined text-[15px]">lock</span>
+<span id="officerWardLockText">Assigned Ward</span>
+</span>
 </div>
 </div>
 <div class="grid grid-cols-2 gap-space-sm my-space-xs">
@@ -73,18 +76,18 @@
 </div>
 <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm flex flex-col justify-between">
 <div class="flex items-center justify-between">
-<span class="font-label-md text-label-md text-on-surface-variant">AI Accuracy</span>
+<span class="font-label-md text-label-md text-on-surface-variant">Avg AI Risk Score</span>
 <div class="w-7 h-7 rounded-full bg-surface-container flex items-center justify-center text-secondary">
 <span class="material-symbols-outlined text-[18px]">psychology</span>
 </div>
 </div>
 <div class="mt-space-sm">
 <div class="flex items-baseline gap-1">
-<span class="font-headline-md text-headline-md font-bold text-on-surface">94.2%</span>
+<span class="font-headline-md text-headline-md font-bold text-on-surface">--</span>
 </div>
 <div class="mt-1 flex items-center gap-1 text-on-surface-variant font-label-mono text-label-mono">
 <span class="material-symbols-outlined text-[14px]">verified</span>
-<span>Demo Evaluation</span>
+<span>AI Triage Engine</span>
 </div>
 </div>
 </div>
@@ -123,13 +126,13 @@
 <div class="flex justify-between items-center text-label-md font-label-md mt-1">
 <div class="flex items-center gap-1.5">
 <span class="w-2.5 h-2.5 rounded-full bg-on-tertiary-container"></span>
-<span class="text-on-surface font-medium">78% Resolved</span>
-<span class="text-on-surface-variant font-label-mono text-label-mono">(111 cases)</span>
+<span id="resResolvedLabel" class="text-on-surface font-medium">0% Resolved</span>
+<span id="resResolvedCount" class="text-on-surface-variant font-label-mono text-label-mono">(0 cases)</span>
 </div>
 <div class="flex items-center gap-1.5">
 <span class="w-2.5 h-2.5 rounded-full bg-secondary-container"></span>
-<span class="text-on-surface font-medium">22% In-Progress</span>
-<span class="text-on-surface-variant font-label-mono text-label-mono">(31 cases)</span>
+<span id="resPendingLabel" class="text-on-surface font-medium">0% In-Progress</span>
+<span id="resPendingCount" class="text-on-surface-variant font-label-mono text-label-mono">(0 cases)</span>
 </div>
 </div>
 </div>
@@ -142,83 +145,7 @@
 </div>
 <span class="material-symbols-outlined text-secondary text-[20px]">bar_chart</span>
 </div>
-<div class="flex flex-col gap-space-md">
-<div class="flex flex-col gap-1.5">
-<div class="flex justify-between items-center text-body-sm font-body-sm">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-secondary"></span>
-<span class="font-semibold text-on-surface">Roads &amp; Potholes</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label-mono text-label-mono text-on-surface-variant">54 cases</span>
-<span class="font-label-mono text-label-mono text-secondary font-bold">38%</span>
-</div>
-</div>
-<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
-<div class="h-full bg-secondary rounded-full" style="width: 38%;"></div>
-</div>
-</div>
-<div class="flex flex-col gap-1.5">
-<div class="flex justify-between items-center text-body-sm font-body-sm">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-on-secondary-fixed-variant"></span>
-<span class="font-semibold text-on-surface">Drainage &amp; Sanitation</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label-mono text-label-mono text-on-surface-variant">38 cases</span>
-<span class="font-label-mono text-label-mono text-on-secondary-fixed-variant font-bold">27%</span>
-</div>
-</div>
-<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
-<div class="h-full bg-on-secondary-fixed-variant rounded-full" style="width: 27%;"></div>
-</div>
-</div>
-<div class="flex flex-col gap-1.5">
-<div class="flex justify-between items-center text-body-sm font-body-sm">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
-<span class="font-semibold text-on-surface">Water Supply</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label-mono text-label-mono text-on-surface-variant">26 cases</span>
-<span class="font-label-mono text-label-mono text-on-tertiary-container font-bold">18%</span>
-</div>
-</div>
-<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
-<div class="h-full bg-on-tertiary-container rounded-full" style="width: 18%;"></div>
-</div>
-</div>
-<div class="flex flex-col gap-1.5">
-<div class="flex justify-between items-center text-body-sm font-body-sm">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
-<span class="font-semibold text-on-surface">Streetlights &amp; Grid</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label-mono text-label-mono text-on-surface-variant">16 cases</span>
-<span class="font-label-mono text-label-mono text-on-secondary-container font-bold">11%</span>
-</div>
-</div>
-<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
-<div class="h-full bg-secondary-container rounded-full" style="width: 11%;"></div>
-</div>
-</div>
-<div class="flex flex-col gap-1.5">
-<div class="flex justify-between items-center text-body-sm font-body-sm">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-outline"></span>
-<span class="font-semibold text-on-surface">Public Safety &amp; Other</span>
-</div>
-<div class="flex items-center gap-2">
-<span class="font-label-mono text-label-mono text-on-surface-variant">8 cases</span>
-<span class="font-label-mono text-label-mono text-on-surface-variant font-bold">6%</span>
-</div>
-</div>
-<div class="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden">
-<div class="h-full bg-outline rounded-full" style="width: 6%;"></div>
-</div>
-</div>
-</div>
+<div id="categoryBreakdownList" class="flex flex-col gap-space-md"></div>
 </div>
 <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm my-space-sm flex flex-col gap-space-md">
 <div class="flex items-center justify-between">
@@ -232,13 +159,13 @@
 <div class="relative w-28 h-28 shrink-0 flex items-center justify-center">
 <svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
 <path class="text-surface-container-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="4.5"></path>
-<path class="text-error" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="14, 100" stroke-width="4.5"></path>
-<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="26, 100" stroke-dashoffset="-14" stroke-width="4.5"></path>
-<path class="text-secondary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="42, 100" stroke-dashoffset="-40" stroke-width="4.5"></path>
-<path class="text-on-tertiary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="18, 100" stroke-dashoffset="-82" stroke-width="4.5"></path>
+<path id="prioArcCritical" class="text-error" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="0, 100" stroke-width="4.5"></path>
+<path id="prioArcHigh" class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="0, 100" stroke-dashoffset="0" stroke-width="4.5"></path>
+<path id="prioArcMedium" class="text-secondary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="0, 100" stroke-dashoffset="0" stroke-width="4.5"></path>
+<path id="prioArcLow" class="text-on-tertiary-container" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="0, 100" stroke-dashoffset="0" stroke-width="4.5"></path>
 </svg>
 <div class="absolute flex flex-col items-center justify-center">
-<span class="font-label-mono text-label-mono font-bold text-on-surface">142</span>
+<span class="font-label-mono text-label-mono font-bold text-on-surface">0</span>
 <span class="text-[9px] font-label-md text-on-surface-variant uppercase tracking-wider">Queue</span>
 </div>
 </div>
@@ -248,28 +175,28 @@
 <span class="w-2 h-2 rounded-full bg-error"></span>
 <span class="font-label-md text-label-md text-on-surface font-semibold">Critical</span>
 </div>
-<span class="font-label-mono text-label-mono font-bold text-error mt-0.5">14% (20)</span>
+<span class="font-label-mono text-label-mono font-bold text-error mt-0.5">0% (0)</span>
 </div>
 <div class="bg-surface-container-low p-2 rounded-lg flex flex-col">
 <div class="flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-secondary"></span>
 <span class="font-label-md text-label-md text-on-surface font-semibold">High</span>
 </div>
-<span class="font-label-mono text-label-mono font-bold text-secondary mt-0.5">26% (37)</span>
+<span class="font-label-mono text-label-mono font-bold text-secondary mt-0.5">0% (0)</span>
 </div>
 <div class="bg-surface-container-low p-2 rounded-lg flex flex-col">
 <div class="flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-secondary-container"></span>
 <span class="font-label-md text-label-md text-on-surface font-semibold">Medium</span>
 </div>
-<span class="font-label-mono text-label-mono font-bold text-on-secondary-container mt-0.5">42% (60)</span>
+<span class="font-label-mono text-label-mono font-bold text-on-secondary-container mt-0.5">0% (0)</span>
 </div>
 <div class="bg-surface-container-low p-2 rounded-lg flex flex-col">
 <div class="flex items-center gap-1.5">
 <span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
 <span class="font-label-md text-label-md text-on-surface font-semibold">Low</span>
 </div>
-<span class="font-label-mono text-label-mono font-bold text-on-tertiary-container mt-0.5">18% (25)</span>
+<span class="font-label-mono text-label-mono font-bold text-on-tertiary-container mt-0.5">0% (0)</span>
 </div>
 </div>
 </div>
@@ -277,58 +204,12 @@
 <div class="bg-surface-container-lowest p-space-md rounded-xl shadow-sm my-space-sm flex flex-col gap-space-sm">
 <div class="flex items-center justify-between">
 <div>
-<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Pune Area Complaint Overview</h3>
-<p class="font-body-sm text-body-sm text-on-surface-variant">Area-wise trends based on registered complaints</p>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold">Pune Ward Complaint Overview</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Ward-wise breakdown from live municipal database</p>
 </div>
-<span class="font-label-mono text-label-mono bg-surface-container px-2 py-0.5 rounded text-secondary font-semibold">3 HOTSPOTS</span>
+<span id="wardOverviewBadge" class="font-label-mono text-label-mono bg-surface-container px-2 py-0.5 rounded text-secondary font-semibold">0 WARDS</span>
 </div>
-<div class="flex flex-col gap-space-xs mt-1">
-<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-error-container text-on-error-container flex items-center justify-center font-bold text-label-mono">
-            04
-          </div>
-<div class="flex flex-col">
-<span class="font-body-md text-body-md font-semibold text-on-surface">Kothrud</span>
-<span class="font-label-md text-label-md text-on-surface-variant">Area data loads from complaints</span>
-</div>
-</div>
-<div class="flex flex-col items-end gap-1">
-<span class="font-label-mono text-label-mono px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-semibold">Critical Urgency</span>
-<span class="font-label-mono text-label-mono text-[10px] text-on-surface-variant">Live database data</span>
-</div>
-</div>
-<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center font-bold text-label-mono">
-            07
-          </div>
-<div class="flex flex-col">
-<span class="font-body-md text-body-md font-semibold text-on-surface">Baner</span>
-<span class="font-label-md text-label-md text-on-surface-variant">Area data loads from complaints</span>
-</div>
-</div>
-<div class="flex flex-col items-end gap-1">
-<span class="font-label-mono text-label-mono px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-semibold">High Urgency</span>
-<span class="font-label-mono text-label-mono text-[10px] text-on-surface-variant">Live database data</span>
-</div>
-</div>
-<div class="flex items-center justify-between p-3 rounded-lg bg-surface-container-low hover:bg-surface-container transition-colors">
-<div class="flex items-center gap-3">
-<div class="w-8 h-8 rounded-full bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-mono">
-            02
-          </div>
-<div class="flex flex-col">
-<span class="font-body-md text-body-md font-semibold text-on-surface">Hadapsar</span>
-<span class="font-label-md text-label-md text-on-surface-variant">Area data loads from complaints</span>
-</div>
-</div>
-<div class="flex flex-col items-end gap-1">
-<span class="font-label-mono text-label-mono px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface font-semibold">Moderate</span>
-<span class="font-label-mono text-label-mono text-[10px] text-on-surface-variant">Live database data</span>
-</div>
-</div>
-</div>
+<div id="wardOverviewList" class="flex flex-col gap-space-xs mt-1"></div>
 </div>
 <div class="bg-primary-container text-on-primary p-space-md rounded-xl shadow-md my-space-sm flex flex-col gap-space-sm relative overflow-hidden">
 <div class="flex items-center gap-space-xs text-secondary-fixed">
@@ -374,6 +255,18 @@
 </div>
 </div>
 <script>
+  let selectedDays = 'all';
+  let currentUserRole = null;
+
+  function escapeHtml(val) {
+    return String(val ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   function selectTimeFilter(btn) {
     const buttons = document.querySelectorAll('.time-filter-btn');
     buttons.forEach(b => {
@@ -382,11 +275,64 @@
     });
     btn.classList.remove('bg-surface-container-high', 'text-on-surface');
     btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+    selectedDays = btn.getAttribute('data-days') || 'all';
+    loadAnalytics();
+  }
+
+  async function initAnalyticsContext() {
+    try {
+      const meRes = await fetch('/api/me', { credentials: 'include' });
+      const meData = await meRes.json();
+      if (!meData.authenticated || !meData.user || !['officer', 'admin'].includes(meData.user.role)) {
+        window.location.href = '/login';
+        return;
+      }
+      currentUserRole = meData.user.role;
+      const wardFilterContainer = document.getElementById('wardFilterContainer');
+      const officerBadge = document.getElementById('officerWardLockBadge');
+      const officerText = document.getElementById('officerWardLockText');
+
+      if (currentUserRole === 'officer') {
+        if (wardFilterContainer) wardFilterContainer.classList.add('hidden');
+        if (officerBadge) officerBadge.classList.remove('hidden');
+        if (officerText) {
+          officerText.textContent = meData.user.ward_office ? `Ward: ${meData.user.ward_office}` : 'No Ward Assigned';
+        }
+      } else {
+        // Admin: populate all 15 PMC wards and point the bottom nav dashboard item to Admin Portal
+        const navStaff = document.querySelector('nav a[data-path="officer-portal"]');
+        if (navStaff) {
+          navStaff.href = '/admin';
+          const spans = navStaff.querySelectorAll('span');
+          if (spans.length >= 2) spans[1].textContent = 'Admin';
+        }
+        const wardsRes = await fetch('/api/wards', { credentials: 'include' });
+        const wardsData = await wardsRes.json();
+        const selectEl = document.getElementById('analyticsWardSelect');
+        if (selectEl && Array.isArray(wardsData.wards)) {
+          wardsData.wards.forEach((w, idx) => {
+            const opt = document.createElement('option');
+            opt.value = w;
+            opt.textContent = `Ward ${idx + 1} - ${w}`;
+            selectEl.appendChild(opt);
+          });
+        }
+      }
+    } catch (e) {
+      console.error('Analytics context init error:', e);
+    }
   }
 
   async function loadAnalytics() {
     try {
-      const res = await fetch('/api/analytics');
+      const selectEl = document.getElementById('analyticsWardSelect');
+      const wardParam = (currentUserRole === 'admin' && selectEl) ? selectEl.value : 'all';
+      const params = new URLSearchParams();
+      if (wardParam && wardParam !== 'all') params.set('ward', wardParam);
+      if (selectedDays && selectedDays !== 'all') params.set('days', selectedDays);
+
+      const url = params.toString() ? `/api/analytics?${params.toString()}` : '/api/analytics';
+      const res = await fetch(url, { credentials: 'include' });
       const data = await res.json();
       if (!res.ok) return;
 
@@ -394,21 +340,17 @@
       const total = m.total_complaints || 0;
       const resolved = m.resolved_complaints || 0;
       const pending = m.pending_complaints || 0;
-      const critical = m.critical_complaints || 0;
-      const high = m.high_complaints || 0;
 
       // 1. Metric Top Cards
       const metricBoxes = document.querySelectorAll('.grid.grid-cols-2 > div');
       if (metricBoxes.length >= 4) {
-        // Avg turnaround
-        metricBoxes[0].querySelector('.text-headline-md').textContent = m.avg_turnaround_hours || 18.4;
-        // Total complaints
+        metricBoxes[0].querySelector('.text-headline-md').textContent = m.avg_turnaround_hours != null ? m.avg_turnaround_hours : '--';
         metricBoxes[1].querySelector('.text-headline-md').textContent = total;
         metricBoxes[1].querySelector('.font-label-mono').textContent = `${resolved} resolved (${pending} active)`;
-        // AI Accuracy
-        metricBoxes[2].querySelector('.text-headline-md').textContent = m.ai_classification_accuracy || '96.8%';
-        // Resident Score
-        metricBoxes[3].querySelector('.text-headline-md').textContent = m.resident_satisfaction_score ? m.resident_satisfaction_score.toFixed(1) : '4.8';
+        metricBoxes[2].querySelector('.text-headline-md').textContent = m.avg_ai_priority_score != null ? `${m.avg_ai_priority_score}/100` : '--';
+        metricBoxes[3].querySelector('.text-headline-md').textContent = m.resident_satisfaction_score != null ? Number(m.resident_satisfaction_score).toFixed(1) : '--';
+        const fbLabel = metricBoxes[3].querySelector('.font-label-mono span:last-child');
+        if (fbLabel) fbLabel.textContent = `${m.total_feedback_count || 0} ratings`;
       }
 
       // 2. Resolution Balance Bar
@@ -429,14 +371,38 @@
         pendBar.title = `Pending: ${pendingPct}%`;
       }
 
-      const resLabel = document.querySelector('.text-on-surface.font-medium');
-      const resCountLabel = document.querySelector('.text-on-surface-variant.font-label-mono');
-      if (resLabel && resCountLabel) {
-        resLabel.textContent = `${resolvedPct}% Resolved`;
-        resCountLabel.textContent = `(${resolved} cases)`;
+      document.getElementById('resResolvedLabel').textContent = `${resolvedPct}% Resolved`;
+      document.getElementById('resResolvedCount').textContent = `(${resolved} cases)`;
+      document.getElementById('resPendingLabel').textContent = `${pendingPct}% In-Progress`;
+      document.getElementById('resPendingCount').textContent = `(${pending} cases)`;
+
+      // 3. Category Breakdown
+      const catList = document.getElementById('categoryBreakdownList');
+      if (catList) {
+        const cats = data.category_distribution || [];
+        if (cats.length === 0) {
+          catList.innerHTML = '<p class="text-body-sm text-on-surface-variant">No complaints recorded for the selected scope.</p>';
+        } else {
+          const maxCat = Math.max(...cats.map(c => c.count || 0), 1);
+          catList.innerHTML = cats.map(c => {
+            const pct = total > 0 ? Math.round((c.count / total) * 100) : 0;
+            const barW = Math.round((c.count / maxCat) * 100);
+            return `
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center justify-between text-label-md font-label-md">
+                  <span class="text-on-surface font-medium">${escapeHtml(c.category)}</span>
+                  <span class="font-label-mono text-on-surface-variant">${c.count} (${pct}%)</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-surface-container-high overflow-hidden">
+                  <div class="h-full rounded-full bg-secondary transition-all duration-500" style="width: ${barW}%;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
       }
 
-      // 3. Priority Breakdown
+      // 4. Priority Breakdown Donut & Legend
       const queueCenter = document.querySelector('.relative.w-28.h-28 .font-label-mono');
       if (queueCenter) queueCenter.textContent = total;
 
@@ -446,17 +412,56 @@
       const medVal = prioCounts['Medium'] || 0;
       const lowVal = prioCounts['Low'] || 0;
 
+      const cPctExact = total > 0 ? (critVal / total) * 100 : 0;
+      const hPctExact = total > 0 ? (highVal / total) * 100 : 0;
+      const mPctExact = total > 0 ? (medVal / total) * 100 : 0;
+      const lPctExact = total > 0 ? (lowVal / total) * 100 : 0;
+
+      const arcCrit = document.getElementById('prioArcCritical');
+      const arcHigh = document.getElementById('prioArcHigh');
+      const arcMed = document.getElementById('prioArcMedium');
+      const arcLow = document.getElementById('prioArcLow');
+      if (arcCrit && arcHigh && arcMed && arcLow) {
+        arcCrit.setAttribute('stroke-dasharray', `${cPctExact.toFixed(1)}, 100`);
+        arcHigh.setAttribute('stroke-dasharray', `${hPctExact.toFixed(1)}, 100`);
+        arcHigh.setAttribute('stroke-dashoffset', `${(-cPctExact).toFixed(1)}`);
+        arcMed.setAttribute('stroke-dasharray', `${mPctExact.toFixed(1)}, 100`);
+        arcMed.setAttribute('stroke-dashoffset', `${(-(cPctExact + hPctExact)).toFixed(1)}`);
+        arcLow.setAttribute('stroke-dasharray', `${lPctExact.toFixed(1)}, 100`);
+        arcLow.setAttribute('stroke-dashoffset', `${(-(cPctExact + hPctExact + mPctExact)).toFixed(1)}`);
+      }
+
       const prioElements = document.querySelectorAll('.grid.grid-cols-2.gap-space-xs .bg-surface-container-low');
       if (prioElements.length >= 4) {
-        const cPct = total > 0 ? Math.round((critVal / total) * 100) : 0;
-        const hPct = total > 0 ? Math.round((highVal / total) * 100) : 0;
-        const mPct = total > 0 ? Math.round((medVal / total) * 100) : 0;
-        const lPct = total > 0 ? Math.round((lowVal / total) * 100) : 0;
+        prioElements[0].querySelector('.font-label-mono').textContent = `${Math.round(cPctExact)}% (${critVal})`;
+        prioElements[1].querySelector('.font-label-mono').textContent = `${Math.round(hPctExact)}% (${highVal})`;
+        prioElements[2].querySelector('.font-label-mono').textContent = `${Math.round(mPctExact)}% (${medVal})`;
+        prioElements[3].querySelector('.font-label-mono').textContent = `${Math.round(lPctExact)}% (${lowVal})`;
+      }
 
-        prioElements[0].querySelector('.font-label-mono').textContent = `${cPct}% (${critVal})`;
-        prioElements[1].querySelector('.font-label-mono').textContent = `${hPct}% (${highVal})`;
-        prioElements[2].querySelector('.font-label-mono').textContent = `${mPct}% (${medVal})`;
-        prioElements[3].querySelector('.font-label-mono').textContent = `${lPct}% (${lowVal})`;
+      // 5. Pune Ward Overview List
+      const wards = data.ward_distribution || [];
+      const wardBadge = document.getElementById('wardOverviewBadge');
+      const wardList = document.getElementById('wardOverviewList');
+      if (wardBadge) wardBadge.textContent = `${wards.length} WARD${wards.length === 1 ? '' : 'S'}`;
+      if (wardList) {
+        if (wards.length === 0) {
+          wardList.innerHTML = '<p class="text-body-sm text-on-surface-variant">No ward complaint records available.</p>';
+        } else {
+          wardList.innerHTML = wards.map(w => `
+            <div class="p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="font-label-lg text-label-lg text-on-surface truncate">${escapeHtml(w.ward_office || 'Unmapped Ward')}</div>
+                <div class="font-label-mono text-[11px] text-on-surface-variant">
+                  Resolved: ${w.resolved_count} • High: ${w.high_count} • Critical: ${w.critical_count}
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-surface-container-lowest text-secondary font-label-mono text-label-mono font-bold shrink-0">
+                ${w.total_count} case${w.total_count === 1 ? '' : 's'}
+              </span>
+            </div>
+          `).join('');
+        }
       }
 
     } catch (e) {
@@ -464,7 +469,10 @@
     }
   }
 
-  loadAnalytics();
+  (async function startAnalytics() {
+    await initAnalyticsContext();
+    await loadAnalytics();
+  })();
 
   async function handleLogout() {
     try {
@@ -472,6 +480,6 @@
     } catch (e) {
       console.error('Logout error:', e);
     }
-    window.location.href = 'index.html';
+    window.location.href = '/login';
   }
-</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-secondary bg-surface-container-low font-label-lg"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="citizen-dashboard" href="citizen.html"><span class="material-symbols-outlined text-[22px]">dashboard</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Citizen</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="officer-portal" href="officer.html"><span class="material-symbols-outlined text-[22px]">admin_panel_settings</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Officer</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs transition-colors gap-0.5 rounded-lg text-secondary bg-surface-container-low font-label-lg" data-path="analytics" href="analytics.html"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Analytics</span></a><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="role-switcher" href="index.html"><span class="material-symbols-outlined text-[22px]">switch_account</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Role</span></a></div></nav></body></html>
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]" data-active-classes="text-secondary bg-surface-container-low font-label-lg"><div class="flex items-center justify-around h-16 px-space-xs"><a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" data-path="officer-portal" href="/officer"><span class="material-symbols-outlined text-[22px]">admin_panel_settings</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Officer</span></a><a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs transition-colors gap-0.5 rounded-lg text-secondary bg-surface-container-low font-label-lg" data-path="analytics" href="/analytics"><span class="material-symbols-outlined text-[22px]">monitoring</span><span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Analytics</span></a></div></nav></body></html>

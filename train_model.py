@@ -1,17 +1,3 @@
-"""
-CivicResolve ML training script
-Run: python train_model.py
-
-Inputs:
-  municipal_training_set_1100.csv
-Uses:
-  issue_type + issue_description -> priority_level
-
-Outputs:
-  priority_model.joblib
-  evaluation_report.json
-  (optional) confusion_matrix.png is not generated; metrics are in JSON.
-"""
 from pathlib import Path
 import json
 import pandas as pd
@@ -58,14 +44,12 @@ def main():
     if missing:
         raise ValueError(f"Dataset is missing required columns: {sorted(missing)}")
 
-    # Remove rows without the three fields needed for this model.
     df = df.dropna(subset=["issue_type", "issue_description", "priority_level"]).copy()
     df["issue_type"] = df["issue_type"].astype(str).str.strip()
     df["issue_description"] = df["issue_description"].astype(str).str.strip()
     df["priority_level"] = df["priority_level"].astype(str).str.strip().str.lower()
     df = df[df["priority_level"].isin(LABEL_ORDER)].copy()
 
-    # Model input: complaint type + complaint description.
     X = (df["issue_type"] + " " + df["issue_description"]).str.strip()
     y = df["priority_level"]
 

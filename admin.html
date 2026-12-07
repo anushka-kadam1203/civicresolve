@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html class="h-full" lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+  <meta content="mobile_tab" name="shell-type"/>
+  <title>CivicResolve — Municipal Admin Portal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-container-lowest": "#ffffff",
+            "on-secondary": "#ffffff",
+            "on-primary": "#ffffff",
+            "secondary-fixed": "#dce1ff",
+            "on-secondary-fixed-variant": "#264191",
+            "surface-container": "#e5eeff",
+            "on-background": "#0b1c30",
+            "on-surface-variant": "#45464d",
+            "primary-fixed": "dae2fd",
+            "surface-dim": "#cbdbf5",
+            "inverse-primary": "#bec6e0",
+            "tertiary-fixed": "#89f5e7",
+            "on-secondary-container": "#1d3989",
+            "primary-container": "#131b2e",
+            "secondary-fixed-dim": "#b6c4ff",
+            "on-surface": "#0b1c30",
+            "on-error-container": "#93000a",
+            "primary-fixed-dim": "#bec6e0",
+            "surface": "#f8f9ff",
+            "on-primary-fixed-variant": "#3f465c",
+            "inverse-on-surface": "#eaf1ff",
+            "on-tertiary-container": "#0c9488",
+            "surface-container-high": "#dce9ff",
+            "surface-container-low": "#eff4ff",
+            "on-secondary-fixed": "#00164e",
+            "surface-bright": "#f8f9ff",
+            "surface-tint": "#565e74",
+            "background": "#f8f9ff",
+            "secondary": "#4059aa",
+            "on-tertiary-fixed": "#00201d",
+            "outline": "#76777d",
+            "on-tertiary": "#ffffff",
+            "on-error": "#ffffff",
+            "tertiary": "#000000",
+            "inverse-surface": "#213145",
+            "surface-container-highest": "#d3e4fe",
+            "primary": "#000000",
+            "tertiary-container": "#00201d",
+            "surface-variant": "#d3e4fe",
+            "error": "#ba1a1a",
+            "error-container": "#ffdad6",
+            "secondary-container": "#8fa7fe",
+            "on-primary-container": "#7c839b",
+            "tertiary-fixed-dim": "#6bd8cb",
+            "on-primary-fixed": "#131b2e",
+            "on-tertiary-fixed-variant": "#005049",
+            "outline-variant": "#c6c6cd"
+          },
+          borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+          spacing: { "gutter": "1.5rem", "space-xl": "2.5rem", "space-lg": "1.5rem", "margin": "2rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "gutter-mobile": "1rem", "margin-mobile": "1rem" },
+          fontFamily: {
+            "label-md": ["Public Sans"], "label-lg": ["Public Sans"], "body-md": ["Public Sans"],
+            "headline-sm": ["Public Sans"], "label-mono": ["JetBrains Mono"], "body-lg": ["Public Sans"],
+            "headline-lg": ["Public Sans"], "headline-xl-mobile": ["Public Sans"], "headline-xl": ["Public Sans"],
+            "body-sm": ["Public Sans"], "headline-md": ["Public Sans"], "headline-lg-mobile": ["Public Sans"]
+          },
+          fontSize: {
+            "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-md": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }],
+            "headline-sm": ["1.25rem", { "lineHeight": "1.75rem", "fontWeight": "600" }],
+            "label-mono": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.04em", "fontWeight": "500" }],
+            "body-lg": ["1.125rem", { "lineHeight": "1.75rem", "fontWeight": "400" }],
+            "headline-lg": ["2.25rem", { "lineHeight": "2.75rem", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+            "headline-xl-mobile": ["2rem", { "lineHeight": "2.5rem", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "headline-xl": ["3rem", { "lineHeight": "3.5rem", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-sm": ["0.875rem", { "lineHeight": "1.25rem", "fontWeight": "400" }],
+            "headline-md": ["1.5rem", { "lineHeight": "2rem", "letterSpacing": "-0.01em", "fontWeight": "600" }],
+            "headline-lg-mobile": ["1.75rem", { "lineHeight": "2.25rem", "letterSpacing": "-0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @layer base {
+      html, body { width: 100vw; margin: 0; padding: 0; }
+      body { overscroll-behavior-y: none; }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface flex flex-col min-h-full antialiased">
+  <header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm max-w-6xl mx-auto">
+      <div class="flex items-center gap-space-sm min-w-0">
+        <img alt="CivicResolve Brand Logo" class="h-8 w-auto object-contain shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5d-kp2tme_W8-ZsdIx8Er7FIZeteRfsQKxbdpRzbkD4tKUL9mwSyEDDAKT_cwZEz5i91aLICZbAXy6Q1bV03T0A1tAjmhY6IpXXIEoJoyYKUw0cp3EDamrP0I_ciRKukNK2ULTE8z8xe88CLzQsmzRL7ZJD7U5TOSVu7X_cvtWkMGN11Nt1BxmoOHdFR2JxRguCl_0svDLLsTsBOHiNzz4gPwsGahURpavkoc02hZjMNzhxfgwRdq"/>
+        <div class="flex flex-col min-w-0">
+          <span class="font-label-md text-label-md text-on-surface truncate">CivicResolve</span>
+          <span class="font-label-md text-label-md text-secondary truncate">Admin Portal</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-space-xs shrink-0">
+        <button id="notifBellBtn" onclick="toggleNotificationsModal()" aria-label="Notifications" class="relative w-11 h-11 flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors rounded-full focus:outline-none focus:bg-surface-container">
+          <span class="material-symbols-outlined text-[22px]">notifications</span>
+          <span id="notifUnreadDot" class="hidden absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-error"></span>
+        </button>
+        <button id="logoutBtn" onclick="handleLogout()" title="Sign Out / Logout" class="flex items-center gap-1 px-3 py-1.5 rounded-full bg-error-container text-on-error-container hover:bg-error hover:text-on-error transition-all text-label-md font-label-md shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">logout</span>
+          <span class="hidden sm:inline font-semibold">Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col relative w-full pt-16 pb-24 bg-surface px-gutter-mobile">
+    <div class="flex flex-col w-full max-w-6xl mx-auto pb-8">
+
+      <!-- Admin Identity & Jurisdiction Context Card -->
+      <section class="w-full bg-primary-container text-on-primary rounded-xl shadow-md p-space-md mb-space-md flex flex-col gap-space-sm relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 w-36 h-36 rounded-full bg-secondary/25 blur-2xl pointer-events-none"></div>
+        <div class="flex flex-wrap items-center justify-between gap-3 relative z-10">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div class="w-11 h-11 rounded-full bg-secondary flex items-center justify-center shrink-0 text-on-secondary">
+              <span class="material-symbols-outlined text-[24px]">admin_panel_settings</span>
+            </div>
+            <div class="flex flex-col min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span id="adminNameText" class="font-headline-sm text-headline-sm text-surface-container-lowest truncate">Municipal Admin</span>
+                <span class="material-symbols-outlined text-tertiary-fixed text-[18px]" style="font-variation-settings: 'FILL' 1;">verified</span>
+              </div>
+              <span id="adminSubText" class="font-body-sm text-body-sm text-secondary-fixed/85 truncate">ADMIN • Pune Municipal Corporation (All 15 Wards)</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/15 text-tertiary-fixed shrink-0">
+            <span class="w-2 h-2 rounded-full bg-tertiary-fixed animate-pulse"></span>
+            <span class="font-label-mono text-label-mono font-medium">All-Ward Command</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Live Toast Alert Banner -->
+      <div class="hidden mb-space-md p-space-md rounded-xl bg-primary text-on-primary shadow-lg flex items-center justify-between transition-all" id="toastNotification">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-tertiary-fixed text-[20px]">check_circle</span>
+          <span class="font-body-sm text-body-sm" id="toastMessage">Action completed.</span>
+        </div>
+        <button class="text-on-primary opacity-80 hover:opacity-100" onclick="dismissToast()" type="button">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+
+      <!-- Primary Admin Tab Switcher -->
+      <div class="w-full bg-surface-container-highest rounded-xl p-1 flex items-center mb-space-md gap-1">
+        <button id="tab-complaints" onclick="switchAdminTab('complaints')" type="button" class="flex-1 py-2.5 px-3 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all bg-surface-container-lowest text-on-surface shadow-sm">
+          <span class="material-symbols-outlined text-[18px]">inbox</span>
+          <span>All Complaints</span>
+        </button>
+        <button id="tab-wards" onclick="switchAdminTab('wards')" type="button" class="flex-1 py-2.5 px-3 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]">location_city</span>
+          <span>Ward Stats</span>
+        </button>
+        <button id="tab-officers" onclick="switchAdminTab('officers')" type="button" class="flex-1 py-2.5 px-3 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all text-on-surface-variant hover:text-on-surface">
+          <span class="material-symbols-outlined text-[18px]">badge</span>
+          <span>Manage Officers</span>
+        </button>
+      </div>
+
+      <!-- Metric Summary Cards -->
+      <section class="grid grid-cols-2 md:grid-cols-4 gap-space-sm mb-space-md" id="adminMetricsGrid">
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-on-surface-variant mb-1">
+            <span class="font-label-md text-label-md">Total Complaints</span>
+            <span class="material-symbols-outlined text-[18px]">inbox</span>
+          </div>
+          <div class="flex items-baseline gap-2">
+            <span id="statTotal" class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">0</span>
+            <span id="statScopeTag" class="font-label-mono text-label-mono text-secondary truncate">All Wards</span>
+          </div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-on-surface-variant mb-1">
+            <span class="font-label-md text-label-md">Pending / Active</span>
+            <span class="material-symbols-outlined text-[18px]">pending_actions</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="statPending" class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">0</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-secondary-container font-label-mono text-label-mono">Open</span>
+          </div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-error mb-1">
+            <span class="font-label-md text-label-md">Urgent Critical</span>
+            <span class="material-symbols-outlined text-[18px]">warning</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="statCritical" class="font-headline-lg-mobile text-headline-lg-mobile text-error">0</span>
+            <span class="flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono">Urgent</span>
+          </div>
+        </div>
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col justify-between">
+          <div class="flex items-center justify-between text-on-surface-variant mb-1">
+            <span class="font-label-md text-label-md">Resolved</span>
+            <span class="material-symbols-outlined text-[18px] text-on-tertiary-container">task_alt</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span id="statResolved" class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface">0</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-tertiary-container font-label-mono text-label-mono">Closed</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 1: ALL COMPLAINTS VIEW -->
+      <section id="panel-complaints" class="flex flex-col gap-space-md">
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm">
+            <!-- Search Bar -->
+            <div class="relative md:col-span-2">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-outline text-[20px]">search</span>
+              <input id="adminSearchInput" oninput="applyAdminComplaintFilters()" class="w-full h-11 pl-10 pr-4 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline text-body-sm font-body-sm focus:outline-none focus:bg-surface-container-lowest" placeholder="Search complaint ID, title, locality, or citizen..." type="text"/>
+            </div>
+            <!-- Ward-Wise Filter Dropdown -->
+            <div class="relative">
+              <span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-secondary text-[20px]">location_city</span>
+              <select id="adminWardFilter" onchange="onAdminWardFilterChange()" class="w-full h-11 pl-10 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none appearance-none cursor-pointer">
+                <option value="all">All Pune Wards (15)</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+            </div>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-2 overflow-x-auto py-1">
+            <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-primary text-on-primary" data-filter="all" onclick="setAdminFilter('all')">All Complaints</button>
+            <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="unassigned" onclick="setAdminFilter('unassigned')">Unassigned</button>
+            <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="critical" onclick="setAdminFilter('critical')">Critical Priority</button>
+            <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="Submitted" onclick="setAdminFilter('Submitted')">Submitted</button>
+            <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="Assigned" onclick="setAdminFilter('Assigned')">Assigned</button>
+            <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="In Progress" onclick="setAdminFilter('In Progress')">In Progress</button>
+            <button class="admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface" data-filter="Resolved" onclick="setAdminFilter('Resolved')">Resolved</button>
+          </div>
+          <div class="flex items-center justify-between text-label-mono font-label-mono text-on-surface-variant pt-1">
+            <span id="adminQueueCountLabel">Showing 0 complaints</span>
+            <button type="button" onclick="resetAdminFilters()" class="text-secondary hover:underline">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- Complaints Grid -->
+        <div id="adminQueueContainer" class="grid grid-cols-1 md:grid-cols-2 gap-space-sm"></div>
+
+        <!-- Empty State -->
+        <div class="hidden flex-col items-center justify-center p-space-xl bg-surface-container-lowest rounded-xl text-center" id="adminNoResultsState">
+          <span class="material-symbols-outlined text-outline text-[48px] mb-2">manage_search</span>
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">No complaints match your filters</h3>
+          <p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Try switching the ward dropdown or clearing your search criteria.</p>
+          <button type="button" class="mt-3 px-4 py-1.5 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md" onclick="resetAdminFilters()">Clear Filters</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: WARD-WISE STATISTICS VIEW -->
+      <section id="panel-wards" class="hidden flex-col gap-space-md">
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+          <div>
+            <h2 class="font-headline-sm text-headline-sm text-on-surface">Pune Ward-Wise Complaint Statistics</h2>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">Click any ward card to inspect and manage its complaints.</p>
+          </div>
+          <span class="font-label-mono text-label-mono px-2.5 py-1 rounded-full bg-surface-container text-secondary">15 PMC Wards</span>
+        </div>
+        <div id="wardStatsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-space-sm"></div>
+      </section>
+
+      <!-- TAB 3: MANAGE OFFICERS SECTION -->
+      <section id="panel-officers" class="hidden flex-col gap-space-md">
+        <!-- Register New Officer Card -->
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center">
+                <span class="material-symbols-outlined text-[20px]">person_add</span>
+              </div>
+              <div>
+                <h2 class="font-headline-sm text-headline-sm text-on-surface">Register Municipal Officer</h2>
+                <p class="font-body-sm text-body-sm text-on-surface-variant">Create an officer account and assign them to a specific Pune ward.</p>
+              </div>
+            </div>
+          </div>
+
+          <div id="registerOfficerMsg" class="hidden p-3 rounded-lg font-body-sm text-body-sm"></div>
+
+          <form id="registerOfficerForm" onsubmit="event.preventDefault(); handleCreateOfficer();" class="grid grid-cols-1 md:grid-cols-2 gap-space-sm pt-1">
+            <div class="flex flex-col gap-1">
+              <label class="font-label-md text-label-md text-on-surface-variant" for="newOfficerName">Full Legal Name *</label>
+              <input id="newOfficerName" required type="text" placeholder="e.g., Officer Priya Kulkarni" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-sm focus:outline-none"/>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-label-md text-label-md text-on-surface-variant" for="newOfficerEmail">Official Email Address *</label>
+              <input id="newOfficerEmail" required type="email" placeholder="e.g., priya.kulkarni@pmc.gov.in" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-sm focus:outline-none"/>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-label-md text-label-md text-on-surface-variant" for="newOfficerPassword">Initial Password (min 8 chars) *</label>
+              <input id="newOfficerPassword" required minlength="8" type="password" placeholder="Minimum 8 characters" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-sm focus:outline-none"/>
+            </div>
+            <div class="flex flex-col gap-1">
+              <label class="font-label-md text-label-md text-on-surface-variant" for="newOfficerWard">Assign PMC Ward Office *</label>
+              <div class="relative">
+                <select id="newOfficerWard" required class="w-full h-11 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface text-body-sm focus:outline-none appearance-none">
+                  <option value="" disabled selected>Select assigned ward...</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex justify-end pt-1">
+              <button id="createOfficerBtn" type="submit" class="px-5 h-11 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg flex items-center gap-2 hover:bg-primary-container transition-all shadow-sm">
+                <span class="material-symbols-outlined text-[18px]">how_to_reg</span>
+                <span>Register &amp; Assign Officer</span>
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Existing Officers Directory & Ward Reassignment -->
+        <div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface">Manage Officers &amp; Ward Assignments</h3>
+              <p class="font-body-sm text-body-sm text-on-surface-variant">Reassign an officer's ward at any time. Backend permissions update immediately.</p>
+            </div>
+            <div class="relative min-w-[220px]">
+              <select id="officerDirectoryWardFilter" onchange="loadOfficersList()" class="w-full h-10 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none appearance-none">
+                <option value="all">Filter: All Wards</option>
+                <option value="__unassigned__">Unassigned Officers</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-2.5 top-2 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+            </div>
+          </div>
+
+          <div id="officersListContainer" class="flex flex-col gap-space-sm"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Admin Review, Assign & Status Modal -->
+    <div class="fixed inset-0 z-[60] bg-primary/60 backdrop-blur-sm hidden items-center justify-center p-3 pb-20 overflow-y-auto" id="adminReviewModal">
+      <div class="w-full max-w-2xl bg-surface-container-lowest rounded-2xl shadow-xl flex flex-col max-h-[calc(100dvh-6rem)] overflow-hidden">
+        <!-- Modal Header -->
+        <div class="p-space-md bg-surface-container-low flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-label-mono" id="modalTicketBadge">#CR-0</span>
+            <span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-secondary-container font-label-mono text-label-mono truncate" id="modalWardBadge">Ward</span>
+          </div>
+          <button aria-label="Close modal" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface" onclick="closeAdminModal()" type="button">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-space-md overflow-y-auto flex flex-col gap-space-md">
+          <div class="flex flex-col gap-1">
+            <h3 class="font-headline-sm text-headline-sm text-on-surface" id="modalTitle">Complaint Title</h3>
+            <div class="flex flex-wrap items-center gap-3 text-body-sm font-body-sm text-on-surface-variant">
+              <span class="flex items-center gap-1" id="modalLocation">
+                <span class="material-symbols-outlined text-[16px]">location_on</span> Location
+              </span>
+              <span class="flex items-center gap-1" id="modalCitizen">
+                <span class="material-symbols-outlined text-[16px]">person</span> Citizen
+              </span>
+            </div>
+            <p id="modalDescription" class="text-body-sm font-body-sm text-on-surface bg-surface-container-low p-3 rounded-lg mt-2"></p>
+          </div>
+
+          <!-- Uploaded Images -->
+          <div id="modalImagesSection" class="flex flex-col gap-2">
+            <span class="font-label-md text-label-md text-on-surface-variant">Evidence Attachments</span>
+            <div id="modalImagesContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <!-- AI Insights -->
+          <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-space-sm">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5 text-secondary">
+                <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                <span class="font-label-lg text-label-lg font-bold">AI Triage Assessment</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono" id="modalAiBadge">MEDIUM</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2 text-label-md font-label-md">
+              <div class="bg-surface-container-lowest p-2 rounded-lg">
+                <span class="text-on-surface-variant block mb-0.5">Category / Dept</span>
+                <span class="font-bold text-on-surface" id="modalAiDept">General</span>
+              </div>
+              <div class="bg-surface-container-lowest p-2 rounded-lg">
+                <span class="text-on-surface-variant block mb-0.5">Risk Score</span>
+                <span class="font-bold text-secondary" id="modalAiScore">-</span>
+              </div>
+            </div>
+            <p class="text-body-sm font-body-sm text-on-surface bg-surface-container-lowest p-2.5 rounded-lg" id="modalAiExplanation"></p>
+          </div>
+
+          <!-- Admin Assignment & Status Controls -->
+          <div class="flex flex-col gap-space-sm">
+            <span class="font-label-lg text-label-lg text-on-surface">Admin Assignment &amp; Status Controls</span>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+              <!-- Eligible Officer in Complaint's Ward -->
+              <div class="flex flex-col gap-1">
+                <label class="font-label-md text-label-md text-on-surface-variant" for="modalOfficerSelect">Assign Eligible Ward Officer</label>
+                <select id="modalOfficerSelect" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"></select>
+                <span id="modalOfficerHint" class="font-label-mono text-label-mono text-[11px] text-secondary"></span>
+              </div>
+
+              <!-- Department -->
+              <div class="flex flex-col gap-1">
+                <label class="font-label-md text-label-md text-on-surface-variant" for="modalDeptSelect">Assign Department</label>
+                <select id="modalDeptSelect" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none"></select>
+              </div>
+            </div>
+
+            <!-- Priority Override -->
+            <div class="flex flex-col gap-1.5 pt-1">
+              <label class="font-label-md text-label-md text-on-surface-variant">Priority Override</label>
+              <div class="grid grid-cols-4 gap-1.5">
+                <button class="admin-prio-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant" onclick="setAdminOverridePriority('low', this)" type="button">Low</button>
+                <button class="admin-prio-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant" onclick="setAdminOverridePriority('medium', this)" type="button">Med</button>
+                <button class="admin-prio-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant" onclick="setAdminOverridePriority('high', this)" type="button">High</button>
+                <button class="admin-prio-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant" onclick="setAdminOverridePriority('critical', this)" type="button">Crit</button>
+              </div>
+            </div>
+
+            <!-- Status Dropdown -->
+            <div class="flex flex-col gap-1">
+              <label class="font-label-md text-label-md text-on-surface-variant" for="modalStatusSelect">Lifecycle Status</label>
+              <select id="modalStatusSelect" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none">
+                <option value="Submitted">Submitted</option>
+                <option value="Under Review">Under Review</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Rejected">Rejected</option>
+              </select>
+            </div>
+
+            <!-- Remarks -->
+            <div class="flex flex-col gap-1">
+              <label class="font-label-md text-label-md text-on-surface-variant" for="modalAdminRemarks">Admin Remarks / Instructions</label>
+              <textarea id="modalAdminRemarks" rows="2" placeholder="Enter dispatch remarks or status update notes..." class="w-full p-2.5 rounded-lg bg-surface-container-low text-on-surface placeholder:text-outline font-body-sm text-body-sm focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <!-- Audit Trail Log -->
+          <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
+            <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">history</span>
+              Audit Trail Log
+            </span>
+            <ul id="modalAuditList" class="flex flex-col gap-1.5 font-label-mono text-label-mono text-on-surface-variant"></ul>
+          </div>
+
+          <!-- Comments -->
+          <div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
+            <span class="font-label-md text-label-md text-on-surface-variant flex items-center gap-1">
+              <span class="material-symbols-outlined text-[16px]">forum</span>
+              Official Comments &amp; Notes
+            </span>
+            <ul id="modalCommentsList" class="flex flex-col gap-1.5 text-body-sm font-body-sm"></ul>
+            <div class="flex gap-2 pt-1">
+              <input id="modalCommentInput" type="text" placeholder="Add an internal/public comment..." class="flex-1 h-10 px-3 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm focus:outline-none"/>
+              <button type="button" onclick="postAdminComment()" class="px-3 h-10 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Modal Action Bar -->
+        <div class="p-space-md bg-surface-container-low flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="assignComplaintToOfficer()" class="flex-1 h-11 px-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[18px]">assignment_ind</span>
+            <span>Assign Officer</span>
+          </button>
+          <button type="button" onclick="updateAdminComplaintStatus()" class="flex-1 h-11 px-3 rounded-lg bg-secondary text-on-secondary font-label-md text-label-md hover:bg-on-secondary-container transition-colors flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[18px]">save</span>
+            <span>Save Update</span>
+          </button>
+          <button type="button" onclick="resolveAdminComplaint()" class="h-11 px-3 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md flex items-center justify-center gap-1">
+            <span class="material-symbols-outlined text-[18px] text-on-tertiary-container">done_all</span>
+            <span>Resolve</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Edit Officer Modal -->
+    <div id="editOfficerModal" class="fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col">
+        <div class="p-space-md bg-surface-container-low flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-[20px]">edit_square</span>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Edit Officer Details</span>
+          </div>
+          <button type="button" onclick="closeEditOfficerModal()" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <form id="editOfficerForm" onsubmit="event.preventDefault(); saveEditedOfficer();" class="p-space-md flex flex-col gap-space-sm">
+          <div id="editOfficerMsg" class="hidden p-2.5 rounded-lg font-body-sm text-body-sm"></div>
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface-variant" for="editOfficerName">Full Legal Name *</label>
+            <input id="editOfficerName" required type="text" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-sm focus:outline-none"/>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface-variant" for="editOfficerEmail">Official Email Address *</label>
+            <input id="editOfficerEmail" required type="email" class="w-full h-11 px-3 rounded-lg bg-surface-container-low text-on-surface text-body-sm focus:outline-none"/>
+          </div>
+          <div class="flex flex-col gap-1">
+            <label class="font-label-md text-label-md text-on-surface-variant" for="editOfficerWard">Assigned PMC Ward Office *</label>
+            <div class="relative">
+              <select id="editOfficerWard" required class="w-full h-11 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface text-body-sm focus:outline-none appearance-none">
+                <option value="" disabled>Select assigned ward...</option>
+              </select>
+              <span class="material-symbols-outlined absolute right-3 top-2.5 text-on-surface-variant pointer-events-none text-[20px]">expand_more</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-2 pt-2">
+            <button type="button" onclick="closeEditOfficerModal()" class="h-10 px-4 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md">Cancel</button>
+            <button id="saveEditOfficerBtn" type="submit" class="h-10 px-4 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Notifications Drawer Modal -->
+    <div id="notificationsModal" class="fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[80vh]">
+        <div class="p-space-md bg-surface-container-low flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-[20px]">notifications</span>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Notifications</span>
+          </div>
+          <button type="button" onclick="toggleNotificationsModal()" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <div id="notificationsList" class="p-space-md overflow-y-auto flex flex-col gap-2"></div>
+      </div>
+    </div>
+
+    <!-- Admin Profile Modal -->
+    <div id="profileModal" class="fixed inset-0 z-[70] bg-primary/50 backdrop-blur-sm hidden items-center justify-center p-4">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-xl overflow-hidden flex flex-col">
+        <div class="p-space-md bg-surface-container-low flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-secondary text-[22px]">account_circle</span>
+            <span class="font-headline-sm text-headline-sm text-on-surface">Admin Profile</span>
+          </div>
+          <button type="button" onclick="toggleProfileModal()" class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]">close</span>
+          </button>
+        </div>
+        <div class="p-space-md flex flex-col gap-3 text-body-sm font-body-sm">
+          <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+            <span class="font-label-mono text-[11px] text-on-surface-variant">FULL NAME</span>
+            <span id="profileName" class="font-label-lg text-on-surface">-</span>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+            <span class="font-label-mono text-[11px] text-on-surface-variant">EMAIL ADDRESS</span>
+            <span id="profileEmail" class="font-label-lg text-on-surface">-</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+              <span class="font-label-mono text-[11px] text-on-surface-variant">ROLE</span>
+              <span id="profileRole" class="font-label-mono text-secondary font-semibold">ADMIN</span>
+            </div>
+            <div class="p-3 rounded-xl bg-surface-container-low flex flex-col gap-1">
+              <span class="font-label-mono text-[11px] text-on-surface-variant">JURISDICTION</span>
+              <span class="font-label-mono text-on-surface font-semibold">All 15 PMC Wards</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between">
+            <span class="font-label-mono text-[11px] text-on-surface-variant">ACCOUNT ID</span>
+            <span id="profileId" class="font-label-mono text-on-surface">-</span>
+          </div>
+          <button type="button" onclick="handleLogout()" class="w-full h-11 mt-1 rounded-lg bg-error-container text-on-error-container hover:bg-error hover:text-on-error font-label-lg flex items-center justify-center gap-2 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">logout</span>
+            <span>Logout</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_-2px_12px_rgba(0,0,0,0.04)]">
+    <div class="flex items-center justify-around h-16 px-space-xs max-w-6xl mx-auto">
+      <a aria-current="page" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs transition-colors gap-0.5 rounded-lg text-secondary bg-surface-container-low font-label-lg" href="/admin">
+        <span class="material-symbols-outlined text-[22px]">admin_panel_settings</span>
+        <span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Admin</span>
+      </a>
+      <a class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg" href="/analytics">
+        <span class="material-symbols-outlined text-[22px]">monitoring</span>
+        <span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Analytics</span>
+      </a>
+      <button type="button" onclick="toggleProfileModal()" class="flex flex-col items-center justify-center min-w-[44px] min-h-[44px] h-full flex-1 px-space-xs text-on-surface-variant hover:text-on-surface transition-colors gap-0.5 rounded-lg">
+        <span class="material-symbols-outlined text-[22px]">account_circle</span>
+        <span class="font-label-md text-label-md text-center leading-none truncate max-w-full">Profile</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    let PMC_WARDS = [];
+    let ALL_COMPLAINTS = [];
+    let ALL_OFFICERS = [];
+    let DEPARTMENTS = [];
+    let activeComplaintId = null;
+    let activeEditOfficerId = null;
+    let activeOverridePriority = 'medium';
+    let activeStatusFilter = 'all';
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function triggerToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      setTimeout(dismissToast, 4000);
+    }
+
+    function dismissToast() {
+      document.getElementById('toastNotification').classList.add('hidden');
+    }
+
+    function switchAdminTab(tabName) {
+      ['complaints', 'wards', 'officers'].forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          panel.classList.add('flex');
+          btn.className = 'flex-1 py-2.5 px-3 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all bg-surface-container-lowest text-on-surface shadow-sm';
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('flex');
+          btn.className = 'flex-1 py-2.5 px-3 rounded-lg font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all text-on-surface-variant hover:text-on-surface';
+        }
+      });
+      if (tabName === 'wards') loadWardStats();
+      if (tabName === 'officers') loadOfficersList();
+    }
+
+    async function loadAdminSession() {
+      try {
+        const res = await fetch('/api/me', { credentials: 'include' });
+        const data = await res.json();
+        if (!data.authenticated || !data.user || data.user.role !== 'admin') {
+          window.location.href = '/login';
+          return;
+        }
+        document.getElementById('adminNameText').textContent = data.user.full_name;
+        document.getElementById('adminSubText').textContent = `ADMIN (${data.user.email}) • All 15 PMC Wards`;
+        document.getElementById('profileName').textContent = data.user.full_name;
+        document.getElementById('profileEmail').textContent = data.user.email;
+        document.getElementById('profileRole').textContent = (data.user.role || 'admin').toUpperCase();
+        document.getElementById('profileId').textContent = `#${data.user.user_id}`;
+      } catch (e) {
+        console.error('Session load error:', e);
+      }
+    }
+
+    async function loadWardsMetadata() {
+      const res = await fetch('/api/wards', { credentials: 'include' });
+      const data = await res.json();
+      PMC_WARDS = data.wards || [];
+
+      const wardFilter = document.getElementById('adminWardFilter');
+      const newOfficerWard = document.getElementById('newOfficerWard');
+      const officerDirFilter = document.getElementById('officerDirectoryWardFilter');
+      const editOfficerWard = document.getElementById('editOfficerWard');
+
+      PMC_WARDS.forEach((w, idx) => {
+        const label = `Ward ${idx + 1} - ${w}`;
+        [wardFilter, newOfficerWard, officerDirFilter, editOfficerWard].forEach(sel => {
+          if (!sel) return;
+          const opt = document.createElement('option');
+          opt.value = w;
+          opt.textContent = label;
+          sel.appendChild(opt);
+        });
+      });
+    }
+
+    async function loadDepartments() {
+      try {
+        const res = await fetch('/api/departments', { credentials: 'include' });
+        if (!res.ok) return;
+        DEPARTMENTS = await res.json();
+        const deptSelect = document.getElementById('modalDeptSelect');
+        deptSelect.innerHTML = '';
+        DEPARTMENTS.forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d.department_name;
+          opt.textContent = d.department_name;
+          deptSelect.appendChild(opt);
+        });
+      } catch (e) {
+        console.error('Department load error:', e);
+      }
+    }
+
+    async function loadAllComplaints() {
+      try {
+        const selectedWard = document.getElementById('adminWardFilter').value || 'all';
+        const url = selectedWard !== 'all'
+          ? `/api/complaints?ward=${encodeURIComponent(selectedWard)}`
+          : '/api/complaints';
+        const res = await fetch(url, { credentials: 'include' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to load complaints');
+
+        ALL_COMPLAINTS = data.complaints || [];
+        document.getElementById('statScopeTag').textContent = selectedWard === 'all' ? 'All Wards' : selectedWard;
+        updateSummaryMetrics(ALL_COMPLAINTS);
+        applyAdminComplaintFilters();
+      } catch (e) {
+        console.error('Error loading complaints:', e);
+      }
+    }
+
+    function updateSummaryMetrics(list) {
+      let pending = 0, critical = 0, resolved = 0;
+      list.forEach(c => {
+        if (c.status === 'Resolved') resolved++;
+        else if (c.status !== 'Rejected') pending++;
+        if (c.priority === 'Critical') critical++;
+      });
+      document.getElementById('statTotal').textContent = list.length;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statCritical').textContent = critical;
+      document.getElementById('statResolved').textContent = resolved;
+    }
+
+    function onAdminWardFilterChange() {
+      loadAllComplaints();
+    }
+
+    function setAdminFilter(filter) {
+      activeStatusFilter = filter;
+      document.querySelectorAll('.admin-filter-chip').forEach(btn => {
+        if (btn.getAttribute('data-filter') === filter) {
+          btn.className = 'admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-primary text-on-primary';
+        } else {
+          btn.className = 'admin-filter-chip px-3 py-1.5 rounded-full font-label-md text-label-md whitespace-nowrap transition-colors bg-surface-container-high text-on-surface-variant hover:text-on-surface';
+        }
+      });
+      applyAdminComplaintFilters();
+    }
+
+    function resetAdminFilters() {
+      document.getElementById('adminSearchInput').value = '';
+      document.getElementById('adminWardFilter').value = 'all';
+      setAdminFilter('all');
+      loadAllComplaints();
+    }
+
+    function applyAdminComplaintFilters() {
+      const q = document.getElementById('adminSearchInput').value.toLowerCase().trim();
+      const filtered = ALL_COMPLAINTS.filter(c => {
+        if (activeStatusFilter === 'critical' && c.priority !== 'Critical') return false;
+        if (activeStatusFilter === 'unassigned' && c.officer_id) return false;
+        if (!['all', 'critical', 'unassigned'].includes(activeStatusFilter) && c.status !== activeStatusFilter) return false;
+        if (q) {
+          const hay = `${c.complaint_id} ${c.title} ${c.description} ${c.location} ${c.ward_office || ''} ${c.citizen_name || ''} ${c.assigned_officer_name || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const container = document.getElementById('adminQueueContainer');
+      const noResults = document.getElementById('adminNoResultsState');
+      document.getElementById('adminQueueCountLabel').textContent = `Showing ${filtered.length} complaint${filtered.length === 1 ? '' : 's'}`;
+      container.innerHTML = '';
+
+      if (filtered.length === 0) {
+        noResults.classList.remove('hidden');
+        noResults.classList.add('flex');
+        return;
+      }
+      noResults.classList.add('hidden');
+      noResults.classList.remove('flex');
+
+      filtered.forEach(c => {
+        const prioBadge = c.priority === 'Critical'
+          ? `<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono font-medium shrink-0 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-error animate-ping"></span>CRITICAL</span>`
+          : c.priority === 'High'
+            ? `<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono font-medium shrink-0">HIGH</span>`
+            : `<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant font-label-mono text-label-mono font-medium shrink-0">${escapeHtml((c.priority || 'MEDIUM').toUpperCase())}</span>`;
+
+        const statusClass = c.status === 'Resolved'
+          ? 'bg-surface-container-low text-on-tertiary-container font-semibold'
+          : (c.status === 'In Progress' || c.status === 'Assigned')
+            ? 'bg-surface-container-high text-on-secondary-container font-semibold'
+            : 'bg-surface-container text-secondary';
+
+        const card = document.createElement('article');
+        card.className = 'bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm transition-all cursor-pointer hover:bg-surface-container-low border border-transparent hover:border-surface-container-highest';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex flex-col min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="font-label-mono text-label-mono font-medium text-secondary">#CR-${c.complaint_id}</span>
+                <span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-mono text-[11px] truncate">${escapeHtml(c.ward_office || 'Unmapped Ward')}</span>
+                <span class="font-label-mono text-label-mono text-on-surface-variant">${c.created_at ? escapeHtml(c.created_at.split('T')[0]) : ''}</span>
+              </div>
+              <h3 class="font-headline-sm text-headline-sm text-on-surface line-clamp-2">${escapeHtml(c.title)}</h3>
+            </div>
+            ${prioBadge}
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-body-sm font-body-sm text-on-surface-variant">
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">location_on</span>${escapeHtml(c.location)}</span>
+            <span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+            <span class="flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">person</span>${escapeHtml(c.citizen_name || 'Citizen')}</span>
+          </div>
+          <p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">${escapeHtml(c.description)}</p>
+          <div class="flex items-center justify-between pt-2 border-t border-surface-container gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2.5 py-1 rounded-full text-label-mono ${statusClass}">${escapeHtml(c.status)}</span>
+              <span class="font-label-mono text-[11px] text-on-surface-variant truncate">
+                ${c.assigned_officer_name ? 'Officer: ' + escapeHtml(c.assigned_officer_name) : 'Unassigned'}
+              </span>
+            </div>
+            <span class="flex items-center gap-1 text-secondary font-label-md text-label-md font-semibold shrink-0">
+              Manage <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </span>
+          </div>
+        `;
+        card.addEventListener('click', () => openAdminComplaintModal(c.complaint_id));
+        container.appendChild(card);
+      });
+    }
+
+    async function loadWardStats() {
+      try {
+        const res = await fetch('/api/admin/ward-stats', { credentials: 'include' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to load ward stats');
+
+        const grid = document.getElementById('wardStatsGrid');
+        grid.innerHTML = '';
+        (data.ward_stats || []).forEach(w => {
+          const card = document.createElement('div');
+          card.className = 'bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-2 cursor-pointer hover:bg-surface-container-low transition-colors border border-surface-container-high/50';
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <span class="font-label-mono text-label-mono text-secondary">WARD ${w.ward_number}</span>
+                <h3 class="font-label-lg text-label-lg text-on-surface truncate">${escapeHtml(w.ward_office)}</h3>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-surface-container text-on-secondary-container font-label-mono text-[11px] shrink-0">
+                ${w.officer_count} Officer${w.officer_count === 1 ? '' : 's'}
+              </span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-center pt-1">
+              <div class="bg-surface-container-low rounded-lg p-1.5">
+                <div class="font-label-lg text-on-surface">${w.total_complaints}</div>
+                <div class="font-label-mono text-[10px] text-on-surface-variant">Total</div>
+              </div>
+              <div class="bg-surface-container-low rounded-lg p-1.5">
+                <div class="font-label-lg text-secondary">${w.pending_complaints}</div>
+                <div class="font-label-mono text-[10px] text-on-surface-variant">Open</div>
+              </div>
+              <div class="bg-error-container/50 rounded-lg p-1.5">
+                <div class="font-label-lg text-error">${w.critical_complaints}</div>
+                <div class="font-label-mono text-[10px] text-on-error-container">Crit</div>
+              </div>
+              <div class="bg-surface-container-low rounded-lg p-1.5">
+                <div class="font-label-lg text-on-tertiary-container">${w.resolved_complaints}</div>
+                <div class="font-label-mono text-[10px] text-on-surface-variant">Done</div>
+              </div>
+            </div>
+          `;
+          card.addEventListener('click', () => {
+            document.getElementById('adminWardFilter').value = w.ward_office;
+            switchAdminTab('complaints');
+            loadAllComplaints();
+          });
+          grid.appendChild(card);
+        });
+      } catch (e) {
+        console.error('Ward stats error:', e);
+      }
+    }
+
+    async function loadOfficersList() {
+      try {
+        const wardFilter = document.getElementById('officerDirectoryWardFilter').value || 'all';
+        const url = wardFilter !== 'all'
+          ? `/api/admin/officers?ward=${encodeURIComponent(wardFilter)}`
+          : '/api/admin/officers';
+        const res = await fetch(url, { credentials: 'include' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to load officers');
+
+        ALL_OFFICERS = data.officers || [];
+        const container = document.getElementById('officersListContainer');
+        container.innerHTML = '';
+
+        if (ALL_OFFICERS.length === 0) {
+          container.innerHTML = `<div class="p-4 text-center text-on-surface-variant font-body-sm">No officers found for this ward filter.</div>`;
+          return;
+        }
+
+        ALL_OFFICERS.forEach(off => {
+          const row = document.createElement('div');
+          row.className = 'p-3 rounded-xl bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-3';
+          const wardOptionsHtml = PMC_WARDS.map(w =>
+            `<option value="${escapeHtml(w)}" ${off.ward_office === w ? 'selected' : ''}>${escapeHtml(w)}</option>`
+          ).join('');
+
+          row.innerHTML = `
+            <div class="flex items-start gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]">local_police</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-label-lg text-label-lg text-on-surface">${escapeHtml(off.full_name)}</span>
+                  <span class="px-2 py-0.5 rounded-full font-label-mono text-[11px] ${off.ward_office ? 'bg-surface-container-highest text-on-secondary-container' : 'bg-error-container text-on-error-container'}">
+                    ${off.ward_office ? escapeHtml(off.ward_office) : 'Unassigned'}
+                  </span>
+                </div>
+                <div class="font-label-mono text-[11px] text-on-surface-variant truncate">${escapeHtml(off.email)} • ID #${off.user_id}</div>
+                <div class="font-label-mono text-[11px] text-secondary mt-0.5">
+                  Assigned Open: ${off.active_assigned_count || 0} • Ward Open Queue: ${off.ward_open_count || 0}
+                </div>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <select id="ward-select-${off.user_id}" class="h-10 px-2.5 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm focus:outline-none border border-outline-variant/40">
+                <option value="" ${!off.ward_office ? 'selected' : ''} disabled>Select ward...</option>
+                ${wardOptionsHtml}
+              </select>
+              <button type="button" onclick="saveOfficerWard(${off.user_id})" class="h-10 px-3 rounded-lg bg-primary text-on-primary font-label-md text-label-md hover:bg-primary-container transition-colors whitespace-nowrap">
+                Save Ward
+              </button>
+              <button type="button" onclick="openEditOfficerModal(${off.user_id})" title="Edit Officer Details" class="h-10 px-3 rounded-lg bg-surface-container-highest text-on-secondary-container font-label-md text-label-md hover:bg-secondary hover:text-on-secondary transition-colors flex items-center gap-1 whitespace-nowrap">
+                <span class="material-symbols-outlined text-[16px]">edit</span>
+                <span>Edit</span>
+              </button>
+            </div>
+          `;
+          container.appendChild(row);
+        });
+      } catch (e) {
+        console.error('Error loading officers:', e);
+      }
+    }
+
+    async function handleCreateOfficer() {
+      const msgEl = document.getElementById('registerOfficerMsg');
+      const btn = document.getElementById('createOfficerBtn');
+      const full_name = document.getElementById('newOfficerName').value.trim();
+      const email = document.getElementById('newOfficerEmail').value.trim();
+      const password = document.getElementById('newOfficerPassword').value;
+      const ward_office = document.getElementById('newOfficerWard').value;
+
+      msgEl.className = 'hidden p-3 rounded-lg font-body-sm text-body-sm';
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<span>Registering...</span>';
+
+      try {
+        const res = await fetch('/api/admin/users', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ full_name, email, password, role: 'officer', ward_office })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to register officer');
+
+        msgEl.className = 'p-3 rounded-lg bg-surface-container text-on-tertiary-container font-body-sm text-body-sm font-medium';
+        msgEl.textContent = `Officer ${full_name} registered and assigned to ${ward_office}.`;
+        msgEl.classList.remove('hidden');
+        document.getElementById('registerOfficerForm').reset();
+        triggerToast(`Officer ${full_name} assigned to ${ward_office}`);
+        await loadOfficersList();
+      } catch (e) {
+        msgEl.className = 'p-3 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm';
+        msgEl.textContent = e.message;
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
+    async function saveOfficerWard(officerId) {
+      const sel = document.getElementById(`ward-select-${officerId}`);
+      if (!sel || !sel.value) {
+        alert('Please select a ward first.');
+        return;
+      }
+      try {
+        const res = await fetch(`/api/admin/officers/${officerId}/ward`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ ward_office: sel.value })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to update ward');
+        triggerToast(data.message);
+        await loadOfficersList();
+        await loadAllComplaints();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    function openEditOfficerModal(officerId) {
+      const officer = ALL_OFFICERS.find(o => Number(o.user_id) === Number(officerId));
+      if (!officer) return;
+      activeEditOfficerId = officer.user_id;
+      document.getElementById('editOfficerName').value = officer.full_name || '';
+      document.getElementById('editOfficerEmail').value = officer.email || '';
+      document.getElementById('editOfficerWard').value = officer.ward_office || '';
+      const msgEl = document.getElementById('editOfficerMsg');
+      msgEl.className = 'hidden p-2.5 rounded-lg font-body-sm text-body-sm';
+      msgEl.textContent = '';
+
+      const modal = document.getElementById('editOfficerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeEditOfficerModal() {
+      const modal = document.getElementById('editOfficerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      activeEditOfficerId = null;
+    }
+
+    async function saveEditedOfficer() {
+      if (!activeEditOfficerId) return;
+      const msgEl = document.getElementById('editOfficerMsg');
+      const btn = document.getElementById('saveEditOfficerBtn');
+      const full_name = document.getElementById('editOfficerName').value.trim();
+      const email = document.getElementById('editOfficerEmail').value.trim();
+      const ward_office = document.getElementById('editOfficerWard').value;
+
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      msgEl.className = 'hidden p-2.5 rounded-lg font-body-sm text-body-sm';
+
+      try {
+        const res = await fetch(`/api/admin/users/${activeEditOfficerId}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ full_name, email, ward_office })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to update officer');
+
+        triggerToast(data.message || 'Officer updated successfully');
+        closeEditOfficerModal();
+        await loadOfficersList();
+        await loadAllComplaints();
+      } catch (e) {
+        msgEl.className = 'p-2.5 rounded-lg bg-error-container text-on-error-container font-body-sm text-body-sm';
+        msgEl.textContent = e.message;
+        msgEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save Changes';
+      }
+    }
+
+    async function openAdminComplaintModal(complaintId) {
+      activeComplaintId = complaintId;
+      try {
+        const res = await fetch(`/api/complaints/${complaintId}`, { credentials: 'include' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to load complaint details');
+
+        const c = data.complaint;
+        const ai = data.ai_assessment || {};
+        const assignment = data.assignment || {};
+        const images = data.images || [];
+        const history = data.history || [];
+        const comments = data.comments || [];
+
+        document.getElementById('modalTicketBadge').textContent = `#CR-${c.complaint_id}`;
+        document.getElementById('modalWardBadge').textContent = c.ward_office || 'Unmapped Ward';
+        document.getElementById('modalTitle').textContent = c.title;
+        document.getElementById('modalLocation').innerHTML = `<span class="material-symbols-outlined text-[16px]">location_on</span> ${escapeHtml(c.location)}`;
+        document.getElementById('modalCitizen').innerHTML = `<span class="material-symbols-outlined text-[16px]">person</span> ${escapeHtml(c.citizen_name || 'Citizen')} (${escapeHtml(c.citizen_email || '')})`;
+        document.getElementById('modalDescription').textContent = c.description;
+
+        // Images
+        const imgContainer = document.getElementById('modalImagesContainer');
+        imgContainer.innerHTML = '';
+        if (images.length === 0) {
+          imgContainer.innerHTML = `<div class="col-span-2 p-3 rounded-lg bg-surface-container-low text-on-surface-variant font-body-sm text-body-sm">No citizen photo uploaded for this complaint.</div>`;
+        } else {
+          images.forEach(img => {
+            const box = document.createElement('a');
+            box.href = img.image_path;
+            box.target = '_blank';
+            box.className = 'block h-40 rounded-xl overflow-hidden bg-surface-container-high shadow-sm';
+            box.innerHTML = `<img src="${escapeHtml(img.image_path)}" alt="Complaint Evidence" class="w-full h-full object-cover"/>`;
+            imgContainer.appendChild(box);
+          });
+        }
+
+        // AI insights
+        const prioUpper = (ai.predicted_priority || c.priority || 'MEDIUM').toUpperCase();
+        const badgeEl = document.getElementById('modalAiBadge');
+        badgeEl.textContent = prioUpper;
+        badgeEl.className = prioUpper === 'CRITICAL' || prioUpper === 'HIGH'
+          ? 'px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-mono text-label-mono'
+          : 'px-2 py-0.5 rounded-full bg-surface-container-highest text-on-secondary-container font-label-mono text-label-mono';
+        document.getElementById('modalAiDept').textContent = assignment.department_name || c.category || 'General';
+        document.getElementById('modalAiScore').textContent = ai.priority_score != null ? `${ai.priority_score} / 100` : 'N/A';
+        document.getElementById('modalAiExplanation').textContent = ai.ai_recommendation || `Assessed as ${c.priority} priority.`;
+
+        // Status & Dept
+        document.getElementById('modalStatusSelect').value = c.status || 'Submitted';
+        const deptMap = {
+          'roads': 'Roads', 'roads & infrastructure': 'Roads', 'public safety': 'Roads', 'other': 'Roads',
+          'water supply': 'Water Supply', 'drainage': 'Drainage',
+          'sanitation': 'Sanitation', 'garbage': 'Sanitation',
+          'electricity': 'Electricity', 'streetlights': 'Electricity'
+        };
+        const targetDept = assignment.department_name || deptMap[(c.category || '').toLowerCase()] || '';
+        if (targetDept) {
+          document.getElementById('modalDeptSelect').value = targetDept;
+        }
+        document.getElementById('modalAdminRemarks').value = '';
+
+        // Priority buttons
+        activeOverridePriority = (c.priority || 'medium').toLowerCase();
+        syncAdminPriorityButtons();
+
+        // Eligible officers in complaint's ward
+        const offSel = document.getElementById('modalOfficerSelect');
+        const offHint = document.getElementById('modalOfficerHint');
+        offSel.innerHTML = '';
+        const wardName = c.ward_office || '';
+        const offRes = await fetch(`/api/admin/officers?ward=${encodeURIComponent(wardName)}`, { credentials: 'include' });
+        const offData = await offRes.json();
+        const eligible = offData.officers || [];
+        if (eligible.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = `No officers assigned to ${wardName}`;
+          offSel.appendChild(opt);
+          offHint.textContent = `Assign an officer to "${wardName}" in Manage Officers first.`;
+        } else {
+          eligible.forEach(o => {
+            const opt = document.createElement('option');
+            opt.value = o.user_id;
+            opt.textContent = `${o.full_name} (${o.ward_office})`;
+            if (assignment.officer_id && Number(assignment.officer_id) === Number(o.user_id)) {
+              opt.selected = true;
+            }
+            offSel.appendChild(opt);
+          });
+          offHint.textContent = `${eligible.length} eligible officer(s) in ${wardName}`;
+        }
+
+        // Audit Trail
+        const auditList = document.getElementById('modalAuditList');
+        auditList.innerHTML = '';
+        if (history.length === 0) {
+          auditList.innerHTML = `<li>No status transitions logged yet.</li>`;
+        } else {
+          history.forEach(h => {
+            const li = document.createElement('li');
+            li.className = 'flex flex-col border-b border-surface-container-high pb-1 last:border-b-0';
+            li.innerHTML = `
+              <div class="flex items-center justify-between">
+                <span class="text-on-surface font-semibold">${escapeHtml(h.old_status ? h.old_status + ' → ' : '')}${escapeHtml(h.new_status)}</span>
+                <span class="text-outline text-[10px]">${h.changed_at ? escapeHtml(h.changed_at.replace('T', ' ').slice(0, 16)) : ''}</span>
+              </div>
+              <span class="text-[11px]">${escapeHtml(h.remarks || '')}${h.changed_by_name ? ' — ' + escapeHtml(h.changed_by_name) : ''}</span>
+            `;
+            auditList.appendChild(li);
+          });
+        }
+
+        // Comments
+        const commentsList = document.getElementById('modalCommentsList');
+        commentsList.innerHTML = '';
+        if (comments.length === 0) {
+          commentsList.innerHTML = `<li class="text-on-surface-variant text-xs">No comments yet.</li>`;
+        } else {
+          comments.forEach(cm => {
+            const li = document.createElement('li');
+            li.className = 'p-2 rounded-lg bg-surface-container-lowest';
+            li.innerHTML = `<div class="font-label-mono text-[11px] text-secondary">${escapeHtml(cm.user_name || 'User')} (${escapeHtml(cm.user_role || '')})</div><div>${escapeHtml(cm.comment_text)}</div>`;
+            commentsList.appendChild(li);
+          });
+        }
+
+        const modal = document.getElementById('adminReviewModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      } catch (e) {
+        alert(e.message || 'Could not load complaint details');
+      }
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('adminReviewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function syncAdminPriorityButtons() {
+      document.querySelectorAll('.admin-prio-btn').forEach(btn => {
+        const t = btn.textContent.trim().toLowerCase();
+        const isMatch = (t === 'crit' && activeOverridePriority === 'critical') ||
+                        (t === 'med' && activeOverridePriority === 'medium') ||
+                        (t === activeOverridePriority);
+        btn.className = isMatch
+          ? 'admin-prio-btn py-1.5 rounded-lg font-label-md text-label-md bg-secondary text-on-secondary font-bold shadow-sm'
+          : 'admin-prio-btn py-1.5 rounded-lg font-label-md text-label-md bg-surface-container-low text-on-surface-variant';
+      });
+    }
+
+    function setAdminOverridePriority(level) {
+      activeOverridePriority = level;
+      syncAdminPriorityButtons();
+    }
+
+    async function assignComplaintToOfficer() {
+      if (!activeComplaintId) return;
+      const officerId = document.getElementById('modalOfficerSelect').value;
+      const deptName = document.getElementById('modalDeptSelect').value;
+      const remarks = document.getElementById('modalAdminRemarks').value.trim();
+
+      if (!officerId) {
+        alert('No eligible officer available for this ward. Assign an officer to this ward in Manage Officers first.');
+        return;
+      }
+
+      try {
+        const res = await fetch(`/api/complaints/${activeComplaintId}/assign`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            officer_id: Number(officerId),
+            department_name: deptName,
+            remarks: remarks || undefined
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Assignment failed');
+
+        triggerToast(data.message);
+        closeAdminModal();
+        await loadAllComplaints();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function updateAdminComplaintStatus() {
+      if (!activeComplaintId) return;
+      const status = document.getElementById('modalStatusSelect').value;
+      const remarks = document.getElementById('modalAdminRemarks').value.trim();
+      const prio = activeOverridePriority.charAt(0).toUpperCase() + activeOverridePriority.slice(1);
+
+      try {
+        const res = await fetch(`/api/complaints/${activeComplaintId}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ status, priority: prio, remarks })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Status update failed');
+
+        triggerToast(`Complaint #CR-${activeComplaintId} updated (${status} • ${prio}).`);
+        closeAdminModal();
+        await loadAllComplaints();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function resolveAdminComplaint() {
+      if (!activeComplaintId) return;
+      const remarks = document.getElementById('modalAdminRemarks').value.trim();
+      try {
+        const res = await fetch(`/api/complaints/${activeComplaintId}/status`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({
+            status: 'Resolved',
+            remarks: remarks || 'Verified and marked Resolved by Municipal Admin.'
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to resolve');
+
+        triggerToast(`Complaint #CR-${activeComplaintId} marked Resolved.`);
+        closeAdminModal();
+        await loadAllComplaints();
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function postAdminComment() {
+      if (!activeComplaintId) return;
+      const input = document.getElementById('modalCommentInput');
+      const comment_text = input.value.trim();
+      if (!comment_text) return;
+      try {
+        const res = await fetch(`/api/complaints/${activeComplaintId}/comments`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'include',
+          body: JSON.stringify({ comment_text })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.message || 'Failed to post comment');
+        input.value = '';
+        await openAdminComplaintModal(activeComplaintId);
+      } catch (e) {
+        alert(e.message);
+      }
+    }
+
+    async function loadNotifications() {
+      try {
+        const res = await fetch('/api/notifications', { credentials: 'include' });
+        const data = await res.json();
+        if (!res.ok) return;
+        const notes = data.notifications || [];
+        const unread = notes.some(n => !n.is_read);
+        document.getElementById('notifUnreadDot').classList.toggle('hidden', !unread);
+        const listEl = document.getElementById('notificationsList');
+        listEl.innerHTML = notes.length === 0
+          ? '<p class="text-body-sm text-on-surface-variant text-center py-4">No notifications yet.</p>'
+          : notes.map(n => `
+              <div class="p-3 rounded-xl ${n.is_read ? 'bg-surface-container-low' : 'bg-secondary-fixed/50'} flex flex-col gap-1">
+                <div class="text-body-sm text-on-surface">${escapeHtml(n.message)}</div>
+                <div class="flex items-center justify-between text-[11px] font-label-mono text-on-surface-variant">
+                  <span>${n.created_at ? escapeHtml(n.created_at.replace('T', ' ').slice(0, 16)) : ''}</span>
+                  ${n.is_read ? '<span>Read</span>' : `<button type="button" onclick="markRead(${n.notification_id})" class="text-secondary hover:underline">Mark read</button>`}
+                </div>
+              </div>
+            `).join('');
+      } catch (e) {
+        console.error('Notification load error:', e);
+      }
+    }
+
+    async function markRead(id) {
+      await fetch(`/api/notifications/${id}/read`, { method: 'PUT', credentials: 'include' });
+      loadNotifications();
+    }
+
+    function toggleNotificationsModal() {
+      const m = document.getElementById('notificationsModal');
+      if (m.classList.contains('hidden')) {
+        loadNotifications();
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      } else {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    function toggleProfileModal() {
+      const m = document.getElementById('profileModal');
+      if (!m) return;
+      if (m.classList.contains('hidden')) {
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      } else {
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    }
+
+    async function handleLogout() {
+      try {
+        await fetch('/api/logout', { method: 'POST', credentials: 'include' });
+      } catch (e) {}
+      window.location.href = '/login';
+    }
+
+    (async function initAdminDashboard() {
+      await loadAdminSession();
+      await loadWardsMetadata();
+      await loadDepartments();
+      await loadAllComplaints();
+      await loadNotifications();
+    })();
+  </script>
+</body>
+</html>
