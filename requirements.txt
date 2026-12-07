@@ -1,6 +1,10 @@
-Flask
+flask
 flask-cors
-mysql-connector-python
+gunicorn
 python-dotenv
+mysql-connector-python
 scikit-learn
 joblib
+pandas
+numpy
+werkzeug

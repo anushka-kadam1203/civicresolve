@@ -1,8 +1,15 @@
-
 # Environment variables and secrets
 .env
 .env.*
 !.env.example
+
+# Python bytecode and virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+env/
 
 # Node modules
 node_modules/

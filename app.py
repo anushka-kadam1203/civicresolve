@@ -23,6 +23,7 @@ app.config["PERMANENT_SESSION_LIFETIME"] = datetime.timedelta(hours=8)
 app.config["SESSION_REFRESH_EACH_REQUEST"] = True
 app.config["MAX_CONTENT_LENGTH"] = 16 * 1024 * 1024
 
+os.makedirs("uploads", exist_ok=True)
 UPLOAD_FOLDER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
@@ -2107,4 +2108,8 @@ def apply_security_headers(response):
 
 
 if __name__ == "__main__":
-    app.run(host="127.0.0.1", port=5000, debug=os.getenv("FLASK_DEBUG", "false").lower() == "true")
+    app.run(
+        host="0.0.0.0",
+        port=int(os.environ.get("PORT", 5000)),
+        debug=os.getenv("FLASK_DEBUG", "false").lower() == "true",
+    )
