@@ -927,6 +927,15 @@ def get_complaint_details(complaint_id):
         )
         feedback = cursor.fetchone()
 
+        cursor.execute(
+            "SELECT fn_sla_hours(priority) AS sla_target_hours, fn_complaint_resolution_hours(complaint_id) AS elapsed_hours FROM complaints WHERE complaint_id = %s",
+            (complaint_id,)
+        )
+        sla_metrics = cursor.fetchone()
+        if sla_metrics and complaint is not None:
+            complaint["sla_target_hours"] = sla_metrics.get("sla_target_hours")
+            complaint["elapsed_hours"] = sla_metrics.get("elapsed_hours")
+
         cursor.close()
         conn.close()
 
@@ -1867,13 +1876,12 @@ def get_admin_ward_stats():
         cursor.execute("""
             SELECT
                 ward_office,
-                COUNT(*) AS total_complaints,
-                SUM(CASE WHEN status != 'Resolved' AND status != 'Rejected' THEN 1 ELSE 0 END) AS pending_complaints,
-                SUM(CASE WHEN status = 'Resolved' THEN 1 ELSE 0 END) AS resolved_complaints,
-                SUM(CASE WHEN priority = 'Critical' THEN 1 ELSE 0 END) AS critical_complaints,
-                SUM(CASE WHEN priority = 'High' THEN 1 ELSE 0 END) AS high_complaints
-            FROM complaints
-            GROUP BY ward_office
+                total_complaints,
+                pending_complaints,
+                resolved_complaints,
+                critical_complaints,
+                high_complaints
+            FROM vw_ward_statistics
         """)
         comp_rows = {r["ward_office"]: r for r in cursor.fetchall()}
 
