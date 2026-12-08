@@ -38,46 +38,58 @@ CATEGORY_DEPT_MAPPING = {
     "other": "Roads"
 }
 
+CATEGORY_MODEL_TOKENS = {
+    "electricity": "streetlight electricity",
+    "drainage": "drainage",
+    "water supply": "water_leakage water-leak water supply",
+    "roads": "pothole roads",
+    "roads & infrastructure": "pothole roads",
+    "sanitation": "garbage illegal-dumping sanitation",
+    "garbage": "garbage illegal-dumping",
+    "streetlights": "streetlight streetlights",
+    "public safety": "illegal_parking public safety",
+    "other": "other"
+}
+
 
 CRITICAL_PATTERNS = [
     r"\b(open\s+manholes?|uncovered\s+manholes?)\b",
-    r"\b(live\s+wires?|exposed\s+wires?|hanging\s+wires?|sparking\s+wires?)\b",
-    r"\b(electrocution|electric\s+shocks?|transformer\s+blasts?|transformer\s+fires?)\b",
+    r"\b(live\s+(electric\s+|electrical\s+)?wires?|exposed\s+(live\s+|electric\s+|electrical\s+)?wires?|hanging\s+(electric\s+|live\s+)?wires?|sparking\s+wires?|fallen\s+(electric\s+|live\s+)?wires?|electric\s+wires?\s+fallen)\b",
+    r"\b(electrocution|electric\s+shocks?|short\s+circuits?|transformer\s+(blasts?|fires?|sparking))\b",
     r"\b(cave[\s-]?ins?|roads?\s+collapse|bridge\s+collapse|buildings?\s+collapse)\b",
-    r"\b(gas\s+leaks?|chemical\s+leaks?|toxic\s+fumes?|contaminations?)\b",
+    r"\b(gas\s+leaks?|chemical\s+leaks?|toxic\s+fumes?|sewage\s+contaminations?)\b",
     r"\b(fatal|fatalit(y|ies)|casualt(y|ies)|loss\s+of\s+life|severe\s+injur(y|ies)|life\s+threatening)\b",
     r"\b(hospitals?\s+roads?\s+blocked|ambulances?\s+blocked|fire\s+engines?\s+blocked)\b",
-    r"\b(heavy\s+flooding|sewage\s+flooding|waterlogged\s+hospitals?)\b",
+    r"\b(heavy\s+flooding|sewage\s+flooding|waterlogged\s+hospitals?|submerged\s+roads?)\b",
     r"\b(deep\s+craters?|deep\s+trench(es)?|massive\s+holes?)\b"
 ]
 
 HIGH_PATTERNS = [
-    r"\b(water\s+mains?\s+burst|pipelines?\s+burst|pipeline\s+burst|major\s+leaks?|heav(y|ily)\s+flood(ing|ed)?)\b",
-    r"\b(complete\s+blackouts?|power\s+outages?|entire\s+streets?\s+dark)\b",
-    r"\b(sewage\s+overflows?|drains?\s+overflows?|choked\s+drains?|gutters?\s+overflows?)\b",
-    r"\b(large\s+potholes?|dangerous\s+potholes?|accident\s+prone)\b",
+    r"\b(water\s+mains?\s+(burst|rupture|leak(ing|age)?)|main\s+water\s+(pipe|line)\s+(burst|rupture|leak(ing|age)?)|water\s+pipes?\s+(burst|rupture)|pipelines?\s+(burst|rupture)|major\s+(water\s+)?(leaks?|leakage|rupture|burst)|severe\s+(water\s+)?(leaks?|leakage|rupture|burst)|heav(y|ily)\s+flood(ing|ed)?|flooding\s+(main\s+)?(streets?|roads?|commercial|residential|schools?|hospitals?))\b",
+    r"\b(complete\s+blackouts?|total\s+blackouts?|power\s+outages?|entire\s+(streets?|roads?|areas?)\s+dark)\b",
+    r"\b(sewage\s+overflow(s|ing)?|sewer\s+overflow(s|ing)?|drains?\s+overflow(s|ing)?|choked\s+drains?|blocked\s+drains?|gutters?\s+overflow(s|ing)?)\b",
+    r"\b((large|big|deep|dangerous|severe|major)\s+(potholes?|holes?)|causing\s+accidents?|accident\s+prone)\b",
     r"\b(traffic\s+lights?\s+failure|signals?\s+down|junction\s+jams?)\b",
     r"\b(falling\s+trees?|falling\s+poles?|leaning\s+poles?|hanging\s+branch(es)?)\b",
     r"\b(dengue|malaria|mosquito\s+menace|epidemics?)\b",
-    r"\b(schools?\s+gates?|schools?\s+children|elderly\s+residents?)\b",
-    r"\b(water\s+contaminations?|dirty\s+drinking\s+water|foul\s+smells?)\b"
+    r"\b(near\s+(schools?|hospitals?|clinics?|kindergartens?)|schools?\s+gates?|schools?\s+children|elderly\s+residents?)\b",
+    r"\b(water\s+contaminations?|dirty\s+drinking\s+water|contaminated\s+(drinking\s+)?water)\b"
 ]
 
 MEDIUM_PATTERNS = [
-    r"\b(broken\s+streetlights?|streets?\s+lights?\s+not\s+working|lamp\s+posts?)\b",
-    r"\b(potholes?|damaged?\s+roads?|uneven\s+roads?|speed\s+breakers?)\b",
-    r"\b(garbage\s+dumps?|overflowing\s+bins?|waste\s+piles?|trash\s+piles?)\b",
-    r"\b(low\s+water\s+pressure|irregular\s+water\s+supply)\b",
-    r"\b(drainage\s+clogs?|slow\s+drainage|waterlogg(ing|ed))\b",
-    r"\b(broken\s+sidewalks?|broken\s+footpaths?|paver\s+blocks?)\b",
-    r"\b(stray\s+dogs?|stray\s+cattle)\b"
+    r"\b((broken|faulty|damaged|blinking|dim|non[\s-]?working)\s+street\s*lights?|street\s*lights?\s+(are\s+)?not\s+working|lamp\s+posts?)\b",
+    r"\b(potholes?|cracked?\s+roads?|damaged?\s+roads?|uneven\s+roads?|speed\s+breakers?)\b",
+    r"\b(garbage\s+(dumps?|piles?|bins?|smells?|causing\s+smell|accumulation)|overflowing\s+bins?|waste\s+piles?|trash\s+piles?|foul\s+smells?|bad\s+smells?|stink(ing)?)\b",
+    r"\b(water\s+leak(age|ing)?|pipe\s+leak(age|ing)?|low\s+water\s+pressure|irregular\s+water\s+supply|no\s+water\s+supply)\b",
+    r"\b(drainage\s+(clogs?|block(ed|age)?|issues?)|slow\s+drainage|waterlogg(ing|ed)|standing\s+water)\b",
+    r"\b(broken\s+(sidewalks?|footpaths?)|paver\s+blocks?|stray\s+(dogs?|cattle))\b"
 ]
 
 LOW_PATTERNS = [
-    r"\b(minor\s+litters?|loose\s+garbage|dry\s+leaves)\b",
+    r"\b(minor\s+(litters?|garbage|trash|waste)|loose\s+garbage|dry\s+leaves|fallen\s+leaves)\b",
     r"\b(graffiti|posters?|wall\s+writings?)\b",
     r"\b(park\s+bench(es)?|lawn\s+mowing|garden\s+waste)\b",
-    r"\b(signboards?\s+faded|name\s+plates?|faded\s+markings?)\b",
+    r"\b(faded\s+(signboards?|markings?|name\s+plates?)|signboards?\s+faded|name\s+plates?|faded\s+markings?)\b",
     r"\b(cosmetics?|aesthetics?|noise\s+complaints?)\b"
 ]
 
@@ -86,7 +98,7 @@ URGENCY_AMPLIFIERS = [
     (r"\b(schools?|hospitals?|kindergartens?|clinics?|dispensar(y|ies))\b", 10.0),
     (r"\b(children|kids|elderly|pregnant|pedestrians?)\b", 8.0),
     (r"\b(accidents?|collisions?|injur(y|ies)|injured|fallen|slipped)\b", 14.0),
-    (r"\b(overflow(ing)?|ruptures?|burst|submerged|block(ing|ed)?)\b", 8.0)
+    (r"\b(overflow(ing)?|ruptures?|burst|flood(ing|ed)?|submerged|block(ing|ed)?)\b", 8.0)
 ]
 
 def _assess_complaint_priority_rules(title: str, description: str, category: str, location: str = "") -> dict:
@@ -140,6 +152,13 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
         if re.search(pattern, combined_text, re.IGNORECASE):
             score += weight
 
+    if critical_matches:
+        score = max(score, 82.0)
+    elif high_matches:
+        score = max(score, 62.0)
+    elif medium_matches and not low_matches:
+        score = max(score, 38.0)
+
     score = max(5.0, min(99.0, score))
 
     if score >= 80.0:
@@ -182,7 +201,8 @@ def _assess_complaint_priority_rules(title: str, description: str, category: str
         "priority_score": round(score, 2),
         "predicted_priority": predicted_priority,
         "ai_recommendation": recommendation,
-        "suggested_department": dept
+        "suggested_department": dept,
+        "has_explicit_low": bool(low_matches and not critical_matches and not high_matches)
     }
 
 
@@ -205,13 +225,16 @@ def _load_priority_model():
 
 def assess_complaint_priority(title: str, description: str, category: str, location: str = "") -> dict:
     rule_result = _assess_complaint_priority_rules(title, description, category, location)
+    has_explicit_low = bool(rule_result.pop("has_explicit_low", False))
 
     model = _load_priority_model()
     if model is None:
         rule_result["model_used"] = "nlp_domain_heuristics"
         return rule_result
 
-    issue_text = f"{(category or '').strip()} {(title or '').strip()} {(description or '').strip()}".strip()
+    cat_key = (category or "").strip().lower()
+    model_cat = CATEGORY_MODEL_TOKENS.get(cat_key, cat_key)
+    issue_text = f"{model_cat} {(title or '').strip()} {(description or '').strip()}".strip()
     try:
         predicted_label = str(model.predict([issue_text])[0]).strip().lower()
         label_map = {
@@ -231,7 +254,7 @@ def assess_complaint_priority(title: str, description: str, category: str, locat
         rule_score = rule_result["priority_score"]
         dept = rule_result["suggested_department"]
 
-        if rule_priority == "Low" and rule_score <= 30.0:
+        if has_explicit_low and rule_priority == "Low":
             final_priority = "Low"
             final_score = rule_score
             recommendation = rule_result["ai_recommendation"]
@@ -248,9 +271,10 @@ def assess_complaint_priority(title: str, description: str, category: str, locat
                 final_priority = rf_priority
                 score_map = {"Low": 25.0, "Medium": 45.0, "High": 70.0, "Critical": 90.0}
                 final_score = max(rule_score, score_map.get(rf_priority, 50.0))
+                conf_pct = f"{confidence * 100:.1f}%" if confidence is not None else "N/A"
                 recommendation = (
                     f"{final_priority.upper()} PRIORITY (Score: {final_score:.1f}/100). "
-                    f"Statistical classifier flagged issue with {confidence * 100:.1f}% confidence. "
+                    f"ML classifier flagged issue with {conf_pct} confidence. "
                     f"Action: Forward to {dept} Department queue for timely field action."
                 )
                 model_used = "hybrid_statistical_rf"

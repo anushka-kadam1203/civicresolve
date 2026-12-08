@@ -148,7 +148,10 @@ tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-con
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
 <div class="space-y-1">
-<label class="text-label-md font-label-md text-on-surface font-semibold">Pune Area / Locality *</label>
+<label class="text-label-md font-label-md text-on-surface font-semibold flex items-center justify-between gap-2">
+<span>Pune Area / Locality *</span>
+<span id="reportWardFilterTag" class="hidden font-label-mono text-[10px] px-1.5 py-0.5 rounded bg-secondary-fixed text-on-secondary-fixed truncate"></span>
+</label>
 <div class="relative">
 <select class="w-full h-11 px-3 rounded-lg bg-surface-container-lowest text-on-surface text-body-sm font-body-sm appearance-none focus:outline-none shadow-sm" id="reportWard" required="">
 <option disabled="" selected="" value="">Select your Pune area...</option>
@@ -532,6 +535,34 @@ tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-con
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
     }
+    async function populateCitizenAreaDropdown(userWard) {
+      const areaSelect = document.getElementById('reportWard');
+      const tagEl = document.getElementById('reportWardFilterTag');
+      if (!areaSelect) return;
+      try {
+        const res = await fetch('/api/wards', { credentials: 'include' });
+        const data = await res.json();
+        if (!res.ok || !Array.isArray(data.areas)) return;
+        const areaToWard = data.area_to_ward || {};
+        const filteredAreas = userWard
+          ? data.areas.filter(a => areaToWard[a] === userWard)
+          : data.areas;
+        const listToUse = filteredAreas.length > 0 ? filteredAreas : data.areas;
+        areaSelect.innerHTML = '<option disabled="" selected="" value="">Select your Pune area...</option>';
+        listToUse.forEach(area => {
+          const opt = document.createElement('option');
+          opt.value = area;
+          opt.textContent = area;
+          areaSelect.appendChild(opt);
+        });
+        if (tagEl && userWard && filteredAreas.length > 0) {
+          tagEl.textContent = userWard;
+          tagEl.classList.remove('hidden');
+        }
+      } catch (e) {
+        console.error('Ward areas fetch error:', e);
+      }
+    }
     async function initUserSession() {
       try {
         const res = await fetch('/api/me', { credentials: 'include' });
@@ -562,6 +593,7 @@ tailwind.config = { darkMode: "class", theme: { extend: { colors: { "surface-con
         if (pWard) pWard.textContent = data.user.ward_office || 'Not specified';
         const pId = document.getElementById('profileId');
         if (pId) pId.textContent = `#${data.user.user_id}`;
+        await populateCitizenAreaDropdown(data.user.ward_office || '');
       } catch (e) {
         console.error('Session fetch error:', e);
       }
